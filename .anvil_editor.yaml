@@ -3,7 +3,10 @@ unique_ids:
     standard-page.html: PTXR732JQLF2PWZQSUMSTHUC5TXJOOTT
     theme.css: 3PUYICKX36RVQV4ISGMY5WS5YK5M6DQB
   forms:
-    Form1: 5UIN6BTGYEIWHRUCHYNVAZWDKYJE2KQX
+    Add_expenses: '1793972746977212987484085.8208'
+    Daily_expenses: '1793972793248724963927986.8431'
+    Dashboard: 5UIN6BTGYEIWHRUCHYNVAZWDKYJE2KQX
+    Monthly_expenses: '1793972806420105214349703.21364'
   modules: {}
   scripts: {}
   server_modules: {}
