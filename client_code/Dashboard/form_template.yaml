@@ -81,6 +81,14 @@ components:
     name: outlined_button_3
     properties: {role: outlined-button, text: Check monthly expenses}
     type: Button
+  - layout_properties: {grid_position: 'ZKZGWU,JKTJXI'}
+    name: spacer_5
+    properties: {height: 32}
+    type: Spacer
+  - layout_properties: {grid_position: 'LOHHXL,UPEFUI'}
+    name: outlined_button_4
+    properties: {role: outlined-button, text: Stats}
+    type: Button
   layout_properties: {slot: left-nav}
   name: column_panel_1
   properties: {}
