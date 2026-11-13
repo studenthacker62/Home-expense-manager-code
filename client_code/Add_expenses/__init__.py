@@ -12,28 +12,34 @@ class Add_expenses(Add_expensesTemplate):
     super().__init__(**properties)
     # Any code you write here will run before the form opens.
 
-  @handle("outlined_button_2", "click")
-  def outlined_button_2_click(self, **event_args):
+  @handle("back_button", "click")
+  def back_button_click(self, **event_args):
     """This method is called when the button is clicked"""
     open_form("Dashboard")
 
   @handle("Enter_button", "click")
   def Enter_button_click(self, **event_args):
     """This method is called when the button is clicked"""
+    amount = self.amount_text_box.text
+    thing = self.things_drop_down.selected_value
 
-    if self.amount_text_box.text is None:
-      Notification("Please enter amount")
+    if amount is None:
+      Notification("Please enter amount").show()
       return
-    if self.things_drop_down.selected_value == "Select category":
+    if amount <= 0:
+      Notification("Please enter positive amount").show()
+      return
+    if type(amount) is float:
+      Notification("Please enter integer").show()
+      return
+    if not thing:
       Notification("Please select category").show()
       return
 
-    amount = self.amount_text_box.text
-    thing = self.things_drop_down.selected_value
     anvil.server.call("add_expense", amount, thing)
     Notification("Expense is added").show()
     self.clear_inputs()
 
   def clear_inputs(self):
-    self.amount_text_box.text = ""
-    self.things_drop_down.selected_value = "Select category"
+    self.amount_text_box.text = None
+    self.things_drop_down.selected_value = None
