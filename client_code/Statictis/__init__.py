@@ -1,5 +1,9 @@
 
 from anvil import *
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
+import anvil.server
 from ._anvil_designer import StatictisTemplate
 from plotly import graph_objects as go
 
@@ -30,3 +34,8 @@ class Statictis(StatictisTemplate):
         self.plot_1.layout.title = "Student Enrollment Distribution"
         self.plot_1.layout.height = 400
         self.plot_1.layout.showlegend = True
+
+    @handle("outlined_button_1", "click")
+    def outlined_button_1_click(self, **event_args):
+      """This method is called when the button is clicked"""
+      open_form('Dashboard')

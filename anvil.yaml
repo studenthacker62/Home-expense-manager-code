@@ -1,4 +1,23 @@
 allow_embedding: false
+db_schema:
+  expense_table:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: Things
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: Amount
+      type: number
+    - admin_ui: {order: 2, width: 200}
+      client_hidden: false
+      name: Time
+      type: datetime
+    indexes: []
+    server: full
+    title: Expense_table
 dependencies: []
 name: Home expense manager
 package_name: M3_App

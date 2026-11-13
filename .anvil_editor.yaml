@@ -12,4 +12,5 @@ unique_ids:
     Statictis: '1793984398159891226489225.9336'
   modules: {}
   scripts: {}
-  server_modules: {}
+  server_modules:
+    ServerModule1: '17945760016007794186653.940383'
