@@ -20,13 +20,15 @@ class Add_expenses(Add_expensesTemplate):
   @handle("Enter_button", "click")
   def Enter_button_click(self, **event_args):
     """This method is called when the button is clicked"""
-    
-    if self.amount_text_box.text == "":
+
+    if self.amount_text_box.text is None:
       Notification("Please enter amount")
-    elif self.things_drop_down.selected_value != "Select category":
-      Notification("Please select category")
-      
-    amount = int(self.amount_text_box.text)
+      return
+    if self.things_drop_down.selected_value == "Select category":
+      Notification("Please select category").show()
+      return
+
+    amount = self.amount_text_box.text
     thing = self.things_drop_down.selected_value
     anvil.server.call("add_expense", amount, thing)
     Notification("Expense is added").show()
