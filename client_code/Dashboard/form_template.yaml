@@ -6,7 +6,7 @@ components:
       properties: {font_size: 22, role: title, text: Yearly total}
       type: Label
     - layout_properties: {grid_position: 'IUNKBG,YZRQHC'}
-      name: label_8
+      name: yearly_balance_label
       properties: {text: Balance}
       type: Label
     layout_properties: {grid_position: 'KQXHEO,GVXUUG'}
@@ -23,7 +23,7 @@ components:
       properties: {role: title, text: Today's total}
       type: Label
     - layout_properties: {grid_position: 'BIUKJR,ZYGADE'}
-      name: label_3
+      name: daily_balance_label
       properties: {text: Balance}
       type: Label
     layout_properties: {grid_position: 'OOPVNB,OUHYIX'}
@@ -36,7 +36,7 @@ components:
       properties: {role: title, text: Month's total}
       type: Label
     - layout_properties: {grid_position: 'XWHPOL,QOGQZQ'}
-      name: label_5
+      name: monthly_balance_label
       properties: {text: Balance}
       type: Label
     layout_properties: {grid_position: 'OOPVNB,CAHZRB'}
