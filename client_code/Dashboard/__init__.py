@@ -19,6 +19,7 @@ class Dashboard(DashboardTemplate):
     
     yearly_total_balance = anvil.server.call("add_yearly_total")
     self.yearly_balance_label.text = str(yearly_total_balance)
+    
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):
