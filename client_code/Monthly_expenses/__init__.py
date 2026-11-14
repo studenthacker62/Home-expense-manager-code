@@ -5,6 +5,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
 
+
 class Monthly_expenses(Monthly_expensesTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
@@ -15,4 +16,4 @@ class Monthly_expenses(Monthly_expensesTemplate):
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):
     """This method is called when the button is clicked"""
-    open_form('Dashboard')
+    open_form("Dashboard")
