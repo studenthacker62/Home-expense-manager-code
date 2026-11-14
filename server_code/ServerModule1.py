@@ -5,6 +5,7 @@ import anvil.email
 import anvil.server
 from datetime import datetime
 from zoneinfo import ZoneInfo
+import calendar
 
 
 @anvil.server.callable
@@ -43,3 +44,30 @@ def add_daily_total():
   for row in rows:
     total += row["Amount"] or 0
   return total
+
+
+@anvil.server.callable
+def monthly_expense_summary():
+  expenses = app_tables.expense_table.search()
+  monthly_totals = {}  # monthly_totals={(Year,Month),amount}
+
+  for row in expenses:
+    Month = row["Month"]
+    Year = row["Year"]
+    amount = row["Amount"] or 0
+
+    key = (Year, Month)
+    if key not in monthly_totals:
+      monthly_totals[key] = 0
+    monthly_totals[key] += amount
+    
+  result = []
+  for key, amount in sorted(monthly_totals.items()):
+    # amount is total after adding expenses of every month
+    result.append({
+      "month_name": calendar.month_name[key[1]],
+      "year": key[0],
+      "total": amount,
+    })
+
+  return result

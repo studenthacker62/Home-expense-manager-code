@@ -10,6 +10,7 @@ class Monthly_expenses(Monthly_expensesTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     super().__init__(**properties)
+    self.repeating_panel_1.items = anvil.server.call("monthly_expense_summary")
 
     # Any code you write here will run before the form opens.
 
