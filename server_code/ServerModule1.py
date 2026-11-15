@@ -48,17 +48,19 @@ def add_daily_total():
 
 @anvil.server.callable
 def monthly_expense_summary():
-  expenses = app_tables.expense_table.search()
-  monthly_totals = {}  # monthly_totals={(Year,Month),amount}
+  expenses = app_tables.expense_table.search(
+    q.fetch_only("Month", "Year", "Amount")
+  )
+  monthly_totals: dict[tuple[int, int], float] = {}
 
   for row in expenses:
-    Month = row["Month"]
-    Year = row["Year"]
-    amount = row["Amount"] or 0
+    month = int(row["Month"])
+    year = int(row["Year"])
+    amount = row["Amount"] or 0.0
 
-    key = (Year, Month)
+    key = (year, month)
     if key not in monthly_totals:
-      monthly_totals[key] = 0
+      monthly_totals[key] = 0.0
     monthly_totals[key] += amount
     
   result = []

@@ -11,14 +11,14 @@ class Dashboard(DashboardTemplate):
   def __init__(self, **properties):
     super().__init__(**properties)
 
-    # daily_total_balance = anvil.server.call("add_daily_total")
-    # self.daily_balance_label.text = str(daily_total_balance)
+    daily_total_balance = anvil.server.call("add_daily_total")
+    self.daily_balance_label.text = str(daily_total_balance)
 
-    # monthly_total_balance = anvil.server.call("add_monthly_total")
-    # self.monthly_balance_label.text = str(monthly_total_balance)
+    monthly_total_balance = anvil.server.call("add_monthly_total")
+    self.monthly_balance_label.text = str(monthly_total_balance)
     
-    # yearly_total_balance = anvil.server.call("add_yearly_total")
-    # self.yearly_balance_label.text = str(yearly_total_balance)
+    yearly_total_balance = anvil.server.call("add_yearly_total")
+    self.yearly_balance_label.text = str(yearly_total_balance)
     
 
   @handle("outlined_button_1", "click")
