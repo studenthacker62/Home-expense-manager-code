@@ -1,11 +1,12 @@
+import calendar
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import anvil.email
+import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-import anvil.email
-import anvil.server
-from datetime import datetime
-from zoneinfo import ZoneInfo
-import calendar
 
 
 @anvil.server.callable
@@ -48,28 +49,63 @@ def add_daily_total():
 
 @anvil.server.callable
 def monthly_expense_summary():
-  expenses = app_tables.expense_table.search(
-    q.fetch_only("Month", "Year", "Amount")
-  )
-  monthly_totals: dict[tuple[int, int], float] = {}
+  expenses = app_tables.expense_table.search(q.fetch_only("Month", "Year", "Amount"))
+  monthly_totals: dict[tuple[int, int], int] = {}
 
   for row in expenses:
     month = int(row["Month"])
     year = int(row["Year"])
-    amount = row["Amount"] or 0.0
+    amount = row["Amount"] or 0
 
     key = (year, month)
-    if key not in monthly_totals:
-      monthly_totals[key] = 0.0
-    monthly_totals[key] += amount
-    
+    monthly_totals[key] = monthly_totals.get(key, 0) + amount
+
   result = []
-  for key, amount in sorted(monthly_totals.items()):
+  for key, amount in sorted(monthly_totals.items(), reverse=True):
     # amount is total after adding expenses of every month
     result.append({
       "month_name": calendar.month_name[key[1]],
       "year": key[0],
       "total": amount,
+    })
+
+  return result
+
+
+@anvil.server.callable
+def daily_expense_summary():
+  expenses = app_tables.expense_table.search(
+    q.fetch_only("Day", "Month", "Year", "Amount", "Things")
+  )
+  daily_totals: dict[tuple[int, int, int], int] = {}
+  daily_things: dict[tuple[int, int, int], list[dict]] = {}
+  # daily_totals = {
+  #     (2026, 10, 13): 500,
+  #     (2026, 10, 14): 300
+  # }
+
+  for row in expenses:
+    day = int(row["Day"])
+    month = int(row["Month"])
+    year = int(row["Year"])
+    amount = row["Amount"] or 0
+    things = row["Things"]
+
+    key = (year, month, day)
+    daily_totals[key] = daily_totals.get(key, 0) + amount
+    daily_things.setdefault(key, []).append({"things": things, "amount": amount})
+
+  result = []
+  for key, amount in sorted(daily_totals.items(), reverse=True):
+    year, month, day = key
+    # amount is total after adding expenses of every month
+    result.append({
+      "day": day,
+      "day_name": calendar.day_name[datetime(year, month, day).weekday()],
+      "month_name": calendar.month_name[month],
+      "year": year,
+      "total": amount,
+      "things": daily_things[key],
     })
 
   return result

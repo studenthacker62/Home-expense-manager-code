@@ -11,4 +11,15 @@ class ItemTemplate1(ItemTemplate1Template):
     # Set Form properties and Data Bindings.
     super().__init__(**properties)
 
-    # Any code you write here will run before the form opens.
+    day_name = self.item["day_name"]
+    things = self.item["things"]
+    day = self.item["day"]
+    month = self.item["month_name"]
+    year = self.item["year"]
+    total = self.item["total"]
+
+    self.label_1.text = f"{day_name}, {day} {month} {year} spending is {total} "
+    self.label_4.text = "\n\n".join(t["things"] for t in things)
+    self.label_5.text = "\n\n".join(str(t["amount"]) for t in things)
+
+  # Any code you write here will run before the form opens.
