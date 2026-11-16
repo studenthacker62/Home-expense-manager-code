@@ -10,6 +10,10 @@ from plotly import graph_objects as go
 class Statictis(StatictisTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
+    total, expensive_thing_amount, expensive_thing = anvil.server.call("get_stats")
+    self.label_7.text = str(total)
+    self.label_13.text = str(expensive_thing)
+    self.label_15.text = str(expensive_thing_amount)
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):

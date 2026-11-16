@@ -118,6 +118,7 @@ def get_expense_points():
     {"time": r["Time"], "amount": r["Amount"], "thing": r["Things"]} for r in rows
   ]
 
+
 @anvil.server.callable
 def get_expense_pie_data():
   rows = app_tables.expense_table.search()
@@ -127,3 +128,33 @@ def get_expense_pie_data():
     amount = row["Amount"]
     total[thing] = total.get(thing, 0) + amount
   return [{"thing": thing, "amount": amount} for thing, amount in total.items()]
+
+
+@anvil.server.callable
+def get_stats():
+  amounts = app_tables.expense_table.search(q.fetch_only("Amount"))
+  rows = app_tables.expense_table.search(q.fetch_only("Things", "Amount"))
+
+  expensive = {}
+  expensive_thing_amount = 0
+  expensive_thing = None
+
+  for row in rows:
+    thing = row["Things"]
+    amount = row["Amount"]
+    expensive[thing] = amount
+
+    for thing, amount in expensive.items():
+      if amount > expensive_thing_amount:
+        expensive_thing_amount = amount
+        expensive_thing = thing
+
+  # highest_spending_day = 0
+  total = 0
+  for row in amounts:
+    amount = row["Amount"]
+    total += amount
+    # if amount > highest_spending_day:
+    #   highest_spending_day = amount
+
+  return total, expensive_thing_amount, expensive_thing
