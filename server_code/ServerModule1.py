@@ -134,10 +134,12 @@ def get_expense_pie_data():
 def get_stats():
   amounts = app_tables.expense_table.search(q.fetch_only("Amount"))
   rows = app_tables.expense_table.search(q.fetch_only("Things", "Amount"))
+  spending_times = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
 
   expensive = {}
   expensive_thing_amount = 0
   expensive_thing = None
+  total = 0
 
   for row in rows:
     thing = row["Things"]
@@ -149,12 +151,8 @@ def get_stats():
         expensive_thing_amount = amount
         expensive_thing = thing
 
-  # highest_spending_day = 0
-  total = 0
   for row in amounts:
     amount = row["Amount"]
     total += amount
-    # if amount > highest_spending_day:
-    #   highest_spending_day = amount
 
   return total, expensive_thing_amount, expensive_thing
