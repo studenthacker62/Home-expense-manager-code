@@ -39,7 +39,7 @@ class Dashboard(DashboardTemplate):
     ]
     self.plot_1.layout = {
       "title": "Expenses",
-      "xaxis": {"title": "Time"},
+      "xaxis": {"title": "Time", "hoverformat": "%I:%M %p"},
       "yaxis": {"title": "Amount"},
       "margin": {"t": 50},
     }

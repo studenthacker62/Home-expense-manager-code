@@ -117,3 +117,13 @@ def get_expense_points():
   return [
     {"time": r["Time"], "amount": r["Amount"], "thing": r["Things"]} for r in rows
   ]
+
+@anvil.server.callable
+def get_expense_pie_data():
+  rows = app_tables.expense_table.search()
+  total = {}
+  for row in rows:
+    thing = row["Things"]
+    amount = row["Amount"]
+    total[thing] = total.get(thing, 0) + amount
+  return [{"thing": thing, "amount": amount} for thing, amount in total.items()]
