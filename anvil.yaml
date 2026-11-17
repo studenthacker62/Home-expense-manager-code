@@ -15,18 +15,6 @@ db_schema:
       client_hidden: false
       name: Time
       type: datetime
-    - admin_ui: {order: 4.5, width: 210}
-      client_hidden: false
-      name: Month
-      type: number
-    - admin_ui: {order: 4, width: 200}
-      client_hidden: false
-      name: Day
-      type: number
-    - admin_ui: {order: 5, width: 200}
-      client_hidden: false
-      name: Year
-      type: number
     indexes: []
     server: full
     title: Expense_table

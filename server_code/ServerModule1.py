@@ -20,41 +20,48 @@ def add_expense(amount, thing):
 @anvil.server.callable
 def add_yearly_total():
   now = datetime.now(ZoneInfo("Asia/Karachi"))
-  rows = app_tables.expense_table.search(Year=now.year)
+  rows = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
   total = 0
   for row in rows:
-    total += row["Amount"] or 0
+    if row["Time"].year == now.year:
+      total += row["Amount"] or 0
   return total
 
 
 @anvil.server.callable
 def add_monthly_total():
   now = datetime.now(ZoneInfo("Asia/Karachi"))
-  rows = app_tables.expense_table.search(Month=now.month, Year=now.year)
+  rows = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
   total = 0
   for row in rows:
-    total += row["Amount"] or 0
+    if row["Time"].month == now.month and row["Time"].year == now.year:
+      total += row["Amount"] or 0
   return total
 
 
 @anvil.server.callable
 def add_daily_total():
   now = datetime.now(ZoneInfo("Asia/Karachi"))
-  rows = app_tables.expense_table.search(Day=now.day, Month=now.month, Year=now.year)
+  rows = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
   total = 0
   for row in rows:
-    total += row["Amount"] or 0
+    if (
+      row["Time"].month == now.month
+      and row["Time"].year == now.year
+      and row["Time"].day == now.day
+    ):
+      total += row["Amount"] or 0
   return total
 
 
 @anvil.server.callable
 def monthly_expense_summary():
-  expenses = app_tables.expense_table.search(q.fetch_only("Month", "Year", "Amount"))
+  expenses = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
   monthly_totals: dict[tuple[int, int], int] = {}
 
   for row in expenses:
-    month = int(row["Month"])
-    year = int(row["Year"])
+    month = int(row["Time"].month)
+    year = int(row["Time"].year)
     amount = row["Amount"] or 0
 
     key = (year, month)
@@ -74,9 +81,7 @@ def monthly_expense_summary():
 
 @anvil.server.callable
 def daily_expense_summary():
-  expenses = app_tables.expense_table.search(
-    q.fetch_only("Day", "Month", "Year", "Amount", "Things")
-  )
+  expenses = app_tables.expense_table.search(q.fetch_only("Time", "Amount", "Things"))
   daily_totals: dict[tuple[int, int, int], int] = {}
   daily_things: dict[tuple[int, int, int], list[dict]] = {}
   # daily_totals = {
@@ -85,9 +90,9 @@ def daily_expense_summary():
   # }
 
   for row in expenses:
-    day = int(row["Day"])
-    month = int(row["Month"])
-    year = int(row["Year"])
+    day = int(row["Time"].day)
+    month = int(row["Time"].month)
+    year = int(row["Time"].year)
     amount = row["Amount"] or 0
     things = row["Things"]
 
@@ -132,9 +137,7 @@ def get_expense_pie_data():
 
 @anvil.server.callable
 def get_stats():
-  amounts = app_tables.expense_table.search(q.fetch_only("Amount"))
-  rows = app_tables.expense_table.search(q.fetch_only("Things", "Amount"))
-  spending_times = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
+  rows = app_tables.expense_table.search(q.fetch_only("Things", "Amount", "Time"))
 
   expensive = {}
   expensive_thing_amount = 0
@@ -153,13 +156,12 @@ def get_stats():
         expensive_thing_amount = amount
         expensive_thing = thing
 
-  for row in spending_times:
+  for row in rows:
     time = row["Time"]
     day = time.day
     month = time.month
     year = time.year
     amount = row["Amount"]
-
     key = (year, month, day)
     daily_spending[key] = daily_spending.get(key, 0) + amount
 
@@ -173,18 +175,17 @@ def get_stats():
       highest_day = date
 
   # for calculating total
-  for row in amounts:
+  for row in rows:
     amount = row["Amount"]
     total += amount
   # for calculatig average of months:
-  spending_per_month = {}
-  Monthly_spending = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
 
-  for monthly_spending in Monthly_spending:
-    time = monthly_spending["Time"]
+  spending_per_month = {}
+  for row in rows:
+    time = row["Time"]
     month = time.month
     year = time.year
-    amount = monthly_spending["Amount"]
+    amount = row["Amount"]
     key = (month, year)
     spending_per_month[key] = spending_per_month.get(key, 0) + amount
 
