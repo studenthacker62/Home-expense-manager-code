@@ -10,10 +10,25 @@ from plotly import graph_objects as go
 class Statictis(StatictisTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
-    total, expensive_thing_amount, expensive_thing = anvil.server.call("get_stats")
+    (
+      total,
+      expensive_thing_amount,
+      expensive_thing,
+      highest_day,
+      highest_month,
+      highest_month_amount,
+      monthly_average,
+      highest_day_amount,
+    ) = anvil.server.call("get_stats")
+    year, month, day = highest_day
     self.label_7.text = str(total)
     self.label_13.text = str(expensive_thing)
     self.label_15.text = str(expensive_thing_amount)
+    self.label_8.text = f"{day}-{month}-{year}"
+    self.label_9.text = str(highest_month)
+    self.label_10.text = str(monthly_average)
+    self.label_17.text = str(highest_month_amount)
+    self.label_19.text = str(highest_day_amount)
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):

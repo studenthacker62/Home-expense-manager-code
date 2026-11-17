@@ -140,7 +140,9 @@ def get_stats():
   expensive_thing_amount = 0
   expensive_thing = None
   total = 0
+  daily_spending = {}
 
+  # for finding expensive_thing_amount expensive_thing
   for row in rows:
     thing = row["Things"]
     amount = row["Amount"]
@@ -151,8 +153,64 @@ def get_stats():
         expensive_thing_amount = amount
         expensive_thing = thing
 
+  for row in spending_times:
+    time = row["Time"]
+    day = time.day
+    month = time.month
+    year = time.year
+    amount = row["Amount"]
+
+    key = (year, month, day)
+    daily_spending[key] = daily_spending.get(key, 0) + amount
+
+  highest_day = None
+  highest_day_amount = 0
+
+  # for finding day with highest spending
+  for date, amount in daily_spending.items():
+    if amount > highest_day_amount:
+      highest_day_amount = amount
+      highest_day = date
+
+  # for calculating total
   for row in amounts:
     amount = row["Amount"]
     total += amount
+  # for calculatig average of months:
+  spending_per_month = {}
+  Monthly_spending = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
 
-  return total, expensive_thing_amount, expensive_thing
+  for monthly_spending in Monthly_spending:
+    time = monthly_spending["Time"]
+    month = time.month
+    year = time.year
+    amount = monthly_spending["Amount"]
+    key = (month, year)
+    spending_per_month[key] = spending_per_month.get(key, 0) + amount
+
+  monthly_average = 0
+  no_of_months = 0
+  highest_month = None
+  highest_month_amount = 0
+
+  for (month, year), amount in spending_per_month.items():
+    if amount > highest_month_amount:
+      highest_month_amount = amount
+      highest_month = month
+
+  if highest_month is not None:
+    highest_month = calendar.month_name[highest_month]
+  no_of_months = len(spending_per_month)
+  if no_of_months > 0:
+    monthly_average = f"{sum(spending_per_month.values()) / no_of_months:.2f}"
+
+  return (
+    total,
+    expensive_thing_amount,
+    expensive_thing,
+    highest_day,
+    highest_month,
+    highest_month_amount,
+    monthly_average,
+    highest_day_amount,
+  )
