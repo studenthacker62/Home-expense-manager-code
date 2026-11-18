@@ -1,10 +1,13 @@
-from anvil import *
+import math
+
+import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
+from anvil import *
 from anvil.tables import app_tables
-import anvil.server
-from ._anvil_designer import StatictisTemplate
 from plotly import graph_objects as go
+
+from ._anvil_designer import StatictisTemplate
 
 
 class Statictis(StatictisTemplate):
@@ -37,24 +40,98 @@ class Statictis(StatictisTemplate):
 
   @handle("plot_1", "show")
   def plot_1_show(self, **event_args):
-    """This method is called when the Plot is shown on the screen"""
-    rows = anvil.server.call("get_expense_pie_data")
-    things = [r["thing"] for r in rows]
-    amounts = [r["amount"] for r in rows]
-    self.plot_1.data = [
-      go.Pie(
-        labels=things,
-        values=amounts,
-        hole=0.3,
-        textinfo="label+percent",
-        hovertemplate="Thing: %{label}<br>"
-        "Amount: Rs. %{value}<br>"
-        "Percentage: %{percent}"
-        "<extra></extra>",
-      )
+    rows = anvil.server.call("get_expense_points")
+
+    # Total amount per item name
+    totals = {}
+    for r in rows:
+      totals[r["thing"]] = totals.get(r["thing"], 0) + r["amount"]
+    total = sum(totals.values())
+
+    # Every item, biggest first
+    items = sorted(totals.items(), key=lambda x: -x[1])
+
+    # One distinct color per item (no imports needed)
+    def hsv_to_hex(h, s, v):
+      i = int(h * 6)
+      f = h * 6 - i
+      p, q, t = v * (1 - s), v * (1 - f * s), v * (1 - (1 - f) * s)
+      r_, g_, b_ = [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)][
+        i % 6
+      ]
+      return "#%02x%02x%02x" % (int(r_ * 255), int(g_ * 255), int(b_ * 255))
+
+    colors = [
+      hsv_to_hex((i * 0.618033988749895) % 1, 0.65, 0.95 if i % 2 == 0 else 0.8)
+      for i in range(len(items))
     ]
+
+    # Drawing size: at least 3% of the ring so tiny items stay visible
+    weights = [max(v, 0.03 * total) for _, v in items]
+    wsum = sum(weights)
+
+    # One rounded arc per item
+    traces, start = [], 90
+    for i, ((name, val), w) in enumerate(zip(items, weights)):
+      span = 360 * w / wsum
+      pad = min(4, span / 3)
+      n = int(span * 2) + 2
+      angles = [
+        math.radians(start - pad - (span - 2 * pad) * k / (n - 1)) for k in range(n)
+      ]
+      start -= span
+      tip = "<b>%s</b><br>Rs %s<br>%.2f%%" % (
+        name,
+        format(val, ",.0f"),
+        val / total * 100,
+      )
+      traces.append(
+        go.Scatter(
+          x=[math.cos(a) for a in angles],
+          y=[math.sin(a) for a in angles],
+          mode="lines",
+          line=dict(color=colors[i], width=14, shape="spline"),
+          text=[tip] * n,
+          hovertemplate="%{text}<extra></extra>",
+        )
+      )
+
+    self.plot_1.data = traces
     self.plot_1.layout = {
-      "title": "Expense Distribution",
-      "showlegend": True,
-      "margin": {"t": 50},
+      "showlegend": False,
+      "paper_bgcolor": "white",
+      "plot_bgcolor": "white",
+      "margin": {"t": 20, "b": 20, "l": 20, "r": 20},
+      "xaxis": {"visible": False, "range": [-1.15, 1.15], "fixedrange": True},
+      "yaxis": {
+        "visible": False,
+        "range": [-1.15, 1.15],
+        "scaleanchor": "x",
+        "fixedrange": True,
+      },
+      "annotations": [
+        {
+          "text": "Total Expenses",
+          "showarrow": False,
+          "x": 0.5,
+          "y": 0.57,
+          "xref": "paper",
+          "yref": "paper",
+          "font": {"size": 15, "color": "#888"},
+        },
+        {
+          "text": "<b>Rs %s</b>" % format(total, ",.0f"),
+          "showarrow": False,
+          "x": 0.5,
+          "y": 0.46,
+          "xref": "paper",
+          "yref": "paper",
+          "font": {"size": 26, "color": "#222"},
+        },
+      ],
+      "hoverlabel": {
+        "bgcolor": "black",
+        "bordercolor": "black",
+        "font": {"color": "white", "size": 13},
+      },
     }

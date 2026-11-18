@@ -1,10 +1,13 @@
-from ._anvil_designer import DashboardTemplate
-from anvil import *
+from datetime import date, timedelta
+
+import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
-from anvil.tables import app_tables
-import anvil.server
 import plotly.graph_objects as go
+from anvil import *
+from anvil.tables import app_tables
+
+from ._anvil_designer import DashboardTemplate
 
 
 class Dashboard(DashboardTemplate):
@@ -22,27 +25,56 @@ class Dashboard(DashboardTemplate):
 
   @handle("plot_1", "show")
   def plot_1_show(self, **event_args):
-    """This method is called when the Plot is shown on the screen"""
-    rows = anvil.server.call("get_expense_points")
-    xs = [r["time"] for r in rows]
-    ys = [r["amount"] for r in rows]
-    self.plot_1.data = [
-      go.Scatter(
-        x=xs,
-        y=ys,
-        mode="lines+markers",
-        name="Expenses",
-        text=[r["thing"] for r in rows],
-        hovertemplate="%{text}<br>%{y}<br>%{x}<extra></extra>",
-        line=dict(color="#6750A4", width=2),
-      )
-    ]
-    self.plot_1.layout = {
-      "title": "Expenses",
-      "xaxis": {"title": "Time", "hoverformat": "%I:%M %p"},
-      "yaxis": {"title": "Amount"},
-      "margin": {"t": 50},
-    }
+      rows = anvil.server.call("get_expense_points")
+
+      # Per day: total, and amount per item name (same name gets added together)
+      totals, items = {}, {}
+      for r in rows:
+          d = r["time"].date()
+          totals[d] = totals.get(d, 0) + r["amount"]
+          day_items = items.setdefault(d, {})
+          day_items[r["thing"]] = day_items.get(r["thing"], 0) + r["amount"]
+
+      days = sorted(totals)
+      xs = [d.strftime("%b %d") for d in days]
+      ys = [totals[d] for d in days]
+      colors = ["#7c5cf0" if y == max(ys) else "#cfc4f7" for y in ys]
+
+      # Tooltip text for each day
+      tips = []
+      for d in days:
+          ranked = sorted(items[d].items(), key=lambda x: -x[1])   # biggest first
+          lines = ["• %s: %s" % (t, format(a, ",.0f")) for t, a in ranked[:5]]
+          if len(ranked) > 5:
+              lines.append("+%d more" % (len(ranked) - 5))
+          tips.append(
+              "<b>Rs %s</b><br>"
+              "<span style='color:#888'>%s</span><br>"
+              "──────────────<br>%s"
+              % (format(totals[d], ",.0f"), d.strftime("%d/%m/%Y"), "<br>".join(lines))
+          )
+
+      self.plot_1.data = [go.Bar(
+          x=xs, y=ys,
+          marker=dict(color=colors),
+          hovertext=tips,
+          hovertemplate="%{hovertext}<extra></extra>",
+      )]
+      self.plot_1.layout = {
+          "title": "Spending",
+          "barcornerradius": 8,
+          "bargap": 0.35,
+          "plot_bgcolor": "white",
+          "paper_bgcolor": "white",
+          "xaxis": {"type": "category", "fixedrange": True},
+          "yaxis": {"gridcolor": "#eee", "zeroline": False, "fixedrange": True},
+          "hoverlabel": {
+              "bgcolor": "white",
+              "bordercolor": "#e5e5e5",
+              "font": {"color": "#222", "size": 13},
+              "align": "left",
+          },
+      }
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):
