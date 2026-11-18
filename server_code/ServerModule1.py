@@ -12,9 +12,7 @@ from anvil.tables import app_tables
 @anvil.server.callable
 def add_expense(amount, thing):
   now = datetime.now(ZoneInfo("Asia/Karachi"))
-  app_tables.expense_table.add_row(
-    Amount=amount, Things=thing, Time=now, Month=now.month, Day=now.day, Year=now.year
-  )
+  app_tables.expense_table.add_row(Amount=amount, Things=thing, Time=now)
 
 
 @anvil.server.callable
