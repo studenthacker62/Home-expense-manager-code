@@ -16,13 +16,13 @@ class Dashboard(DashboardTemplate):
     super().__init__(**properties)
 
     daily_total_balance = anvil.server.call("add_daily_total")
-    self.daily_balance_label.text = f"Rs {daily_total_balance:,.0f}"
+    self.daily_balance_label.text = f"Rs.{daily_total_balance:,.0f}"
 
     monthly_total_balance = anvil.server.call("add_monthly_total")
-    self.monthly_balance_label.text = f"Rs {monthly_total_balance:,.0f}"
+    self.monthly_balance_label.text = f"Rs.{monthly_total_balance:,.0f}"
 
     yearly_total_balance = anvil.server.call("add_yearly_total")
-    self.yearly_balance_label.text = f"Rs {yearly_total_balance:,.0f}"
+    self.yearly_balance_label.text = f"Rs.{yearly_total_balance:,.0f}"
 
     today = date.today()
     self.current_month = date(today.year, today.month, 1)
@@ -103,11 +103,11 @@ class Dashboard(DashboardTemplate):
         tips.append("No expenses")
         continue
       ranked = sorted(items[d].items(), key=lambda x: -x[1])
-      lines = ["• %s: %s" % (t, format(a, ",.0f")) for t, a in ranked[:5]]
+      lines = ["• %s: Rs.%s" % (t, format(a, ",.0f")) for t, a in ranked[:5]]
       if len(ranked) > 5:
         lines.append("+%d more" % (len(ranked) - 5))
       tips.append(
-        "<b>Rs %s</b><br>"
+        "<b>Rs.%s</b><br>"
         "<span style='color:#888'>%s</span><br>"
         "──────────────<br>%s"
         % (

@@ -201,7 +201,7 @@ def get_stats():
     highest_month = calendar.month_name[highest_month]
   no_of_months = len(spending_per_month)
   if no_of_months > 0:
-    monthly_average = f"{sum(spending_per_month.values()) / no_of_months:.2f}"
+    monthly_average = sum(spending_per_month.values()) / no_of_months
 
   return (
     total,

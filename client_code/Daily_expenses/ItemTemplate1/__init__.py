@@ -18,8 +18,8 @@ class ItemTemplate1(ItemTemplate1Template):
     year = self.item["year"]
     total = self.item["total"]
 
-    self.label_1.text = f"{day_name}, {day} {month} {year} spending: Rs {total:,.0f}"
+    self.label_1.text = f"{day_name}, {day} {month} {year} spending: Rs.{total:,.0f}"
     self.label_4.text = "\n\n".join(t["things"] for t in things)
-    self.label_5.text = "\n\n".join(f"Rs {t['amount']:,.0f}" for t in things)
+    self.label_5.text = "\n\n".join(f"Rs.{t['amount']:,.0f}" for t in things)
 
   # Any code you write here will run before the form opens.

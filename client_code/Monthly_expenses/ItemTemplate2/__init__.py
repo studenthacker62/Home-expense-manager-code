@@ -14,6 +14,6 @@ class ItemTemplate2(ItemTemplate2Template):
     year = self.item["year"]
     total = self.item["total"]
     
-    self.label_1.text = f"{month} {year} spending: Rs {total:,.0f}"
+    self.label_1.text = f"{month} {year} spending: Rs.{total:,.0f}"
 
     # Any code you write here will run before the form opens.

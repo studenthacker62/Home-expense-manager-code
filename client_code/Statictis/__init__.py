@@ -24,14 +24,14 @@ class Statictis(StatictisTemplate):
       highest_day_amount,
     ) = anvil.server.call("get_stats")
     year, month, day = highest_day
-    self.label_7.text = f"Rs {total:,0f}"
+    self.label_7.text = f"Rs.{total:,.0f}"
     self.label_13.text = str(expensive_thing)
-    self.label_15.text = str(expensive_thing_amount)
-    self.label_8.text = f"{day}-{month}-{year}"
+    self.label_15.text = f"Rs.{expensive_thing_amount:,.0f}"
+    self.label_8.text = f"{day}/{month}/{year}"
     self.label_9.text = str(highest_month)
-    self.label_10.text = str(monthly_average)
-    self.label_17.text = str(highest_month_amount)
-    self.label_19.text = str(highest_day_amount)
+    self.label_10.text = f"Rs.{monthly_average:,.0f}"
+    self.label_17.text = f"Rs.{highest_month_amount:,.0f}"
+    self.label_19.text = f"Rs.{highest_day_amount:,.0f}"
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):
@@ -80,7 +80,7 @@ class Statictis(StatictisTemplate):
         math.radians(start - pad - (span - 2 * pad) * k / (n - 1)) for k in range(n)
       ]
       start -= span
-      tip = "<b>%s</b><br>Rs %s<br>%.2f%%" % (
+      tip = "<b>%s</b><br>Rs.%s<br>%.2f%%" % (
         name,
         format(val, ",.0f"),
         val / total * 100,
