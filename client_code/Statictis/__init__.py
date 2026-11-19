@@ -2,7 +2,7 @@ import math
 
 import anvil.server
 import anvil.tables as tables
-import anvil.tables.query as q
+import anvil.tables.query as Q
 from anvil import *
 from anvil.tables import app_tables
 from plotly import graph_objects as go
@@ -24,7 +24,7 @@ class Statictis(StatictisTemplate):
       highest_day_amount,
     ) = anvil.server.call("get_stats")
     year, month, day = highest_day
-    self.label_7.text = str(total)
+    self.label_7.text = f"Rs {total:,0f}"
     self.label_13.text = str(expensive_thing)
     self.label_15.text = str(expensive_thing_amount)
     self.label_8.text = f"{day}-{month}-{year}"

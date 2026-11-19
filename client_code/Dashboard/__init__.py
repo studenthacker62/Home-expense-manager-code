@@ -16,13 +16,13 @@ class Dashboard(DashboardTemplate):
     super().__init__(**properties)
 
     daily_total_balance = anvil.server.call("add_daily_total")
-    self.daily_balance_label.text = str(daily_total_balance)
+    self.daily_balance_label.text = f"Rs {daily_total_balance:,.0f}"
 
     monthly_total_balance = anvil.server.call("add_monthly_total")
-    self.monthly_balance_label.text = str(monthly_total_balance)
+    self.monthly_balance_label.text = f"Rs {monthly_total_balance:,.0f}"
 
     yearly_total_balance = anvil.server.call("add_yearly_total")
-    self.yearly_balance_label.text = str(yearly_total_balance)
+    self.yearly_balance_label.text = f"Rs {yearly_total_balance:,.0f}"
 
     today = date.today()
     self.current_month = date(today.year, today.month, 1)
