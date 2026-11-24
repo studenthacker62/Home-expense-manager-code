@@ -1415,3 +1415,7 @@ div.plot-container.plotly svg.main-svg {
 .plotly .modebar {
   display: none !important;
 }
+.anvil-role-compact-button button {
+  padding: 2px 16px;
+  min-height: 32px;
+}
