@@ -1,18 +1,5 @@
 components:
 - components:
-  - components:
-    - layout_properties: {grid_position: 'JOEBNG,UYDLSP'}
-      name: label_7
-      properties: {font_size: 22, role: title, text: Yearly total}
-      type: Label
-    - layout_properties: {grid_position: 'IUNKBG,YZRQHC'}
-      name: yearly_balance_label
-      properties: {text: Balance}
-      type: Label
-    layout_properties: {grid_position: 'KQXHEO,GVXUUG'}
-    name: outlined_card_4
-    properties: {role: outlined-card}
-    type: ColumnPanel
   - layout_properties: {grid_position: 'GZHARD,LLSPXY'}
     name: spacer_6
     properties: {height: 32}
@@ -43,28 +30,41 @@ components:
     name: outlined_card_2
     properties: {role: outlined-card}
     type: ColumnPanel
+  - components:
+    - layout_properties: {grid_position: 'GDQOMF,HCNTLX'}
+      name: label_7
+      properties: {font_size: 22, role: title, text: Yearly total}
+      type: Label
+    - layout_properties: {grid_position: 'JXABLS,CMOWDV'}
+      name: yearly_balance_label
+      properties: {text: Balance}
+      type: Label
+    layout_properties: {grid_position: 'OOPVNB,JWOBES'}
+    name: outlined_card_4
+    properties: {role: outlined-card}
+    type: ColumnPanel
   - layout_properties: {grid_position: 'IVMKFG,GTWKXP'}
     name: spacer_2
     properties: {height: 32}
     type: Spacer
+  - layout_properties: {grid_position: 'COLWBQ,FGMUAF'}
+    name: prev_button
+    properties: {align: right, role: outlined-button, text: <}
+    type: Button
   - layout_properties: {grid_position: 'COLWBQ,RLUGLR'}
     name: month_label
     properties: {align: center, role: title}
     type: Label
+  - layout_properties: {grid_position: 'COLWBQ,HQWGHO'}
+    name: next_button
+    properties: {align: left, role: outlined-button, text: '>'}
+    type: Button
   - components:
     - components:
       - layout_properties: {width: 898.889}
         name: plot_1
         properties: {}
         type: Plot
-      - layout_properties: {}
-        name: prev_button
-        properties: {role: outlined-button, text: <}
-        type: Button
-      - layout_properties: {}
-        name: next_button
-        properties: {align: center, role: outlined-button, text: '>'}
-        type: Button
       layout_properties: {grid_position: 'WBNXZG,FHMIIO'}
       name: flow_panel_1
       properties: {}

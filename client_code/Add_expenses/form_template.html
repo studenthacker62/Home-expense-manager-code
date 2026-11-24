@@ -1,11 +1,11 @@
 <anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html">
-  <anvil-component type="ColumnPanel" name="content_panel" container:slot="default">
+  <anvil-component type="ColumnPanel" name="content_panel" prop:col_spacing="small" container:slot="default">
     <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="outlined-card" container:grid_position="DBVKDK,WWLYCL">
       <anvil-component type="DropDown" name="things_drop_down" prop:items='["Fruit/Vegetables","Grocery items","Medical items","Cylinder/gas","Bike Petrol","Bike services/maintenance","Refreshment","Stationery items","Hardware items","Car petrol","Car services/maintenance","Electricity","Educational spending","Water","Clothing/garments","Milk","Traveling","Events","Pocketmoney","Traveling","Other","","","",""]' prop:include_placeholder="true" prop:placeholder="Select category" container:grid_position="HNDUSK,DKRXLM"></anvil-component>
-      <anvil-component type="TextBox" name="amount_text_box" prop:placeholder="Amount.." prop:type="number" container:grid_position="HNDUSK,LKUPIP"></anvil-component>
     </anvil-component>
     <anvil-component type="Spacer" name="spacer_1" prop:height="32" container:grid_position="BXRAYB,IIQUAQ"></anvil-component>
-    <anvil-component type="Button" name="Enter_button" prop:text="Enter" prop:role="outlined-button" container:grid_position="NHQFTB,SQXCWK"></anvil-component>
+    <anvil-component type="TextBox" name="amount_text_box" prop:placeholder="Amount.." prop:type="number" prop:align="left" container:grid_position="NHQFTB,YMPPRY"></anvil-component>
+    <anvil-component type="Button" name="Enter_button" prop:text=" Add expense" prop:role="outlined-button" prop:align="center" prop:icon_align="left_edge" container:grid_position="HDXZIF,WQNDBE"></anvil-component>
   </anvil-component>
   <anvil-component type="FlowPanel" name="navbar_links" container:slot="nav-right">
     <anvil-component type="Button" name="back_button" prop:text="back" prop:role="outlined-button"></anvil-component>

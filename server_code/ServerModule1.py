@@ -149,10 +149,10 @@ def get_stats():
     amount = row["Amount"]
     expensive[thing] = amount
 
-    for thing, amount in expensive.items():
-      if amount > expensive_thing_amount:
-        expensive_thing_amount = amount
-        expensive_thing = thing
+  for thing, amount in expensive.items():
+    if amount > expensive_thing_amount:
+      expensive_thing_amount = amount
+      expensive_thing = thing
 
   for row in rows:
     time = row["Time"]
