@@ -1,11 +1,14 @@
 <anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html">
-  <anvil-component type="ColumnPanel" name="content_panel" prop:col_spacing="small" prop:col_widths='"{\"YMPPRY\":30,\"FKMZSR\":30}"' container:slot="default">
-    <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="outlined-card" container:grid_position="DBVKDK,WWLYCL">
-      <anvil-component type="DropDown" name="things_drop_down" prop:items='["Fruit/Vegetables","Grocery items","Medical items","Cylinder/gas","Bike Petrol","Bike services/maintenance","Refreshment","Stationery items","Hardware items","Car petrol","Car services/maintenance","Electricity","Educational spending","Water","Clothing/garments","Milk","Traveling","Events","Pocketmoney","Traveling","Other","","","",""]' prop:include_placeholder="true" prop:placeholder="Select category" container:grid_position="HNDUSK,DKRXLM"></anvil-component>
+  <anvil-component type="ColumnPanel" name="content_panel" prop:col_spacing="small" prop:col_widths='"{}"' container:slot="default">
+    <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="outlined-card" container:grid_position="MWHORK,DBPXNH">
+      <anvil-component type="Button" name="regular" prop:text="Regular" prop:role="outlined-button" container:grid_position="EMYSNY,QUQDZW"></anvil-component>
+      <anvil-component type="Button" name="traveling" prop:text="Traveling" prop:role="outlined-button" container:grid_position="EMYSNY,GEJVIV"></anvil-component>
+      <anvil-component type="Spacer" name="spacer_2" prop:height="32" container:grid_position="BAPVDB,UQIYJM"></anvil-component>
+      <anvil-component type="DropDown" name="things_drop_down" prop:items='["Fruit/Vegetables","Grocery items","Medical items","Cylinder/gas","Bike Petrol","Bike services/maintenance","Refreshment","Stationery items","Hardware items","Car petrol","Car services/maintenance","Electricity","Educational spending","Water","Clothing/garments","Milk","Traveling","Events","Pocketmoney","Traveling","Other","","","",""]' prop:include_placeholder="true" prop:placeholder="Select category" container:grid_position="ZYREVN,ZFFUWG"></anvil-component>
+      <anvil-component type="Spacer" name="spacer_1" prop:height="32" container:grid_position="VJXUBV,JFUEMT"></anvil-component>
+      <anvil-component type="TextBox" name="amount_text_box" prop:placeholder="Amount.." prop:type="number" prop:align="left" prop:margin='[null,"100",null,null]' container:grid_position="TZBUZL,ROPRFK"></anvil-component>
+      <anvil-component type="Button" name="Enter_button" prop:text="Add expense" prop:role="outlined-button" prop:enabled="true" prop:spacing='{"padding":["4","16","4","16"],"margin":[0,"100","0","100"]}' container:grid_position="DDTUHL,DSJDQL"></anvil-component>
     </anvil-component>
-    <anvil-component type="Spacer" name="spacer_1" prop:height="32" container:grid_position="BXRAYB,IIQUAQ"></anvil-component>
-    <anvil-component type="TextBox" name="amount_text_box" prop:placeholder="Amount.." prop:type="number" prop:align="left" prop:margin='[null,"100",null,null]' container:grid_position="NHQFTB,YMPPRY"></anvil-component>
-    <anvil-component type="Button" name="Enter_button" prop:text="Add expense" prop:role="outlined-button" prop:enabled="true" prop:spacing='{"padding":["4","16","4","16"],"margin":[0,"100","0","100"]}' container:grid_position="NHQFTB,FKMZSR"></anvil-component>
   </anvil-component>
   <anvil-component type="FlowPanel" name="navbar_links" container:slot="nav-right">
     <anvil-component type="Button" name="back_button" prop:text="back" prop:role="outlined-button"></anvil-component>

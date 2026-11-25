@@ -43,3 +43,8 @@ class Add_expenses(Add_expensesTemplate):
   def clear_inputs(self):
     self.amount_text_box.text = None
     self.things_drop_down.selected_value = None
+
+  @handle("traveling", "click")
+  def traveling_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    pass  # Write Code Here
