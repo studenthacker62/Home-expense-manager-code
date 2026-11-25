@@ -332,3 +332,5 @@ roles:
 - components: [TextBox, TextArea, DatePicker, DropDown]
   name: input-error
 - {components: null, name: compact-button}
+- {name: select-on}
+- {name: select-off}

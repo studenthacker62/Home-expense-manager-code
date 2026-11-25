@@ -35,8 +35,11 @@ class Add_expenses(Add_expensesTemplate):
     if not thing:
       Notification("Please select category").show()
       return
+    if self.expense_type == "Traveling":
+      anvil.server.call("add_expense", amount, thing, "Traveling")
+    elif self.expense_type == "Regular":
+      anvil.server.call("add_expense", amount, thing, "Regular")
 
-    anvil.server.call("add_expense", amount, thing)
     Notification("Expense is added").show()
     self.clear_inputs()
 
@@ -46,5 +49,36 @@ class Add_expenses(Add_expensesTemplate):
 
   @handle("traveling", "click")
   def traveling_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    pass  # Write Code Here
+    """Toggle Traveling. Only one of Regular / Traveling can be selected."""
+    if self.traveling.role == "select-on":
+      # Pressed again: deselect
+      self.traveling.role = "select-off"
+      self.traveling.icon = ""
+      self.expense_type = None
+      self.outlined_card_1.visible = False
+    else:
+      # Select Traveling, deselect Regular
+      self.traveling.role = "select-on"
+      self.traveling.icon = "fa:check"
+      self.regular.role = "select-off"
+      self.regular.icon = ""
+      self.expense_type = "Traveling"
+      self.outlined_card_1.visible = True
+
+  @handle("regular", "click")
+  def regular_click(self, **event_args):
+    """Toggle Regular. Only one of Regular / Traveling can be selected."""
+    if self.regular.role == "select-on":
+      # Pressed again: deselect
+      self.regular.role = "select-off"
+      self.regular.icon = ""
+      self.expense_type = None
+      self.outlined_card_1.visible = False
+    else:
+      # Select Regular, deselect Traveling
+      self.regular.role = "select-on"
+      self.regular.icon = "fa:check"
+      self.traveling.role = "select-off"
+      self.traveling.icon = ""
+      self.expense_type = "Regular"
+      self.outlined_card_1.visible = True

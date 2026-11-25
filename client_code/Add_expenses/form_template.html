@@ -1,9 +1,9 @@
 <anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html">
   <anvil-component type="ColumnPanel" name="content_panel" prop:col_spacing="small" prop:col_widths='"{}"' container:slot="default">
-    <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="outlined-card" container:grid_position="MWHORK,DBPXNH">
-      <anvil-component type="Button" name="regular" prop:text="Regular" prop:role="outlined-button" container:grid_position="EMYSNY,QUQDZW"></anvil-component>
-      <anvil-component type="Button" name="traveling" prop:text="Traveling" prop:role="outlined-button" container:grid_position="EMYSNY,GEJVIV"></anvil-component>
-      <anvil-component type="Spacer" name="spacer_2" prop:height="32" container:grid_position="BAPVDB,UQIYJM"></anvil-component>
+    <anvil-component type="Button" name="regular" prop:text="Regular" prop:role="select-off" prop:icon="" container:grid_position="XPFZZV,JGRTCY"></anvil-component>
+    <anvil-component type="Button" name="traveling" prop:text="Traveling" prop:role="select-off" container:grid_position="XPFZZV,ARQLEZ"></anvil-component>
+    <anvil-component type="Spacer" name="spacer_2" prop:height="32" container:grid_position="IXKHIZ,GTYAYQ"></anvil-component>
+    <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="outlined-card" prop:visible="false" container:grid_position="MWHORK,DBPXNH">
       <anvil-component type="DropDown" name="things_drop_down" prop:items='["Fruit/Vegetables","Grocery items","Medical items","Cylinder/gas","Bike Petrol","Bike services/maintenance","Refreshment","Stationery items","Hardware items","Car petrol","Car services/maintenance","Electricity","Educational spending","Water","Clothing/garments","Milk","Traveling","Events","Pocketmoney","Traveling","Other","","","",""]' prop:include_placeholder="true" prop:placeholder="Select category" container:grid_position="ZYREVN,ZFFUWG"></anvil-component>
       <anvil-component type="Spacer" name="spacer_1" prop:height="32" container:grid_position="VJXUBV,JFUEMT"></anvil-component>
       <anvil-component type="TextBox" name="amount_text_box" prop:placeholder="Amount.." prop:type="number" prop:align="left" prop:margin='[null,"100",null,null]' container:grid_position="TZBUZL,ROPRFK"></anvil-component>
