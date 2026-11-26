@@ -46,6 +46,11 @@ class Add_expenses(Add_expensesTemplate):
   def clear_inputs(self):
     self.amount_text_box.text = None
     self.things_drop_down.selected_value = None
+    self.outlined_card_1.visible = False
+    self.regular.role = "select-off"
+    self.regular.icon = ""
+    self.traveling.role = "select-off"
+    self.traveling.icon = ""
 
   @handle("traveling", "click")
   def traveling_click(self, **event_args):
@@ -82,3 +87,5 @@ class Add_expenses(Add_expensesTemplate):
       self.traveling.icon = ""
       self.expense_type = "Regular"
       self.outlined_card_1.visible = True
+    # self.clear_inputs()
+

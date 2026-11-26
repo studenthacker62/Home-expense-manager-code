@@ -124,7 +124,7 @@ def daily_expense_summary():
 def get_expense_points():
   rows = app_tables.expense_table.search(tables.order_by("Time"))
   return [
-    {"time": r["Time"], "amount": r["Amount"], "thing": r["Things"]} for r in rows
+    {"time": r["Time"], "amount": r["Amount"], "thing": r["Things"],"type":r['Type']} for r in rows
   ]
 
 

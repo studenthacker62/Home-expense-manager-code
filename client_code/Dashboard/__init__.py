@@ -73,29 +73,30 @@ class Dashboard(DashboardTemplate):
       self.current_month = next_m
       self.draw_chart()
 
+
   def draw_chart(self):
     yr, mo = self.current_month.year, self.current_month.month
-
-    # Only this month's rows
+  
     month_rows = [
       r for r in (self.rows or []) if r["time"].year == yr and r["time"].month == mo
     ]
-
-    # Per day: total, and amount per item name
-    totals, items = {}, {}
+  
+    # Per day: total, and per (item name, type) amount
+    totals = {}
+    items = {}  # items[day] = {(name, type): amount}
     for r in month_rows:
       d = r["time"].day
       totals[d] = totals.get(d, 0) + r["amount"]
       day_items = items.setdefault(d, {})
-      day_items[r["thing"]] = day_items.get(r["thing"], 0) + r["amount"]
-
-    # Every day of the month, including empty ones
+      key = (r["thing"], r["type"])
+      day_items[key] = day_items.get(key, 0) + r["amount"]
+  
     days = range(1, calendar.monthrange(yr, mo)[1] + 1)
-    xs = [str(d) for d in days]  # "1", "2", ... "31"
+    xs = [str(d) for d in days]
     ys = [totals.get(d, 0) for d in days]
     top = max(ys) if any(ys) else None
     colors = ["#7c5cf0" if v == top else "#cfc4f7" for v in ys]
-
+  
     # Tooltips
     tips = []
     for d in days:
@@ -103,7 +104,13 @@ class Dashboard(DashboardTemplate):
         tips.append("No expenses")
         continue
       ranked = sorted(items[d].items(), key=lambda x: -x[1])
-      lines = ["• %s: Rs.%s" % (t, format(a, ",.0f")) for t, a in ranked[:5]]
+      lines = []
+      for (name, kind), amt in ranked[:5]:
+        if kind == "Travel":
+          tag = "<span style='color:#e67e22'>[Travel]</span>"
+        else:
+          tag = "<span style='color:#7c5cf0'>[Regular]</span>"
+        lines.append("• %s: Rs.%s %s" % (name, format(amt, ",.0f"), tag))
       if len(ranked) > 5:
         lines.append("+%d more" % (len(ranked) - 5))
       tips.append(
@@ -116,11 +123,10 @@ class Dashboard(DashboardTemplate):
           "<br>".join(lines),
         )
       )
-
-    # Update month label and disable "next" on the current month
+  
     self.month_label.text = self.current_month.strftime("%B %Y")
     self._update_nav_buttons()
-
+  
     self.plot_1.data = [
       go.Bar(
         x=xs,
