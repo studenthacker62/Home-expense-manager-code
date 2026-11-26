@@ -55,7 +55,7 @@ def add_daily_total():
 @anvil.server.callable
 def monthly_expense_summary():
   expenses = app_tables.expense_table.search(q.fetch_only("Time", "Amount"))
-  monthly_totals: dict[tuple[int, int], int] = {}
+  monthly_totals: dict[tuple[int, int, str], int] = {}
 
   for row in expenses:
     month = int(row["Time"].month)
@@ -81,7 +81,7 @@ def monthly_expense_summary():
 def daily_expense_summary():
   expenses = app_tables.expense_table.search(q.fetch_only("Time", "Amount", "Things"))
   daily_totals: dict[tuple[int, int, int], int] = {}
-  daily_things: dict[tuple[int, int, int], list[dict]] = {}
+  daily_things: dict[tuple[int, int, int, str], list[dict]] = {}
   # daily_totals = {
   #     (2026, 10, 13): 500,
   #     (2026, 10, 14): 300
@@ -91,22 +91,28 @@ def daily_expense_summary():
     day = int(row["Time"].day)
     month = int(row["Time"].month)
     year = int(row["Time"].year)
+    type = row["Type"]
     amount = row["Amount"] or 0
     things = row["Things"]
 
-    key = (year, month, day)
+    key = (year, month, day, type)
     daily_totals[key] = daily_totals.get(key, 0) + amount
-    daily_things.setdefault(key, []).append({"things": things, "amount": amount})
+    daily_things.setdefault(key, []).append({
+      "things": things,
+      "amount": amount,
+      "type": type,
+    })
 
   result = []
   for key, amount in sorted(daily_totals.items(), reverse=True):
-    year, month, day = key
+    year, month, day, type = key
     # amount is total after adding expenses of every month
     result.append({
       "day": day,
       "day_name": calendar.day_name[datetime(year, month, day).weekday()],
       "month_name": calendar.month_name[month],
       "year": year,
+      "type": type,
       "total": amount,
       "things": daily_things[key],
     })

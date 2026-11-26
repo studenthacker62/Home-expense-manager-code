@@ -14,11 +14,12 @@ class ItemTemplate1(ItemTemplate1Template):
     day_name = self.item["day_name"]
     things = self.item["things"]
     day = self.item["day"]
+    type=self.item["type"]
     month = self.item["month_name"]
     year = self.item["year"]
     total = self.item["total"]
 
-    self.label_1.text = f"{day_name}, {day} {month} {year} spending: Rs.{total:,.0f}"
+    self.label_1.text = f"{day_name}, {day} {month} {year} spending: Rs.{total:,.0f} ({type})"
     self.label_4.text = "\n\n".join(t["things"] for t in things)
     self.label_5.text = "\n\n".join(f"Rs.{t['amount']:,.0f}" for t in things)
 

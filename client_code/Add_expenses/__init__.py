@@ -35,8 +35,8 @@ class Add_expenses(Add_expensesTemplate):
     if not thing:
       Notification("Please select category").show()
       return
-    if self.expense_type == "Traveling":
-      anvil.server.call("add_expense", amount, thing, "Traveling")
+    if self.expense_type == "Travel":
+      anvil.server.call("add_expense", amount, thing, "Travel")
     elif self.expense_type == "Regular":
       anvil.server.call("add_expense", amount, thing, "Regular")
 
@@ -62,7 +62,7 @@ class Add_expenses(Add_expensesTemplate):
       self.traveling.icon = "fa:check"
       self.regular.role = "select-off"
       self.regular.icon = ""
-      self.expense_type = "Traveling"
+      self.expense_type = "Travel"
       self.outlined_card_1.visible = True
 
   @handle("regular", "click")
