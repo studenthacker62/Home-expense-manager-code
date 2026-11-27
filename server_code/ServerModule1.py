@@ -124,18 +124,56 @@ def daily_expense_summary():
 def get_expense_points():
   rows = app_tables.expense_table.search(tables.order_by("Time"))
   return [
-    {"time": r["Time"], "amount": r["Amount"], "thing": r["Things"],"type":r['Type']} for r in rows
+    {"time": r["Time"], "amount": r["Amount"], "thing": r["Things"], "type": r["Type"]}
+    for r in rows
   ]
 
-
+TYPE_COLUMN = "Type"
 @anvil.server.callable
 def get_expense_pie_data():
   rows = app_tables.expense_table.search()
   total = {}
+  travel_total = 0
+  travel_details = {}
   for row in rows:
     thing = row["Things"]
     amount = row["Amount"]
-    total[thing] = total.get(thing, 0) + amount
+    Type = row["Type"]
+
+    if row[TYPE_COLUMN] == "Travel":
+      travel_total += amount
+      travel_details[thing] = travel_details.get(thing, 0) + amount
+    else:  # "Regular" or blank (None)
+      total[thing] = total.get(thing, 0) + amount
+  grand_total = sum(total.values()) + travel_total
+  if grand_total == 0:
+    return []
+  result = [
+    {
+      "thing": thing,
+      "amount": amount,
+      "percent": round(amount / grand_total * 100, 1),
+      "details": None,
+    }
+    for thing, amount in total.items()
+  ]
+  if travel_total > 0:
+    result.append({
+      "thing": "Travel",
+      "amount": travel_total,
+      "percent": round(travel_total / grand_total * 100, 1),
+      "details": [
+        {
+          "thing": thing,
+          "amount": amount,
+          "percent": round(amount / travel_total * 100, 1),
+        }
+        for thing, amount in travel_details.items()
+      ],
+    })
+
+  return result
+
   return [{"thing": thing, "amount": amount} for thing, amount in total.items()]
 
 

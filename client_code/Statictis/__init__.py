@@ -40,18 +40,16 @@ class Statictis(StatictisTemplate):
 
   @handle("plot_1", "show")
   def plot_1_show(self, **event_args):
-    rows = anvil.server.call("get_expense_points")
+    data = anvil.server.call("get_expense_pie_data")
+    if not data:
+      return
 
-    # Total amount per item name
-    totals = {}
-    for r in rows:
-      totals[r["thing"]] = totals.get(r["thing"], 0) + r["amount"]
-    total = sum(totals.values())
+    total = sum(item["amount"] for item in data)
 
-    # Every item, biggest first
-    items = sorted(totals.items(), key=lambda x: -x[1])
+    # Biggest first
+    items = sorted(data, key=lambda x: -x["amount"])
 
-    # One distinct color per item (no imports needed)
+    # One distinct color per item
     def hsv_to_hex(h, s, v):
       i = int(h * 6)
       f = h * 6 - i
@@ -67,12 +65,34 @@ class Statictis(StatictisTemplate):
     ]
 
     # Drawing size: at least 3% of the ring so tiny items stay visible
-    weights = [max(v, 0.03 * total) for _, v in items]
+    weights = [max(it["amount"], 0.03 * total) for it in items]
     wsum = sum(weights)
+
+    # Hover text: Travel lists each item's share of travel
+    def build_tip(item):
+      lines = [
+        "<b>%s</b>" % item["thing"],
+        "Rs.%s" % format(item["amount"], ",.0f"),
+        "%.2f%%" % item["percent"],
+      ]
+
+      if item["details"]:
+        lines.append("<br><b>Travel breakdown</b>")
+        # Most expensive first
+        for d in sorted(item["details"], key=lambda x: -x["amount"]):
+          lines.append(
+            "%s: Rs.%s (%.2f%%)" % (
+              d["thing"],
+              format(d["amount"], ",.0f"),
+              d["percent"],
+            )
+          )
+
+      return "<br>".join(lines)
 
     # One rounded arc per item
     traces, start = [], 90
-    for i, ((name, val), w) in enumerate(zip(items, weights)):
+    for i, (item, w) in enumerate(zip(items, weights)):
       span = 360 * w / wsum
       pad = min(4, span / 3)
       n = int(span * 2) + 2
@@ -80,11 +100,7 @@ class Statictis(StatictisTemplate):
         math.radians(start - pad - (span - 2 * pad) * k / (n - 1)) for k in range(n)
       ]
       start -= span
-      tip = "<b>%s</b><br>Rs.%s<br>%.2f%%" % (
-        name,
-        format(val, ",.0f"),
-        val / total * 100,
-      )
+      tip = build_tip(item)
       traces.append(
         go.Scatter(
           x=[math.cos(a) for a in angles],
@@ -132,6 +148,7 @@ class Statictis(StatictisTemplate):
       "hoverlabel": {
         "bgcolor": "black",
         "bordercolor": "black",
+        "align": "left",
         "font": {"color": "white", "size": 13},
       },
     }
