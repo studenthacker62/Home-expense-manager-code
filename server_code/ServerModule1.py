@@ -78,8 +78,9 @@ def monthly_expense_summary():
 
 
 @anvil.server.callable
-def daily_expense_summary():
-  expenses = app_tables.expense_table.search(q.fetch_only("Time", "Amount", "Things"))
+def daily_expense_summary(selected_date=None):
+  expenses = app_tables.expense_table.search()
+
   daily_totals: dict[tuple[int, int, int], int] = {}
   daily_things: dict[tuple[int, int, int, str], list[dict]] = {}
   # daily_totals = {
@@ -88,12 +89,22 @@ def daily_expense_summary():
   # }
 
   for row in expenses:
-    day = int(row["Time"].day)
-    month = int(row["Time"].month)
-    year = int(row["Time"].year)
+    expense_time = row["Time"]
+
+    day = int(expense_time.day)
+    month = int(expense_time.month)
+    year = int(expense_time.year)
+
     type = row["Type"]
     amount = row["Amount"] or 0
     things = row["Things"]
+    if selected_date is not None:
+      if (
+        day != selected_date.day
+        or month != selected_date.month
+        or year != selected_date.year
+      ):
+        continue
 
     key = (year, month, day, type)
     daily_totals[key] = daily_totals.get(key, 0) + amount
@@ -128,7 +139,10 @@ def get_expense_points():
     for r in rows
   ]
 
+
 TYPE_COLUMN = "Type"
+
+
 @anvil.server.callable
 def get_expense_pie_data():
   rows = app_tables.expense_table.search()
@@ -138,7 +152,6 @@ def get_expense_pie_data():
   for row in rows:
     thing = row["Things"]
     amount = row["Amount"]
-    Type = row["Type"]
 
     if row[TYPE_COLUMN] == "Travel":
       travel_total += amount

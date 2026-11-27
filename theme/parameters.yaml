@@ -332,5 +332,28 @@ roles:
 - components: [TextBox, TextArea, DatePicker, DropDown]
   name: input-error
 - {components: null, name: compact-button}
-- {name: select-on}
-- {name: select-off}
+- {name: select_on}
+- {name: select_off}
+- {name: card}
+- {name: stat-card}
+- {name: chart-card}
+- {name: hero}
+- {name: list-row}
+- {name: sidebar}
+- {name: header}
+- {name: nav-pill}
+- {name: primary-pill}
+- {name: icon-pill}
+- {name: fab}
+- {name: selected}
+- {name: headline}
+- {name: muted}
+- {name: stat-title}
+- {name: stat-amount}
+- {name: rounded-input}
+- {name: info-key}
+- {name: info-value}
+- {name: bottom-nav}
+- {name: stack}
+- {name: stat-row}
+- {name: month-nav}

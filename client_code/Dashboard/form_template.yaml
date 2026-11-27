@@ -7,57 +7,61 @@ components:
   - components:
     - layout_properties: {grid_position: 'AYIGGW,TGBUJU'}
       name: label_2
-      properties: {role: title, text: Today's total}
+      properties: {role: stat-title, text: Today's total}
       type: Label
     - layout_properties: {grid_position: 'BIUKJR,ZYGADE'}
       name: daily_balance_label
-      properties: {text: Balance}
+      properties: {role: stat-amount, text: Balance}
       type: Label
     layout_properties: {grid_position: 'OOPVNB,OUHYIX'}
     name: outlined_card_1
-    properties: {role: outlined-card}
+    properties: {role: stat-card}
     type: ColumnPanel
   - components:
     - layout_properties: {grid_position: 'FWFTDI,CZWWID'}
       name: label_4
-      properties: {role: title, text: Month's total}
+      properties: {role: stat-title, text: Month's total}
       type: Label
     - layout_properties: {grid_position: 'XWHPOL,QOGQZQ'}
       name: monthly_balance_label
-      properties: {text: Balance}
+      properties: {role: stat-amount, text: Balance}
       type: Label
     layout_properties: {grid_position: 'OOPVNB,CAHZRB'}
     name: outlined_card_2
-    properties: {role: outlined-card}
+    properties: {role: stat-card}
     type: ColumnPanel
   - components:
     - layout_properties: {grid_position: 'GDQOMF,HCNTLX'}
       name: label_7
-      properties: {font_size: 22, role: title, text: Yearly total}
+      properties: {font_size: 22, role: stat-title, text: Yearly total}
       type: Label
     - layout_properties: {grid_position: 'JXABLS,CMOWDV'}
       name: yearly_balance_label
-      properties: {text: Balance}
+      properties: {role: stat-amount, text: Balance}
       type: Label
     layout_properties: {grid_position: 'OOPVNB,JWOBES'}
     name: outlined_card_4
-    properties: {role: outlined-card}
+    properties: {role: stat-card}
     type: ColumnPanel
   - layout_properties: {grid_position: 'IVMKFG,GTWKXP'}
     name: spacer_2
     properties: {height: 32}
     type: Spacer
+  - layout_properties: {grid_position: 'AVXYBP,QXIERC'}
+    name: flow_panel_2
+    properties: {}
+    type: FlowPanel
   - layout_properties: {grid_position: 'COLWBQ,FGMUAF'}
     name: prev_button
-    properties: {align: right, role: outlined-button, text: <}
+    properties: {align: right, role: icon-pill, text: <}
     type: Button
   - layout_properties: {grid_position: 'COLWBQ,RLUGLR'}
     name: month_label
-    properties: {align: center, role: title}
+    properties: {align: center, role: headline}
     type: Label
   - layout_properties: {grid_position: 'COLWBQ,HQWGHO'}
     name: next_button
-    properties: {align: left, role: outlined-button, text: '>'}
+    properties: {align: left, role: icon-pill, text: '>'}
     type: Button
   - components:
     - components:
@@ -67,11 +71,11 @@ components:
         type: Plot
       layout_properties: {grid_position: 'WBNXZG,FHMIIO'}
       name: flow_panel_1
-      properties: {}
+      properties: {role: chart-card}
       type: FlowPanel
     layout_properties: {grid_position: 'KALJMV,GMHOLA'}
     name: outlined_card_3
-    properties: {role: outlined-card}
+    properties: {role: card}
     type: ColumnPanel
   layout_properties: {slot: default}
   name: content_panel
@@ -84,12 +88,12 @@ components:
   type: FlowPanel
 - layout_properties: {slot: title}
   name: label_1
-  properties: {font_size: 32, role: title, text: Household Dashboard}
+  properties: {font_size: 32, role: headline, text: Household Dashboard}
   type: Label
 - components:
   - layout_properties: {grid_position: 'MTINQH,KQGYUF'}
     name: outlined_button_1
-    properties: {role: outlined-button, text: Add expenses}
+    properties: {role: nav-pill, text: Add expenses}
     type: Button
   - layout_properties: {grid_position: 'VMFBNC,BHWIGJ'}
     name: spacer_3
@@ -97,7 +101,7 @@ components:
     type: Spacer
   - layout_properties: {grid_position: 'BCQFMC,LCHVQD'}
     name: outlined_button_2
-    properties: {role: outlined-button, text: Check Daily expenses}
+    properties: {role: nav-pill, text: Check Daily expenses}
     type: Button
   - layout_properties: {grid_position: 'WZFZMC,KKOZRA'}
     name: spacer_4
@@ -105,7 +109,7 @@ components:
     type: Spacer
   - layout_properties: {grid_position: 'HEDMFQ,CITLXE'}
     name: outlined_button_3
-    properties: {role: outlined-button, text: Check monthly expenses}
+    properties: {role: nav-pill, text: Check monthly expenses}
     type: Button
   - layout_properties: {grid_position: 'ZKZGWU,JKTJXI'}
     name: spacer_5
@@ -113,11 +117,11 @@ components:
     type: Spacer
   - layout_properties: {grid_position: 'LOHHXL,UPEFUI'}
     name: outlined_button_4
-    properties: {role: outlined-button, text: Stats}
+    properties: {role: nav-pill, text: Stats}
     type: Button
   layout_properties: {slot: left-nav}
   name: column_panel_1
-  properties: {}
+  properties: {role: sidebar}
   type: ColumnPanel
 container:
   properties: {html: '@theme:standard-page.html'}

@@ -1,25 +1,25 @@
 <anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html">
   <anvil-component type="ColumnPanel" name="content_panel" container:slot="default">
-    <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="outlined-card" container:grid_position="ADDROV,KEBFES">
-      <anvil-component type="Label" name="label_2" prop:text="Total spending:" container:grid_position="HLJFIL,UVMJNM"></anvil-component>
-      <anvil-component type="Label" name="label_7" container:grid_position="HLJFIL,LPSBXF"></anvil-component>
-      <anvil-component type="Label" name="label_3" prop:text="Highest spending(Day):" container:grid_position="YTTGVO,OAMAIS"></anvil-component>
-      <anvil-component type="Label" name="label_18" prop:text="Highest day amount:" container:grid_position="YTTGVO,OAMAIS ZIGKND,DAEVTM"></anvil-component>
-      <anvil-component type="Label" name="label_8" container:grid_position="YTTGVO,QUPNWE GRVPTE,PNKJOP"></anvil-component>
-      <anvil-component type="Label" name="label_19" container:grid_position="YTTGVO,QUPNWE MVDIQU,AYZHEC"></anvil-component>
-      <anvil-component type="Label" name="label_4" prop:text="Highest spending(Month):" container:grid_position="FSQHXN,UPUYMU"></anvil-component>
-      <anvil-component type="Label" name="label_9" container:grid_position="FSQHXN,ZSKOCR"></anvil-component>
-      <anvil-component type="Label" name="label_16" prop:text="Highest month amount:" container:grid_position="RSURCJ,IRRQIM"></anvil-component>
-      <anvil-component type="Label" name="label_17" container:grid_position="RSURCJ,JTHGZE"></anvil-component>
-      <anvil-component type="Label" name="label_5" prop:text="Average spending(Month):" container:grid_position="MYYARF,TFHFMJ"></anvil-component>
-      <anvil-component type="Label" name="label_10" container:grid_position="MYYARF,CPEFML"></anvil-component>
-      <anvil-component type="Label" name="label_12" prop:text="Most expensive product/service:" container:grid_position="WVWMLI,KVEHIH RLWPZF,OTGHJY"></anvil-component>
-      <anvil-component type="Label" name="label_14" prop:text="Most expensive thing/service amount:" container:grid_position="WVWMLI,KVEHIH TDVFKM,CAKLFV"></anvil-component>
-      <anvil-component type="Label" name="label_13" container:grid_position="WVWMLI,WIBWTI FZPVXG,AVTGGO"></anvil-component>
-      <anvil-component type="Label" name="label_15" container:grid_position="WVWMLI,WIBWTI ZRFYGY,RXMYYH"></anvil-component>
+    <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="card" container:grid_position="ADDROV,KEBFES">
+      <anvil-component type="Label" name="label_2" prop:text="Total spending:" prop:role="info-key" container:grid_position="HLJFIL,UVMJNM"></anvil-component>
+      <anvil-component type="Label" name="label_7" prop:role="info-value" container:grid_position="HLJFIL,LPSBXF"></anvil-component>
+      <anvil-component type="Label" name="label_3" prop:text="Highest spending(Day):" prop:role="info-key" container:grid_position="YTTGVO,OAMAIS"></anvil-component>
+      <anvil-component type="Label" name="label_18" prop:text="Highest day amount:" prop:role="info-key" container:grid_position="YTTGVO,OAMAIS ZIGKND,DAEVTM"></anvil-component>
+      <anvil-component type="Label" name="label_8" prop:role="info-value" container:grid_position="YTTGVO,QUPNWE GRVPTE,PNKJOP"></anvil-component>
+      <anvil-component type="Label" name="label_19" prop:role="info-value" container:grid_position="YTTGVO,QUPNWE MVDIQU,AYZHEC"></anvil-component>
+      <anvil-component type="Label" name="label_4" prop:text="Highest spending(Month):" prop:role="info-key" container:grid_position="FSQHXN,UPUYMU"></anvil-component>
+      <anvil-component type="Label" name="label_9" prop:role="info-value" container:grid_position="FSQHXN,ZSKOCR"></anvil-component>
+      <anvil-component type="Label" name="label_16" prop:text="Highest month amount:" prop:role="info-key" container:grid_position="RSURCJ,IRRQIM"></anvil-component>
+      <anvil-component type="Label" name="label_17" prop:role="info-value" container:grid_position="RSURCJ,JTHGZE"></anvil-component>
+      <anvil-component type="Label" name="label_5" prop:text="Average spending(Month):" prop:role="info-key" container:grid_position="MYYARF,TFHFMJ"></anvil-component>
+      <anvil-component type="Label" name="label_10" prop:role="info-value" container:grid_position="MYYARF,CPEFML"></anvil-component>
+      <anvil-component type="Label" name="label_12" prop:text="Most expensive product/service:" prop:role="info-key" container:grid_position="WVWMLI,KVEHIH RLWPZF,OTGHJY"></anvil-component>
+      <anvil-component type="Label" name="label_14" prop:text="Most expensive thing/service amount:" prop:role="info-key" container:grid_position="WVWMLI,KVEHIH TDVFKM,CAKLFV"></anvil-component>
+      <anvil-component type="Label" name="label_13" prop:role="info-value" container:grid_position="WVWMLI,WIBWTI FZPVXG,AVTGGO"></anvil-component>
+      <anvil-component type="Label" name="label_15" prop:role="info-value" container:grid_position="WVWMLI,WIBWTI ZRFYGY,RXMYYH"></anvil-component>
     </anvil-component>
     <anvil-component type="Spacer" name="spacer_1" prop:height="32" container:grid_position="OFREKR,IZTNBS"></anvil-component>
-    <anvil-component type="ColumnPanel" name="outlined_card_2" prop:role="outlined-card" container:grid_position="FDGBMN,SNVZFM">
+    <anvil-component type="ColumnPanel" name="outlined_card_2" prop:role="chart-card" container:grid_position="FDGBMN,SNVZFM">
       <anvil-component type="Plot" name="plot_1" container:grid_position="QMXESR,DAJKOW" container:row_background=""></anvil-component>
     </anvil-component>
   </anvil-component>

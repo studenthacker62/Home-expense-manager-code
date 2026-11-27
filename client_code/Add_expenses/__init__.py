@@ -47,25 +47,25 @@ class Add_expenses(Add_expensesTemplate):
     self.amount_text_box.text = None
     self.things_drop_down.selected_value = None
     self.outlined_card_1.visible = False
-    self.regular.role = "select-off"
+    self.regular.role = "select_off"
     self.regular.icon = ""
-    self.traveling.role = "select-off"
+    self.traveling.role = "select_off"
     self.traveling.icon = ""
 
   @handle("traveling", "click")
   def traveling_click(self, **event_args):
     """Toggle Traveling. Only one of Regular / Traveling can be selected."""
-    if self.traveling.role == "select-on":
+    if self.traveling.role == "select_on":
       # Pressed again: deselect
-      self.traveling.role = "select-off"
+      self.traveling.role = "select_off"
       self.traveling.icon = ""
       self.expense_type = None
       self.outlined_card_1.visible = False
     else:
       # Select Traveling, deselect Regular
-      self.traveling.role = "select-on"
+      self.traveling.role = "select_on"
       self.traveling.icon = "fa:check"
-      self.regular.role = "select-off"
+      self.regular.role = "select_off"
       self.regular.icon = ""
       self.expense_type = "Travel"
       self.outlined_card_1.visible = True
@@ -73,17 +73,17 @@ class Add_expenses(Add_expensesTemplate):
   @handle("regular", "click")
   def regular_click(self, **event_args):
     """Toggle Regular. Only one of Regular / Traveling can be selected."""
-    if self.regular.role == "select-on":
+    if self.regular.role == "select_on":
       # Pressed again: deselect
-      self.regular.role = "select-off"
+      self.regular.role = "select_off"
       self.regular.icon = ""
       self.expense_type = None
       self.outlined_card_1.visible = False
     else:
       # Select Regular, deselect Traveling
-      self.regular.role = "select-on"
+      self.regular.role = "select_on"
       self.regular.icon = "fa:check"
-      self.traveling.role = "select-off"
+      self.traveling.role = "select_off"
       self.traveling.icon = ""
       self.expense_type = "Regular"
       self.outlined_card_1.visible = True
