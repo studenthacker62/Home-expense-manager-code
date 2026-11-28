@@ -363,3 +363,8 @@ roles:
 - {name: item-head-right}
 - {name: item-name}
 - {name: item-price}
+- {name: item-total}
+- {name: month-title}
+- {name: selected}
+- {name: title}
+- {name: stat-row}

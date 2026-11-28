@@ -13,7 +13,7 @@ components:
       name: daily_balance_label
       properties: {role: stat-amount, text: Balance}
       type: Label
-    layout_properties: {grid_position: 'OOPVNB,OUHYIX'}
+    layout_properties: {grid_position: 'LHFCBC,XECGRU'}
     name: outlined_card_1
     properties: {role: stat-card}
     type: ColumnPanel
@@ -26,7 +26,7 @@ components:
       name: monthly_balance_label
       properties: {role: stat-amount, text: Balance}
       type: Label
-    layout_properties: {grid_position: 'OOPVNB,CAHZRB'}
+    layout_properties: {grid_position: 'LHFCBC,PABGET'}
     name: outlined_card_2
     properties: {role: stat-card}
     type: ColumnPanel
@@ -39,7 +39,7 @@ components:
       name: yearly_balance_label
       properties: {role: stat-amount, text: Balance}
       type: Label
-    layout_properties: {grid_position: 'OOPVNB,JWOBES'}
+    layout_properties: {grid_position: 'LHFCBC,QJJZML'}
     name: outlined_card_4
     properties: {role: stat-card}
     type: ColumnPanel
@@ -54,7 +54,7 @@ components:
       type: Button
     - layout_properties: {grid_position: 'VTLYPP,EPWSKB'}
       name: month_label
-      properties: {align: center, role: headline}
+      properties: {align: center, role: title}
       type: Label
     - layout_properties: {grid_position: 'VTLYPP,UEZOXC'}
       name: next_button
@@ -80,7 +80,7 @@ components:
     type: ColumnPanel
   layout_properties: {slot: default}
   name: content_panel
-  properties: {col_widths: '{}', role: null}
+  properties: {col_widths: '{}', role: stack}
   type: ColumnPanel
 - components: []
   layout_properties: {slot: nav-right}

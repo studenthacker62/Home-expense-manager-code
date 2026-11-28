@@ -2390,3 +2390,52 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   /* a column inside the card must never be wider than the card */
   .anvil-role-list-row:has(.anvil-role-item-name) { overflow: hidden; }
 }
+
+
+/* ---------- IMPORTANT FIX: Anvil's inner text element is .label-text ----------
+   My earlier rules used ".anvil-label-text", which Anvil does not have. Alignment set in the
+   designer is applied on the inner .label-text, so it kept winning, and Material also adds
+   8px top/bottom padding to it. These rules target the real element.                 */
+
+/* expense table: names / headers LEFT, prices RIGHT */
+.anvil-role-item-head .label-text,
+.anvil-role-item-name .label-text { text-align: left !important; }
+.anvil-role-item-head-right .label-text,
+.anvil-role-item-price .label-text { text-align: right !important; }
+.anvil-role-item-head .label-text, .anvil-role-item-head-right .label-text,
+.anvil-role-item-name .label-text, .anvil-role-item-price .label-text {
+  padding: 0 !important;
+}
+.anvil-role-item-head, .anvil-role-item-name { text-align: left !important; }
+.anvil-role-item-head-right, .anvil-role-item-price { text-align: right !important; }
+.anvil-role-item-name, .anvil-role-item-price { padding-top: 6px !important; padding-bottom: 6px !important; }
+
+/* item-total : the line above each table
+   ("Thursday, 26 November 2026 spending: Rs.47,091 (Travel)")                           */
+.anvil-role-item-total {
+  margin: 16px 0 8px !important;
+  padding: 2px 0 2px 12px !important;
+  border-left: 3px solid var(--blue);
+  text-align: left !important;
+}
+.anvil-role-item-total, .anvil-role-item-total .label-text {
+  color: var(--text) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.005em;
+  text-align: left !important;
+}
+.anvil-role-item-total .label-text { padding: 0 !important; }
+
+/* same real-element fix for the other text roles */
+.anvil-role-month-title .label-text,
+.anvil-role-month-card .label-text,
+.anvil-role-month-nav .label-text { padding: 0 !important; text-align: center !important; line-height: 30px !important; }
+.anvil-role-headline .label-text, .anvil-role-headline { padding-top: 0; padding-bottom: 0; }
+
+@media (max-width: 768px) {
+  .anvil-role-info-card .anvil-role-info-key .label-text { text-align: left !important; padding: 0 !important; }
+  .anvil-role-info-card .anvil-role-info-value .label-text { text-align: right !important; padding: 0 !important; }
+  .anvil-role-item-total { margin: 14px 0 6px !important; }
+}
