@@ -7,11 +7,12 @@
       <anvil-component type="DropDown" name="things_drop_down" prop:items='["Fruit/Vegetables","Grocery items","Medical items","Cylinder/gas","Bike Petrol","Bike services/maintenance","Refreshment","Stationery items","Hardware items","Car petrol","Car services/maintenance","Electricity","Educational spending","Water","Clothing/garments","Milk","Events","Pocketmoney","Traveling","Other","","","",""]' prop:include_placeholder="true" prop:placeholder="Select category" prop:role="rounded-input" container:grid_position="ZYREVN,ZFFUWG"></anvil-component>
       <anvil-component type="Spacer" name="spacer_1" prop:height="32" container:grid_position="VJXUBV,JFUEMT"></anvil-component>
       <anvil-component type="TextBox" name="amount_text_box" prop:placeholder="Amount.." prop:type="number" prop:align="left" prop:margin='[null,"100",null,null]' prop:role="rounded-input" container:grid_position="TZBUZL,ROPRFK"></anvil-component>
-      <anvil-component type="Button" name="Enter_button" prop:text="Add expense" prop:role="primary-pill" prop:enabled="true" prop:spacing='{"padding":["4","16","4","16"],"margin":[0,"100","0","100"]}' container:grid_position="DDTUHL,DSJDQL"></anvil-component>
+      <anvil-component type="Spacer" name="spacer_3" prop:height="32" container:grid_position="WPZRGE,VUGVYH"></anvil-component>
+      <anvil-component type="Button" name="Enter_button" prop:text="Add expense" prop:role="select_on" prop:enabled="true" prop:spacing='{"padding":["4","16","4","16"],"margin":[0,"100","0","100"]}' container:grid_position="DDTUHL,DSJDQL"></anvil-component>
     </anvil-component>
   </anvil-component>
   <anvil-component type="FlowPanel" name="navbar_links" container:slot="nav-right">
-    <anvil-component type="Button" name="back_button" prop:text="back" prop:role="outlined-button"></anvil-component>
+    <anvil-component type="Button" name="back_button" prop:text="back" prop:role="select_on" prop:icon="fa:arrow-left"></anvil-component>
   </anvil-component>
   <anvil-component type="Label" name="label_1" prop:text="Add Expenses" prop:role="title" prop:font_size="32" container:slot="title"></anvil-component>
 </anvil-form>

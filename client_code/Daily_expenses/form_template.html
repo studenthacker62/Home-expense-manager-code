@@ -1,13 +1,13 @@
 <anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html">
   <anvil-component type="ColumnPanel" name="content_panel" container:slot="default">
     <anvil-component type="DatePicker" name="date_picker_1" prop:role="rounded-input" container:grid_position="PGBCXD,BXSFTV"></anvil-component>
-    <anvil-component type="Button" name="search" prop:text="search" prop:role="primary-pill" container:grid_position="PGBCXD,WTWGKN"></anvil-component>
+    <anvil-component type="Button" name="search" prop:text="search" prop:role="select_on" prop:icon="fa:search" container:grid_position="PGBCXD,WTWGKN"></anvil-component>
     <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="card" container:grid_position="UZSXEB,IQPTQI">
       <anvil-component type="RepeatingPanel" name="repeating_panel_1" prop:item_template="M3_App.Daily_expenses.ItemTemplate1" container:grid_position="CPQODT,NYQWYW"></anvil-component>
     </anvil-component>
   </anvil-component>
   <anvil-component type="FlowPanel" name="navbar_links" container:slot="nav-right">
-    <anvil-component type="Button" name="outlined_button_1" prop:text="back" prop:role="outlined-button"></anvil-component>
+    <anvil-component type="Button" name="outlined_button_1" prop:text="back" prop:role="select_on" prop:icon="fa:arrow-left"></anvil-component>
   </anvil-component>
   <anvil-component type="Label" name="label_1" prop:text="Daily Expenses" prop:role="title" prop:font_size="32" container:slot="title"></anvil-component>
 </anvil-form>

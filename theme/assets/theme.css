@@ -2181,3 +2181,74 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   .anvil-role-info-card .anvil-panel-col,
   .anvil-role-info-card [class*="col-"] { border: none !important; }
 }
+
+
+/* ---------- Mobile fix: content shifted left & clipped inside cards ----------
+   My earlier mobile rule removed the side padding of columns inside cards, but
+   Anvil offsets that padding with a NEGATIVE margin on the row "gutter".
+   With the padding gone, the negative margin pulled everything ~8-12px past the
+   left edge (date box and search button were cut off). Remove it too.          */
+@media (max-width: 768px) {
+  .anvil-role-card .anvil-panel-section-gutter,
+  .anvil-role-chart-card .anvil-panel-section-gutter,
+  .anvil-role-info-card .anvil-panel-section-gutter,
+  .anvil-role-month-card .anvil-panel-section-gutter,
+  .anvil-role-stat-card .anvil-panel-section-gutter,
+  .anvil-role-list-row .anvil-panel-section-gutter {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .anvil-role-card .anvil-panel-section-container,
+  .anvil-role-chart-card .anvil-panel-section-container,
+  .anvil-role-info-card .anvil-panel-section-container,
+  .anvil-role-list-row .anvil-panel-section-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  /* anything inside a card may never be wider than the card */
+  .anvil-role-card .anvil-component,
+  .anvil-role-list-row .anvil-component { max-width: 100%; box-sizing: border-box; }
+}
+
+/* ---------- Daily / monthly expense lists on phones ----------
+   list-row: name on the left, price on the right, on ONE line
+   (header row "Products/Services | Price" works the same way).                */
+@media (max-width: 768px) {
+  .anvil-role-list-row .anvil-panel-row,
+  .anvil-role-list-row .row,
+  .anvil-role-list-row .anvil-panel-section-gutter > div {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    column-gap: 12px !important;
+    width: 100% !important;
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+  .anvil-role-list-row .anvil-panel-col,
+  .anvil-role-list-row [class*="col-"],
+  .anvil-role-list-row .anvil-panel-section-gutter > div > div {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    float: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere;
+  }
+  /* left = name, right = price (only when a row really has two columns) */
+  .anvil-role-list-row .anvil-panel-col:first-child:not(:only-child),
+  .anvil-role-list-row .anvil-panel-col:first-child:not(:only-child) * { text-align: left !important; }
+  .anvil-role-list-row .anvil-panel-col:last-child:not(:only-child),
+  .anvil-role-list-row .anvil-panel-col:last-child:not(:only-child) * { text-align: right !important; justify-self: end; }
+
+  .anvil-role-list-row .anvil-component,
+  .anvil-role-list-row .anvil-label { margin-top: 0 !important; margin-bottom: 0 !important; }
+  .anvil-role-list-row { padding: 12px 16px !important; margin: 8px 0 !important; }
+}
