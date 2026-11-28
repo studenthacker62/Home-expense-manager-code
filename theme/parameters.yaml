@@ -359,3 +359,7 @@ roles:
 - {name: month-nav}
 - {name: month-card}
 - {name: info-card}
+- {name: item-head}
+- {name: item-head-right}
+- {name: item-name}
+- {name: item-price}

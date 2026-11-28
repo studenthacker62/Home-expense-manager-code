@@ -2212,25 +2212,164 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   .anvil-role-list-row .anvil-component { max-width: 100%; box-sizing: border-box; }
 }
 
-/* ---------- Daily / monthly expense lists on phones ----------
-   list-row: name on the left, price on the right, on ONE line
-   (header row "Products/Services | Price" works the same way).                */
+/* ---------- Daily / monthly expense cards ----------
+   ROLES
+   item-card       -> the date card (template's outer panel): card look, and on phones
+                      every row inside it is  [ name ...... price ]  on one line
+   item-head       -> small grey header label on the left   ("Products/Services")
+   item-head-right -> small grey header label on the right  ("Price")
+   item-name       -> product / service name (left)
+   item-price      -> price (right, bold)
+   Inner column panels should have NO role - any card / list-row nested inside an
+   item-card is flattened, so there is only one box per date.                     */
+.anvil-role-item-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 16px 20px !important;
+  margin: 10px 0;
+  overflow: hidden;
+}
+.anvil-role-item-card .anvil-role-card,
+.anvil-role-item-card .anvil-role-list-row,
+.anvil-role-item-card .anvil-role-stat-card,
+.anvil-role-item-card .anvil-role-info-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+/* label roles */
+.anvil-role-item-head, .anvil-role-item-head .anvil-label-text,
+.anvil-role-item-head-right, .anvil-role-item-head-right .anvil-label-text {
+  color: var(--muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1.3 !important;
+}
+.anvil-role-item-head, .anvil-role-item-head .anvil-label-text { text-align: left !important; }
+.anvil-role-item-head-right, .anvil-role-item-head-right .anvil-label-text { text-align: right !important; }
+.anvil-role-item-name, .anvil-role-item-name .anvil-label-text {
+  color: var(--text) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+}
+.anvil-role-item-price, .anvil-role-item-price .anvil-label-text {
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  text-align: right !important;
+  white-space: nowrap;
+}
+.anvil-role-item-head, .anvil-role-item-head-right,
+.anvil-role-item-name, .anvil-role-item-price { margin: 0 !important; padding-top: 4px !important; padding-bottom: 4px !important; }
+.anvil-role-item-head .anvil-label-text, .anvil-role-item-head-right .anvil-label-text,
+.anvil-role-item-name .anvil-label-text, .anvil-role-item-price .anvil-label-text { padding: 0 !important; }
+
 @media (max-width: 768px) {
-  .anvil-role-list-row .anvil-panel-row,
-  .anvil-role-list-row .row,
-  .anvil-role-list-row .anvil-panel-section-gutter > div {
+  .anvil-role-item-card { padding: 14px 16px !important; margin: 8px 0 !important; }
+
+  /* every row inside the card: [ name (all free space) | price (own width) ] */
+  .anvil-role-item-card .anvil-panel-row,
+  .anvil-role-item-card .row,
+  .anvil-role-item-card .anvil-panel-section-gutter > div {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) auto !important;
     align-items: center !important;
     column-gap: 12px !important;
     width: 100% !important;
-    padding: 4px 0 !important;
+    max-width: 100% !important;
     margin: 0 !important;
+    padding: 2px 0 !important;
     min-height: 0 !important;
   }
-  .anvil-role-list-row .anvil-panel-col,
-  .anvil-role-list-row [class*="col-"],
-  .anvil-role-list-row .anvil-panel-section-gutter > div > div {
+  .anvil-role-item-card .anvil-panel-col,
+  .anvil-role-item-card [class*="col-"],
+  .anvil-role-item-card .anvil-panel-section-gutter > div > div {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    position: static !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    float: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere;
+  }
+  .anvil-role-item-card .anvil-panel-col:last-child:not(:only-child),
+  .anvil-role-item-card .anvil-panel-section-gutter > div > div:last-child:not(:only-child) {
+    justify-self: end;
+    text-align: right !important;
+  }
+  .anvil-role-item-card .anvil-component,
+  .anvil-role-item-card .anvil-label {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+  /* thin divider between item rows */
+  .anvil-role-item-card .anvil-panel-row + .anvil-panel-row,
+  .anvil-role-item-card .row + .row { border-top: 1px solid var(--border) !important; }
+}
+
+
+/* ---------- Expense cards: automatic layout (no extra panel roles needed) ----------
+   Works from the LABEL roles alone (item-head, item-head-right, item-name,
+   item-price). Uses :has(), so it needs a current browser (Chrome 105+, Safari 15.4+). */
+
+/* 1. boxes that hold expense labels lose their own box look (one outer card remains) */
+.anvil-role-list-row:has(.anvil-role-item-name),
+.anvil-role-list-row:has(.anvil-role-item-price),
+.anvil-role-list-row:has(.anvil-role-item-head),
+.anvil-role-list-row:has(.anvil-role-item-head-right),
+.anvil-role-stat-card:has(.anvil-role-item-name),
+.anvil-role-stat-card:has(.anvil-role-item-price) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+@media (max-width: 768px) {
+  /* 2. the row holding the name column and the price column -> side by side */
+  .anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price),
+  .anvil-panel-row:has(.anvil-role-item-head):has(.anvil-role-item-head-right),
+  .row:has(.anvil-role-item-name):has(.anvil-role-item-price),
+  .row:has(.anvil-role-item-head):has(.anvil-role-item-head-right) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: start !important;
+    column-gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    min-height: 0 !important;
+  }
+  .anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) > .anvil-panel-col,
+  .anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) > [class*="col-"],
+  .anvil-panel-row:has(.anvil-role-item-head):has(.anvil-role-item-head-right) > .anvil-panel-col,
+  .anvil-panel-row:has(.anvil-role-item-head):has(.anvil-role-item-head-right) > [class*="col-"],
+  .row:has(.anvil-role-item-name):has(.anvil-role-item-price) > [class*="col-"],
+  .row:has(.anvil-role-item-head):has(.anvil-role-item-head-right) > [class*="col-"] {
     grid-column: auto !important;
     grid-row: auto !important;
     width: auto !important;
@@ -2242,13 +2381,12 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
     padding: 0 !important;
     overflow-wrap: anywhere;
   }
-  /* left = name, right = price (only when a row really has two columns) */
-  .anvil-role-list-row .anvil-panel-col:first-child:not(:only-child),
-  .anvil-role-list-row .anvil-panel-col:first-child:not(:only-child) * { text-align: left !important; }
-  .anvil-role-list-row .anvil-panel-col:last-child:not(:only-child),
-  .anvil-role-list-row .anvil-panel-col:last-child:not(:only-child) * { text-align: right !important; justify-self: end; }
-
-  .anvil-role-list-row .anvil-component,
-  .anvil-role-list-row .anvil-label { margin-top: 0 !important; margin-bottom: 0 !important; }
-  .anvil-role-list-row { padding: 12px 16px !important; margin: 8px 0 !important; }
+  /* the right column hugs the right edge */
+  .anvil-panel-row:has(.anvil-role-item-price) > .anvil-panel-col:last-child:not(:only-child),
+  .anvil-panel-row:has(.anvil-role-item-head-right) > .anvil-panel-col:last-child:not(:only-child) {
+    justify-self: end;
+    text-align: right !important;
+  }
+  /* a column inside the card must never be wider than the card */
+  .anvil-role-list-row:has(.anvil-role-item-name) { overflow: hidden; }
 }
