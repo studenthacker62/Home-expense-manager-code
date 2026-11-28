@@ -1,6 +1,6 @@
 import calendar
 from datetime import date, timedelta
-
+from anvil.js.window import window
 import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
@@ -73,14 +73,30 @@ class Dashboard(DashboardTemplate):
       self.current_month = next_m
       self.draw_chart()
 
+  # ---- add this import at the TOP of the form's code file ----
+  # from anvil.js.window import window
+
+  def _is_mobile(self):
+    try:
+      return window.innerWidth < 700
+    except Exception:
+      return False
 
   def draw_chart(self):
     yr, mo = self.current_month.year, self.current_month.month
-  
+    mob = self._is_mobile()
+
+    # Set the component height FIRST, so the very first draw already has the
+    # right size (this was why the x-axis dates were cut off until you changed month)
+    try:
+      self.plot_1.height = 300 if mob else 420
+    except Exception:
+      pass
+
     month_rows = [
       r for r in (self.rows or []) if r["time"].year == yr and r["time"].month == mo
     ]
-  
+
     # Per day: total, and per (item name, type) amount
     totals = {}
     items = {}  # items[day] = {(name, type): amount}
@@ -90,43 +106,50 @@ class Dashboard(DashboardTemplate):
       day_items = items.setdefault(d, {})
       key = (r["thing"], r["type"])
       day_items[key] = day_items.get(key, 0) + r["amount"]
-  
+
     days = range(1, calendar.monthrange(yr, mo)[1] + 1)
     xs = [str(d) for d in days]
     ys = [totals.get(d, 0) for d in days]
     top = max(ys) if any(ys) else None
-    colors = ["#7c5cf0" if v == top else "#cfc4f7" for v in ys]
-  
-    # Tooltips
+    colors = ["#3b82f6" if v == top else "#26385f" for v in ys]
+
+    # Tooltips (fewer lines on phones so the box fits the screen)
+    max_lines = 3 if mob else 5
     tips = []
     for d in days:
       if d not in totals:
-        tips.append("No expenses")
+        tips.append(
+          "<span style='color:#8892a8'>%s</span><br>No expenses"
+          % date(yr, mo, d).strftime("%d/%m/%Y")
+        )
         continue
       ranked = sorted(items[d].items(), key=lambda x: -x[1])
       lines = []
-      for (name, kind), amt in ranked[:5]:
+      for (name, kind), amt in ranked[:max_lines]:
+        # phones: shorter names and tags so the tooltip stays inside the chart
+        shown = name if (not mob or len(name) <= 12) else name[:11] + "…"
         if kind == "Travel":
-          tag = "<span style='color:#e67e22'>[Travel]</span>"
+          tag = "<span style='color:#e67e22'>[%s]</span>" % ("T" if mob else "Travel")
         else:
-          tag = "<span style='color:#7c5cf0'>[Regular]</span>"
-        lines.append("• %s: Rs.%s %s" % (name, format(amt, ",.0f"), tag))
-      if len(ranked) > 5:
-        lines.append("+%d more" % (len(ranked) - 5))
+          tag = "<span style='color:#7aa7ff'>[%s]</span>" % ("R" if mob else "Regular")
+        lines.append("• %s: Rs.%s %s" % (shown, format(amt, ",.0f"), tag))
+      if len(ranked) > max_lines:
+        lines.append("+%d more" % (len(ranked) - max_lines))
       tips.append(
         "<b>Rs.%s</b><br>"
-        "<span style='color:#888'>%s</span><br>"
-        "──────────────<br>%s"
+        "<span style='color:#8892a8'>%s</span><br>"
+        "%s<br>%s"
         % (
           format(totals[d], ",.0f"),
           date(yr, mo, d).strftime("%d/%m/%Y"),
+          "────────" if mob else "──────────────",
           "<br>".join(lines),
         )
       )
-  
+
     self.month_label.text = self.current_month.strftime("%B %Y")
     self._update_nav_buttons()
-  
+
     self.plot_1.data = [
       go.Bar(
         x=xs,
@@ -136,31 +159,71 @@ class Dashboard(DashboardTemplate):
         hovertemplate="%{hovertext}<extra></extra>",
       )
     ]
+
+    # Phones: label only 1, 5, 10, 15 ... so nothing is squeezed
+    if mob:
+      x_ticks = {
+        "tickmode": "array",
+        "tickvals": [str(d) for d in days if d == 1 or d % 5 == 0],
+      }
+    else:
+      x_ticks = {"tickmode": "linear"}
+
+    annotations = []
+    if top:  # label only the highest day
+      annotations.append({
+        "x": str(ys.index(top) + 1),
+        "y": top,
+        "text": "<b>Rs %s</b>" % format(top, ",.0f"),
+        "showarrow": False,
+        "yshift": 14,
+        "font": {"size": 12, "color": "#7aa7ff"},
+      })
+
     self.plot_1.layout = {
+      "autosize": True,  # fills the panel, no desktop-width overflow
+      "height": 300 if mob else 420,  # fixes the tall/narrow chart on phones
+      "font": {"family": "Inter, Roboto, sans-serif", "color": "#e8ecf5"},
       "barcornerradius": 8,
-      "bargap": 0.35,
-      "plot_bgcolor": "white",
-      "paper_bgcolor": "white",
+      "bargap": 0.3 if mob else 0.35,
+      "hovermode": "x",  # hover anywhere in the day's column
+      "showlegend": False,
+      "plot_bgcolor": "rgba(0,0,0,0)",
+      "paper_bgcolor": "rgba(0,0,0,0)",
+      "margin": {"l": 44 if mob else 56, "r": 8, "t": 24, "b": 32},
+      "annotations": annotations,
       "xaxis": {
         "type": "category",
         "fixedrange": True,
-        "tickangle": 0,  # horizontal labels
-        "tickfont": {"size": 11},
-        "title": "Day",
+        "tickangle": 0,
+        "tickfont": {"size": 10 if mob else 11, "color": "#8892a8"},
+        "showgrid": False,
+        "automargin": True,  # always leave room for the date labels
+        **x_ticks,
       },
       "yaxis": {
-        "gridcolor": "#eee",
+        "gridcolor": "#1b2540",
         "zeroline": False,
         "fixedrange": True,
-        "range": [0, (top * 1.1) if top else 1],
+        "tickprefix": "Rs ",
+        "tickformat": "~s",
+        "tickfont": {"size": 10 if mob else 11, "color": "#8892a8"},
+        "range": [0, (top * 1.2) if top else 1],
       },
       "hoverlabel": {
-        "bgcolor": "white",
-        "bordercolor": "#e5e5e5",
-        "font": {"color": "#222", "size": 13},
+        "bgcolor": "#111a30",
+        "bordercolor": "#28345a",
+        "font": {"color": "#e8ecf5", "size": 11 if mob else 13},
         "align": "left",
+        "namelength": -1,
       },
     }
+
+    self.plot_1.config = {"responsive": True, "displayModeBar": False}
+    try:
+      self.plot_1.redraw()  # re-measure once the layout has settled
+    except Exception:
+      pass
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):

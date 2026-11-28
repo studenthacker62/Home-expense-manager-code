@@ -60,7 +60,7 @@ class Statictis(StatictisTemplate):
       return "#%02x%02x%02x" % (int(r_ * 255), int(g_ * 255), int(b_ * 255))
 
     colors = [
-      hsv_to_hex((i * 0.618033988749895) % 1, 0.65, 0.95 if i % 2 == 0 else 0.8)
+      hsv_to_hex((i * 0.618033988749895) % 1, 0.58, 0.98 if i % 2 == 0 else 0.84)
       for i in range(len(items))
     ]
 
@@ -115,8 +115,8 @@ class Statictis(StatictisTemplate):
     self.plot_1.data = traces
     self.plot_1.layout = {
       "showlegend": False,
-      "paper_bgcolor": "white",
-      "plot_bgcolor": "white",
+      "paper_bgcolor": "rgba(0,0,0,0)",
+      "plot_bgcolor": "rgba(0,0,0,0)",
       "margin": {"t": 20, "b": 20, "l": 20, "r": 20},
       "xaxis": {"visible": False, "range": [-1.15, 1.15], "fixedrange": True},
       "yaxis": {
@@ -133,7 +133,7 @@ class Statictis(StatictisTemplate):
           "y": 0.57,
           "xref": "paper",
           "yref": "paper",
-          "font": {"size": 15, "color": "#888"},
+          "font": {"size": 15, "color": "#8892a8"},
         },
         {
           "text": "<b>Rs %s</b>" % format(total, ",.0f"),
@@ -142,13 +142,13 @@ class Statictis(StatictisTemplate):
           "y": 0.46,
           "xref": "paper",
           "yref": "paper",
-          "font": {"size": 26, "color": "#222"},
+          "font": {"size": 26, "color": "#e8ecf5"},
         },
       ],
       "hoverlabel": {
-        "bgcolor": "black",
-        "bordercolor": "black",
+        "bgcolor": "#111a30",
+        "bordercolor": "#28345a",
         "align": "left",
-        "font": {"color": "white", "size": 13},
+        "font": {"color": "#e8ecf5", "size": 13},
       },
     }

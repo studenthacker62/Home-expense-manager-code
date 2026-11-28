@@ -357,3 +357,5 @@ roles:
 - {name: stack}
 - {name: stat-row}
 - {name: month-nav}
+- {name: month-card}
+- {name: info-card}

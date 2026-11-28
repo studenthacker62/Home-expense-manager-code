@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 /**
  This CSS implements the Material Design 3 look and feel for Anvil apps.
  **/
@@ -1385,8 +1386,7 @@ input[disabled] ~ span {
 /*Plots*/
 
 div.plot-container.plotly svg.main-svg {
-  border: 1px solid %color:Surface Variant%;
-  border-radius: 12px;
+  border: none;
 }
 
 .plot-container.plotly .main-svg .parcoords .y-axis .axis .tick > text {
@@ -1406,826 +1406,197 @@ div.plot-container.plotly svg.main-svg {
 .hoverlayer .hovertext {
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
 }
-.plotly .modebar {
-  display: none !important;
-}
 .js-plotly-plot .scatterlayer .js-line {
   stroke-linecap: round !important;
-}
-.plotly .modebar {
-  display: none !important;
 }
 .anvil-role-compact-button button {
   padding: 2px 16px;
   min-height: 32px;
 }
-/* Unselected: outlined purple, like the current buttons */
-.anvil-role-select-off {
-  background-color: transparent;
-  color: #6a4c9c;
-  border: 1px solid #6a4c9c;
-  border-radius: 999px;
-}
 
-/* Selected: gold fill with dark text */
-.anvil-role-select-on {
-  background-color: #d4af37;
-  color: #2b2b2b;
-  border: 1px solid #b8962e;
-  border-radius: 999px;
-  font-weight: 600;
-}
-/* =========================================================
-   Household Dashboard – finance-app look for Anvil
-   Put this in:  Theme > assets > theme.css  (or paste at the bottom of it)
-   Then set the ROLES (listed at the bottom) on your components.
-   ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* =====================================================================
+   HOUSEHOLD DASHBOARD  -  dark finance theme
+   (one clean copy; replaces all the earlier pasted blocks)
+
+   ROLES
+   Buttons : nav-pill (+selected) · primary-pill · icon-pill · fab
+             select_on / select_off  (also select-on / select-off)
+   Panels  : card · stat-card · chart-card · hero · list-row · month-card
+             month-nav · stat-row · bottom-nav · stack
+   Text    : headline · muted · stat-title · stat-amount · info-key
+             info-value · month-title
+   Inputs  : rounded-input
+   ===================================================================== */
 
 :root {
-  --primary: #8b5cf6;
-  --primary-dark: #7c3aed;
-  --primary-soft: #ede9fe;
-  --bg: #f4f4f8;
-  --card: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --border: #ececf2;
-  --green: #22c55e;
-  --red: #ef4444;
-  --radius: 20px;
-  --shadow: 0 4px 20px rgba(17, 24, 39, 0.06);
-  --shadow-hover: 0 10px 28px rgba(139, 92, 246, 0.18);
+  --bg:        #080c18;
+  --surface:   #0c1222;
+  --card:      #0f1629;
+  --card-2:    #0b1122;
+  --border:    #1b2540;
+  --border-2:  #28345a;
+  --text:      #e8ecf5;
+  --muted:     #8892a8;
+  --blue:      #3b82f6;
+  --blue-d:    #2563eb;
+  --blue-soft: rgba(59, 130, 246, 0.14);
+  --green:     #22c55e;
+  --red:       #f87171;
+  --radius:    20px;
+  --shadow:    0 10px 30px rgba(0, 0, 0, 0.35);
+  --glow:      0 0 24px rgba(59, 130, 246, 0.45);
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
 html, body {
   background: var(--bg) !important;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-  color: var(--text);
-}
-
-h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; }
-
-/* ---------- Top bar (best-effort for Standard / Material layouts) ---------- */
-.app-bar, .navbar, .top-bar, .anvil-role-header {
-  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
-  color: #fff !important;
-  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.25) !important;
-  border: none !important;
-}
-.app-bar *, .navbar *, .top-bar * { color: #fff; }
-
-/* ---------- Left sidebar ---------- */
-.left-nav, .sidebar, .anvil-role-sidebar {
-  background: var(--card) !important;
-  border-right: 1px solid var(--border) !important;
-  box-shadow: 4px 0 24px rgba(17, 24, 39, 0.04);
-  padding: 16px 12px;
-}
-
-/* ---------- Pill buttons (sidebar nav) ----------
-   Role: nav-pill */
-button.anvil-role-nav-pill,
-.anvil-role-nav-pill .btn,
-.anvil-role-nav-pill button {
-  display: block;
-  width: 100%;
-  margin: 8px 0;
-  padding: 10px 18px;
-  background: var(--card) !important;
-  color: var(--primary-dark) !important;
-  border: 1.5px solid var(--primary-soft) !important;
-  border-radius: 999px !important;
-  font-weight: 600;
-  font-size: 13px;
-  text-transform: none !important;
-  box-shadow: none !important;
-  transition: all .18s ease;
-}
-button.anvil-role-nav-pill:hover,
-.anvil-role-nav-pill .btn:hover,
-.anvil-role-nav-pill button:hover {
-  background: var(--primary-soft) !important;
-  border-color: var(--primary) !important;
-  transform: translateX(3px);
-}
-/* selected: set role to "nav-pill selected" in code to highlight */
-button.anvil-role-nav-pill.anvil-role-selected,
-.anvil-role-selected .btn {
-  background: linear-gradient(135deg, #a78bfa, #7c3aed) !important;
-  color: #fff !important;
-  border-color: transparent !important;
-}
-
-/* ---------- Primary button ----------
-   Role: primary-pill */
-button.anvil-role-primary-pill,
-.anvil-role-primary-pill .btn,
-.anvil-role-primary-pill button {
-  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
-  color: #fff !important;
-  border: none !important;
-  border-radius: 999px !important;
-  padding: 12px 26px;
-  font-weight: 600;
-  text-transform: none !important;
-  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35) !important;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-button.anvil-role-primary-pill:hover,
-.anvil-role-primary-pill .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.45) !important;
-}
-
-/* ---------- Floating "+" button ----------
-   Role: fab  (put on the Add-expense button, text "+") */
-button.anvil-role-fab,
-.anvil-role-fab .btn,
-.anvil-role-fab button {
-  position: fixed;
-  right: 32px;
-  bottom: 32px;
-  width: 58px;
-  height: 58px;
-  border-radius: 50% !important;
-  background: linear-gradient(135deg, #a78bfa, #7c3aed) !important;
-  color: #fff !important;
-  font-size: 28px;
-  line-height: 1;
-  border: 4px solid #fff !important;
-  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.45) !important;
-  z-index: 999;
-}
-
-/* ---------- Cards ----------
-   Role: card   (on any ColumnPanel / LinearPanel / FlowPanel) */
-.anvil-role-card {
-  background: var(--card) !important;
-  border: none !important;
-  border-radius: var(--radius) !important;
-  box-shadow: var(--shadow) !important;
-  padding: 20px 24px !important;
-  margin: 10px;
-}
-
-/* Role: stat-card  (Today / Month / Year totals) */
-.anvil-role-stat-card {
-  background: var(--card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius) !important;
-  box-shadow: var(--shadow) !important;
-  padding: 18px 22px !important;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.anvil-role-stat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover) !important;
-}
-
-/* Role: stat-title  (label inside a stat card) */
-.anvil-role-stat-title,
-.anvil-role-stat-title .anvil-label-text {
-  color: var(--muted) !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  letter-spacing: .02em;
-}
-
-/* Role: stat-amount  (big number inside a stat card) */
-.anvil-role-stat-amount,
-.anvil-role-stat-amount .anvil-label-text {
   color: var(--text) !important;
-  font-size: 26px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.03em;
+  font-family: 'Inter', Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif !important;
 }
-.anvil-role-stat-amount.negative, .anvil-role-stat-amount.negative .anvil-label-text { color: var(--red) !important; }
-.anvil-role-stat-amount.positive, .anvil-role-stat-amount.positive .anvil-label-text { color: var(--green) !important; }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+a, a:focus { color: #7aa7ff; }
+a:hover, a:active { color: #a9c4ff; }
+::selection { background: rgba(59, 130, 246, 0.35); }
 
-/* Role: hero  (purple balance banner like the first screenshot) */
-.anvil-role-hero {
-  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
-  color: #fff !important;
-  border-radius: 0 0 28px 28px !important;
-  padding: 28px 24px 40px !important;
-  text-align: center;
-}
-.anvil-role-hero * { color: #fff !important; }
-
-/* ---------- Page headings ---------- */
-.anvil-role-headline, .anvil-role-headline .anvil-label-text {
-  font-size: 26px !important;
-  font-weight: 700 !important;
-  color: var(--text) !important;
-}
-.anvil-role-muted, .anvil-role-muted .anvil-label-text {
-  color: var(--muted) !important;
-  font-size: 13px !important;
-}
-
-/* ---------- Month switcher (< >) ----------
-   Role: icon-pill */
-button.anvil-role-icon-pill,
-.anvil-role-icon-pill .btn {
-  width: 38px; height: 38px;
-  padding: 0 !important;
-  border-radius: 50% !important;
-  background: var(--primary-soft) !important;
-  color: var(--primary-dark) !important;
-  border: none !important;
-  font-weight: 700;
-  box-shadow: none !important;
-}
-button.anvil-role-icon-pill:hover,
-.anvil-role-icon-pill .btn:hover { background: var(--primary) !important; color: #fff !important; }
-
-/* ---------- Inputs (TextBox, DropDown, DatePicker, TextArea) ----------
-   Role: rounded-input  (or remove the role prefix to style everything) */
-.anvil-role-rounded-input input,
-.anvil-role-rounded-input textarea,
-.anvil-role-rounded-input select,
-input.anvil-role-rounded-input,
-textarea.anvil-role-rounded-input,
-select.anvil-role-rounded-input {
-  background: #fafafc !important;
-  border: 1.5px solid var(--border) !important;
-  border-radius: 14px !important;
-  padding: 10px 14px !important;
-  font-size: 14px;
-  box-shadow: none !important;
-  transition: border-color .15s ease, box-shadow .15s ease;
-}
-.anvil-role-rounded-input input:focus,
-.anvil-role-rounded-input textarea:focus,
-.anvil-role-rounded-input select:focus {
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15) !important;
-  outline: none !important;
-}
-
-/* ---------- List rows (RepeatingPanel items / transactions) ----------
-   Role: list-row  (on the row template's top panel) */
-.anvil-role-list-row {
-  background: var(--card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
-  padding: 14px 18px !important;
-  margin: 8px 0 !important;
-  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04) !important;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.anvil-role-list-row:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover) !important;
-}
-
-/* ---------- Data Grid ---------- */
-.anvil-data-grid, .data-grid {
-  border: none !important;
-  border-radius: var(--radius) !important;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-.anvil-data-grid .data-grid-header, .data-grid-header {
-  background: var(--primary-soft) !important;
-  color: var(--primary-dark) !important;
-  font-weight: 600;
-}
-
-/* ---------- Chart container ---------- */
-.anvil-role-chart-card { /* put the Plot component inside a panel with this role */
-  background: var(--card) !important;
-  border-radius: var(--radius) !important;
-  box-shadow: var(--shadow) !important;
-  padding: 16px !important;
-}
-.js-plotly-plot .plotly .main-svg { background: transparent !important; }
-
-/* ---------- Hide "Built with Anvil" strip if your plan allows ---------- */
-/* .anvil-badge { display: none !important; } */
-
-/* ---------- Mobile ---------- */
-@media (max-width: 768px) {
-  .anvil-role-card, .anvil-role-stat-card { margin: 8px 0; padding: 16px !important; }
-  button.anvil-role-fab, .anvil-role-fab .btn { right: 18px; bottom: 18px; }
-}
-/* =========================================================
-   Household Dashboard – finance-app look for Anvil
-   Put this in:  Theme > assets > theme.css  (or paste at the bottom of it)
-   Then set the ROLES (listed at the bottom) on your components.
-   ========================================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-:root {
-  --primary: #8b5cf6;
-  --primary-dark: #7c3aed;
-  --primary-soft: #ede9fe;
-  --bg: #f4f4f8;
-  --card: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --border: #ececf2;
-  --green: #22c55e;
-  --red: #ef4444;
-  --radius: 20px;
-  --shadow: 0 4px 20px rgba(17, 24, 39, 0.06);
-  --shadow-hover: 0 10px 28px rgba(139, 92, 246, 0.18);
-}
-
-/* ---------- Base ---------- */
-html, body {
-  background: var(--bg) !important;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-  color: var(--text);
-}
-
-h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; }
-
-/* ---------- Top bar (best-effort for Standard / Material layouts) ---------- */
-.app-bar, .navbar, .top-bar, .anvil-role-header {
-  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
-  color: #fff !important;
-  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.25) !important;
-  border: none !important;
-}
-.app-bar *, .navbar *, .top-bar * { color: #fff; }
-
-/* ---------- Left sidebar ---------- */
-.left-nav, .sidebar, .anvil-role-sidebar {
-  background: var(--card) !important;
-  border-right: 1px solid var(--border) !important;
-  box-shadow: 4px 0 24px rgba(17, 24, 39, 0.04);
-  padding: 16px 12px;
-}
-
-/* ---------- Pill buttons (sidebar nav) ----------
-   Role: nav-pill */
-button.anvil-role-nav-pill,
-.anvil-role-nav-pill .btn,
-.anvil-role-nav-pill button {
-  display: block;
-  width: 100%;
-  margin: 8px 0;
-  padding: 10px 18px;
-  background: var(--card) !important;
-  color: var(--primary-dark) !important;
-  border: 1.5px solid var(--primary-soft) !important;
-  border-radius: 999px !important;
-  font-weight: 600;
-  font-size: 13px;
-  text-transform: none !important;
-  box-shadow: none !important;
-  transition: all .18s ease;
-}
-button.anvil-role-nav-pill:hover,
-.anvil-role-nav-pill .btn:hover,
-.anvil-role-nav-pill button:hover {
-  background: var(--primary-soft) !important;
-  border-color: var(--primary) !important;
-  transform: translateX(3px);
-}
-/* selected: set role to "nav-pill selected" in code to highlight */
-button.anvil-role-nav-pill.anvil-role-selected,
-.anvil-role-selected .btn {
-  background: linear-gradient(135deg, #a78bfa, #7c3aed) !important;
-  color: #fff !important;
-  border-color: transparent !important;
-}
-
-/* ---------- Primary button ----------
-   Role: primary-pill */
-button.anvil-role-primary-pill,
-.anvil-role-primary-pill .btn,
-.anvil-role-primary-pill button {
-  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
-  color: #fff !important;
-  border: none !important;
-  border-radius: 999px !important;
-  padding: 12px 26px;
-  font-weight: 600;
-  text-transform: none !important;
-  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35) !important;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-button.anvil-role-primary-pill:hover,
-.anvil-role-primary-pill .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.45) !important;
-}
-
-/* ---------- Floating "+" button ----------
-   Role: fab  (put on the Add-expense button, text "+") */
-button.anvil-role-fab,
-.anvil-role-fab .btn,
-.anvil-role-fab button {
-  position: fixed;
-  right: 32px;
-  bottom: 32px;
-  width: 58px;
-  height: 58px;
-  border-radius: 50% !important;
-  background: linear-gradient(135deg, #a78bfa, #7c3aed) !important;
-  color: #fff !important;
-  font-size: 28px;
-  line-height: 1;
-  border: 4px solid #fff !important;
-  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.45) !important;
-  z-index: 999;
-}
-
-/* ---------- Cards ----------
-   Role: card   (on any ColumnPanel / LinearPanel / FlowPanel) */
-.anvil-role-card {
-  background: var(--card) !important;
-  border: none !important;
-  border-radius: var(--radius) !important;
-  box-shadow: var(--shadow) !important;
-  padding: 20px 24px !important;
-  margin: 10px;
-}
-
-/* Role: stat-card  (Today / Month / Year totals) */
-.anvil-role-stat-card {
-  background: var(--card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius) !important;
-  box-shadow: var(--shadow) !important;
-  padding: 18px 22px !important;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.anvil-role-stat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover) !important;
-}
-
-/* Role: stat-title  (label inside a stat card) */
-.anvil-role-stat-title,
-.anvil-role-stat-title .anvil-label-text {
-  color: var(--muted) !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  letter-spacing: .02em;
-}
-
-/* Role: stat-amount  (big number inside a stat card) */
-.anvil-role-stat-amount,
-.anvil-role-stat-amount .anvil-label-text {
-  color: var(--text) !important;
-  font-size: 26px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.03em;
-}
-.anvil-role-stat-amount.negative, .anvil-role-stat-amount.negative .anvil-label-text { color: var(--red) !important; }
-.anvil-role-stat-amount.positive, .anvil-role-stat-amount.positive .anvil-label-text { color: var(--green) !important; }
-
-/* Role: hero  (purple balance banner like the first screenshot) */
-.anvil-role-hero {
-  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
-  color: #fff !important;
-  border-radius: 0 0 28px 28px !important;
-  padding: 28px 24px 40px !important;
-  text-align: center;
-}
-.anvil-role-hero * { color: #fff !important; }
-
-/* ---------- Page headings ---------- */
-.anvil-role-headline, .anvil-role-headline .anvil-label-text {
-  font-size: 26px !important;
-  font-weight: 700 !important;
-  color: var(--text) !important;
-}
-.anvil-role-muted, .anvil-role-muted .anvil-label-text {
-  color: var(--muted) !important;
-  font-size: 13px !important;
-}
-
-/* ---------- Month switcher (< >) ----------
-   Role: icon-pill */
-button.anvil-role-icon-pill,
-.anvil-role-icon-pill .btn {
-  width: 38px; height: 38px;
-  padding: 0 !important;
-  border-radius: 50% !important;
-  background: var(--primary-soft) !important;
-  color: var(--primary-dark) !important;
-  border: none !important;
-  font-weight: 700;
-  box-shadow: none !important;
-}
-button.anvil-role-icon-pill:hover,
-.anvil-role-icon-pill .btn:hover { background: var(--primary) !important; color: #fff !important; }
-
-/* ---------- Inputs (TextBox, DropDown, DatePicker, TextArea) ----------
-   Role: rounded-input  (or remove the role prefix to style everything) */
-.anvil-role-rounded-input input,
-.anvil-role-rounded-input textarea,
-.anvil-role-rounded-input select,
-input.anvil-role-rounded-input,
-textarea.anvil-role-rounded-input,
-select.anvil-role-rounded-input {
-  background: #fafafc !important;
-  border: 1.5px solid var(--border) !important;
-  border-radius: 14px !important;
-  padding: 10px 14px !important;
-  font-size: 14px;
-  box-shadow: none !important;
-  transition: border-color .15s ease, box-shadow .15s ease;
-}
-.anvil-role-rounded-input input:focus,
-.anvil-role-rounded-input textarea:focus,
-.anvil-role-rounded-input select:focus {
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15) !important;
-  outline: none !important;
-}
-
-/* ---------- List rows (RepeatingPanel items / transactions) ----------
-   Role: list-row  (on the row template's top panel) */
-.anvil-role-list-row {
-  background: var(--card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
-  padding: 14px 18px !important;
-  margin: 8px 0 !important;
-  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04) !important;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.anvil-role-list-row:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover) !important;
-}
-
-/* ---------- Data Grid ---------- */
-.anvil-data-grid, .data-grid {
-  border: none !important;
-  border-radius: var(--radius) !important;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-.anvil-data-grid .data-grid-header, .data-grid-header {
-  background: var(--primary-soft) !important;
-  color: var(--primary-dark) !important;
-  font-weight: 600;
-}
-
-/* ---------- Chart container ---------- */
-.anvil-role-chart-card { /* put the Plot component inside a panel with this role */
-  background: var(--card) !important;
-  border-radius: var(--radius) !important;
-  box-shadow: var(--shadow) !important;
-  padding: 16px !important;
-}
-.js-plotly-plot .plotly .main-svg { background: transparent !important; }
-
-/* ---------- Hide "Built with Anvil" strip if your plan allows ---------- */
-/* .anvil-badge { display: none !important; } */
-
-/* ---------- Bottom tab bar (optional, mobile only) ----------
-   Role: bottom-nav  -> put on a FlowPanel/LinearPanel holding 3-4 buttons
-   (each button keeps role nav-pill). On desktop it behaves like a normal panel. */
-@media (max-width: 768px) {
-  .anvil-role-bottom-nav {
-    position: fixed !important;
-    left: 0; right: 0; bottom: 0;
-    z-index: 998;
-    display: flex !important;
-    justify-content: space-around;
-    background: rgba(255, 255, 255, 0.92) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 24px 24px 0 0;
-    box-shadow: 0 -6px 24px rgba(17, 24, 39, 0.10);
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) !important;
-  }
-  .anvil-role-bottom-nav button.anvil-role-nav-pill,
-  .anvil-role-bottom-nav .anvil-role-nav-pill .btn {
-    width: auto;
-    margin: 0 !important;
-    padding: 8px 10px;
-    font-size: 11px;
-    border: none !important;
-    background: transparent !important;
-  }
-}
-
-/* ---------- Mobile ---------- */
-@media (max-width: 768px) {
-
-  /* breathing room, and space so the bottom bar / fab never cover content */
-  body { padding-bottom: 90px; overflow-x: hidden; }
-  .anvil-panel-section, .content, .anvil-container { padding-left: 12px !important; padding-right: 12px !important; }
-
-  /* typography scales down */
-  .anvil-role-headline, .anvil-role-headline .anvil-label-text { font-size: 20px !important; }
-  .anvil-role-stat-amount, .anvil-role-stat-amount .anvil-label-text { font-size: 22px !important; }
-  .anvil-role-stat-title, .anvil-role-stat-title .anvil-label-text { font-size: 12px !important; }
-
-  /* cards stack full width */
-  .anvil-role-card,
-  .anvil-role-stat-card,
-  .anvil-role-chart-card {
-    width: 100% !important;
-    margin: 8px 0 !important;
-    padding: 14px 16px !important;
-    border-radius: 18px !important;
-  }
-  .anvil-role-stat-card:hover { transform: none; }   /* no sticky hover on touch */
-  .anvil-role-list-row:hover  { transform: none; }
-
-  /* make ColumnPanel columns stack instead of squeezing */
-  .anvil-role-stack > .anvil-panel-col,
-  .anvil-role-stack .col-xs-1, .anvil-role-stack .col-xs-2, .anvil-role-stack .col-xs-3,
-  .anvil-role-stack .col-xs-4, .anvil-role-stack .col-xs-5, .anvil-role-stack .col-xs-6 {
-    width: 100% !important;
-    float: none !important;
-  }
-
-  /* three stat cards in a horizontal swipe row (role: stat-row on their parent FlowPanel) */
-  .anvil-role-stat-row {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto;
-    gap: 12px;
-    padding-bottom: 8px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .anvil-role-stat-row::-webkit-scrollbar { display: none; }
-  .anvil-role-stat-row > * { flex: 0 0 72%; scroll-snap-align: start; }
-
-  /* touch-friendly buttons (44px minimum) */
-  button.anvil-role-nav-pill,
-  .anvil-role-nav-pill .btn,
-  button.anvil-role-primary-pill,
-  .anvil-role-primary-pill .btn { min-height: 44px; font-size: 14px; }
-  button.anvil-role-primary-pill,
-  .anvil-role-primary-pill .btn { width: 100%; }
-
-  button.anvil-role-icon-pill,
-  .anvil-role-icon-pill .btn { width: 44px; height: 44px; }
-
-  /* 16px inputs stop iOS from zooming the page on focus */
-  .anvil-role-rounded-input input,
-  .anvil-role-rounded-input textarea,
-  .anvil-role-rounded-input select { font-size: 16px !important; min-height: 46px; }
-
-  /* floating + sits above the bottom bar */
-  button.anvil-role-fab, .anvil-role-fab .btn, .anvil-role-fab button {
-    right: 18px;
-    bottom: 84px;
-    width: 54px; height: 54px;
-  }
-
-  /* chart fits the screen */
-  .js-plotly-plot, .plotly-graph-div, .anvil-role-chart-card .anvil-plot { max-width: 100% !important; }
-
-  /* data grids scroll sideways instead of breaking the layout */
-  .anvil-data-grid, .data-grid { overflow-x: auto; display: block; }
-
-  /* sidebar drawer */
-  .left-nav, .sidebar, .anvil-role-sidebar { padding: 12px; }
-
-  /* top bar a bit slimmer */
-  .app-bar, .navbar, .top-bar { min-height: 52px; }
-}
-
-/* very small phones */
-@media (max-width: 380px) {
-  .anvil-role-stat-row > * { flex-basis: 85%; }
-  .anvil-role-headline, .anvil-role-headline .anvil-label-text { font-size: 18px !important; }
-}
-
-
-/* ---------- Stats page: key / value rows ----------
-   Role: info-key   -> left label  ("Total spending:")
-   Role: info-value -> right label (label_7, label_8 ...) */
-.anvil-role-info-key, .anvil-role-info-key .anvil-label-text {
-  color: var(--muted) !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-}
-.anvil-role-info-value, .anvil-role-info-value .anvil-label-text {
-  color: var(--text) !important;
-  font-size: 16px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.01em;
-}
-.anvil-role-info-key, .anvil-role-info-value { padding: 10px 0; }
-
-@media (max-width: 768px) {
-  .anvil-role-info-key, .anvil-role-info-key .anvil-label-text { font-size: 13px !important; }
-  .anvil-role-info-value, .anvil-role-info-value .anvil-label-text { font-size: 15px !important; text-align: right; }
-}
-
-
-/* =========================================================
-   Layout-specific rules (your Standard Page layout)
-   These target the exact classes in your layout HTML, so the
-   top bar, hamburger, title and sidebar are styled automatically.
-   No roles needed for them.
-   ========================================================= */
-
-/* top bar */
+/* ---------- Top bar (your layout: .structure > .app-bar) ---------- */
 .structure > .app-bar {
-  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
-  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.25) !important;
-  border: none !important;
+  background: linear-gradient(180deg, #0e1530 0%, #0a0f20 100%) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45) !important;
   transition: box-shadow .2s ease;
 }
-.structure > .app-bar.scrolled { box-shadow: 0 10px 30px rgba(124, 58, 237, 0.38) !important; }
-
-/* title + hamburger icon */
+.structure > .app-bar.scrolled { box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6) !important; }
 .app-bar .title, .app-bar .title * {
-  color: #fff !important;
+  color: var(--text) !important;
   font-weight: 700 !important;
   font-size: 20px;
   letter-spacing: -0.01em;
 }
-.app-bar .sidebar-toggle, .app-bar .sidebar-toggle i { color: #fff !important; }
-.app-bar .sidebar-toggle:hover i { opacity: .8; }
-.app-bar-nav .btn, .app-bar-nav button { color: #fff !important; }
+.app-bar a, .app-bar-nav .btn, .app-bar-nav button { color: var(--text) !important; }
+.app-bar .sidebar-toggle, .app-bar .sidebar-toggle i { color: var(--text) !important; }
+.app-bar a:hover, .app-bar a:active { background: rgba(255, 255, 255, 0.06) !important; }
 
-/* sidebar (JS positions it, so only look-and-feel here) */
+/* ---------- Sidebar ---------- */
 .nav-holder > .left-nav {
-  background: var(--card) !important;
-  border-right: none !important;
-  border-radius: 0 24px 24px 0;
-  box-shadow: 8px 0 30px rgba(17, 24, 39, 0.08) !important;
+  background: var(--surface) !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.35) !important;
   padding: 20px 14px !important;
+  color: var(--muted);
 }
-.nav-holder > .left-nav-placeholder { border-radius: 0 24px 24px 0; }
-
-/* dim overlay behind the drawer on phones/tablets */
+.nav-holder > .left-nav-placeholder { background: var(--surface) !important; }
 .nav-shield.shown {
-  background: rgba(17, 24, 39, 0.45) !important;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: rgba(2, 5, 14, 0.65) !important;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
-
-/* page content area */
 .structure .content { background: transparent !important; }
 
-@media (max-width: 998px) {
-  .nav-holder > .left-nav { padding-top: 28px !important; min-width: 240px; }
-  .app-bar .title, .app-bar .title * { font-size: 18px; }
+/* nav-pill: sidebar menu item */
+button.anvil-role-nav-pill,
+.anvil-role-nav-pill .btn,
+.anvil-role-nav-pill button {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px 16px;
+  text-align: left;
+  background: transparent !important;
+  color: var(--muted) !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: none !important;
+  box-shadow: none !important;
+  transition: all .18s ease;
+}
+@media (hover: hover) {
+  button.anvil-role-nav-pill:hover,
+  .anvil-role-nav-pill .btn:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text) !important;
+  }
+}
+/* selected page: give the button roles  ["nav-pill", "selected"] */
+.anvil-role-nav-pill.anvil-role-selected .btn,
+button.anvil-role-nav-pill.anvil-role-selected {
+  background: linear-gradient(135deg, #131c36, #0f1730) !important;
+  color: #fff !important;
+  border: 1px solid var(--border-2) !important;
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.15), 0 4px 14px rgba(0, 0, 0, 0.3) !important;
 }
 
+/* ---------- Buttons ---------- */
+/* primary-pill: white pill with dark text (main action) */
+button.anvil-role-primary-pill,
+.anvil-role-primary-pill .btn,
+.anvil-role-primary-pill button {
+  background: #ffffff !important;
+  color: #0a0f20 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 11px 26px;
+  font-weight: 600;
+  text-transform: none !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.10) !important;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+@media (hover: hover) {
+  button.anvil-role-primary-pill:hover,
+  .anvil-role-primary-pill .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255, 255, 255, 0.18) !important;
+  }
+}
 
-/* ---------- Month switcher:  <  October 2026  > in one tight line ----------
-   Role: month-nav  -> put on the FlowPanel that holds the two buttons + month label */
-.anvil-role-month-nav,
-.anvil-role-month-nav .anvil-panel-section,
-.anvil-role-month-nav .flow-panel {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
+/* icon-pill: small round arrow buttons */
+button.anvil-role-icon-pill,
+.anvil-role-icon-pill .btn {
+  width: 36px; height: 36px;
   padding: 0 !important;
-  margin: 0 auto !important;
+  border-radius: 50% !important;
+  background: #151e38 !important;
+  color: #9db8ff !important;
+  border: 1px solid var(--border) !important;
+  font-weight: 700;
+  box-shadow: none !important;
 }
-.anvil-role-month-nav .flow-panel-gutter { display: none !important; }
-.anvil-role-month-nav > *, .anvil-role-month-nav .flow-panel > * { margin: 0 !important; }
-
-/* smaller round arrows */
-.anvil-role-month-nav button.anvil-role-icon-pill,
-.anvil-role-month-nav .anvil-role-icon-pill .btn,
-.anvil-role-month-nav .anvil-role-icon-pill button {
-  width: 30px !important;
-  height: 30px !important;
-  min-height: 0 !important;
-  font-size: 12px !important;
-  line-height: 1 !important;
+.anvil-role-icon-pill .btn:focus,
+.anvil-role-icon-pill .btn:active {
+  background: #151e38 !important;
+  color: #9db8ff !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
-
-/* month label: compact, centered, fixed width so arrows don't jump */
-.anvil-role-month-nav .anvil-label-text,
-.anvil-role-month-nav .anvil-role-headline,
-.anvil-role-month-nav .anvil-role-headline .anvil-label-text {
-  font-size: 16px !important;
-  font-weight: 600 !important;
-  min-width: 130px;
-  text-align: center !important;
-  white-space: nowrap;
+@media (hover: hover) {
+  .anvil-role-icon-pill .btn:hover { background: var(--blue-d) !important; color: #fff !important; }
 }
 
+/* fab: floating "+" */
+button.anvil-role-fab,
+.anvil-role-fab .btn,
+.anvil-role-fab button {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #4f8dff, #2563eb) !important;
+  color: #fff !important;
+  font-size: 28px;
+  line-height: 1;
+  border: 3px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: var(--glow), 0 10px 26px rgba(0, 0, 0, 0.5) !important;
+  z-index: 999;
+}
 
-/* ---------- Toggle / selection buttons ----------
-   Role: select_on   -> the active / chosen button (filled purple)
-   Role: select_off  -> the inactive button (soft grey-purple)
-   Switch in code:  self.btn.role = "select_on"  /  "select_off"           */
-button.anvil-role-select_on,
-.anvil-role-select_on .btn,
-.anvil-role-select_on button,
-button.anvil-role-select_off,
-.anvil-role-select_off .btn,
-.anvil-role-select_off button {
+/* select_on / select_off : toggle buttons (both spellings) */
+button.anvil-role-select_on,  .anvil-role-select_on .btn,  .anvil-role-select-on .btn,
+button.anvil-role-select_off, .anvil-role-select_off .btn, .anvil-role-select-off .btn {
   border-radius: 999px !important;
   padding: 8px 20px;
   font-weight: 600;
@@ -2233,47 +1604,155 @@ button.anvil-role-select_off,
   text-transform: none !important;
   transition: all .18s ease;
 }
-
-button.anvil-role-select_on,
-.anvil-role-select_on .btn,
-.anvil-role-select_on button {
-  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%) !important;
+button.anvil-role-select_on,  .anvil-role-select_on .btn,  .anvil-role-select-on .btn {
+  background: linear-gradient(135deg, #4f8dff, #2563eb) !important;
   color: #fff !important;
   border: none !important;
-  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45) !important;
 }
-
-button.anvil-role-select_off,
-.anvil-role-select_off .btn,
-.anvil-role-select_off button {
-  background: var(--card) !important;
+button.anvil-role-select_off, .anvil-role-select_off .btn, .anvil-role-select-off .btn {
+  background: transparent !important;
   color: var(--muted) !important;
-  border: 1.5px solid var(--border) !important;
+  border: 1px solid var(--border-2) !important;
   box-shadow: none !important;
 }
-button.anvil-role-select_off:hover,
-.anvil-role-select_off .btn:hover,
-.anvil-role-select_off button:hover {
-  background: var(--primary-soft) !important;
-  color: var(--primary-dark) !important;
-  border-color: var(--primary) !important;
+@media (hover: hover) {
+  .anvil-role-select_off .btn:hover, .anvil-role-select-off .btn:hover {
+    background: var(--blue-soft) !important;
+    color: #bcd2ff !important;
+    border-color: var(--blue) !important;
+  }
 }
 
-@media (max-width: 768px) {
-  button.anvil-role-select_on, .anvil-role-select_on .btn,
-  button.anvil-role-select_off, .anvil-role-select_off .btn { min-height: 40px; font-size: 14px; }
+/* ---------- Cards & panels ---------- */
+.anvil-role-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 20px 24px !important;
+  margin: 10px;
+}
+.anvil-role-stat-card {
+  background: var(--card-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  padding: 16px 20px !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+@media (hover: hover) {
+  .anvil-role-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-2) !important;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18) !important;
+  }
+}
+.anvil-role-chart-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 16px !important;
+}
+.anvil-role-list-row {
+  background: var(--card-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 12px 16px !important;
+  margin: 8px 0 !important;
+  transition: border-color .15s ease, transform .15s ease;
+}
+@media (hover: hover) {
+  .anvil-role-list-row:hover { border-color: var(--blue) !important; transform: translateY(-2px); }
+}
+/* hero: gradient banner */
+.anvil-role-hero {
+  background: linear-gradient(95deg, #2b3fe0 0%, #6a3fd8 55%, #c46d3b 100%) !important;
+  color: #fff !important;
+  border-radius: var(--radius) !important;
+  padding: 22px 24px !important;
+  box-shadow: 0 14px 40px rgba(60, 63, 220, 0.35) !important;
+}
+.anvil-role-hero, .anvil-role-hero * { color: #fff !important; }
+
+/* a card nested in a card becomes flat, so only one box shows */
+.anvil-role-card .anvil-role-card,
+.anvil-role-card .anvil-role-chart-card,
+.anvil-role-chart-card .anvil-role-card,
+.anvil-role-chart-card .anvil-role-chart-card,
+.anvil-role-stat-card .anvil-role-card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
 }
 
+/* ---------- Text roles ---------- */
+.anvil-role-headline, .anvil-role-headline .anvil-label-text {
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: var(--text) !important;
+}
+.anvil-role-muted, .anvil-role-muted .anvil-label-text {
+  color: var(--muted) !important;
+  font-size: 13px !important;
+}
+.anvil-role-stat-title, .anvil-role-stat-title .anvil-label-text {
+  color: var(--muted) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em;
+}
+.anvil-role-stat-amount, .anvil-role-stat-amount .anvil-label-text {
+  color: #fff !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em;
+}
+.anvil-role-stat-amount.negative, .anvil-role-stat-amount.negative .anvil-label-text { color: var(--red) !important; }
+.anvil-role-stat-amount.positive, .anvil-role-stat-amount.positive .anvil-label-text { color: var(--green) !important; }
+.anvil-role-info-key, .anvil-role-info-key .anvil-label-text {
+  color: var(--muted) !important; font-size: 14px !important; font-weight: 500 !important;
+}
+.anvil-role-info-value, .anvil-role-info-value .anvil-label-text {
+  color: var(--text) !important; font-size: 16px !important; font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+.anvil-role-info-key, .anvil-role-info-value { padding: 10px 0; }
 
-/* ---------- Fix: dropdown / date picker padding & clipped text ----------
-   Anvil gives these controls a fixed height, so extra padding pushed the text down.
-   Let the control size itself and centre the text instead. */
+/* ---------- Inputs: every text box / dropdown / date picker (dark) ---------- */
+input.anvil-component,
+textarea.anvil-component,
+.anvil-component select,
+.anvil-datepicker input,
+.anvil-role-rounded-input input,
+.anvil-role-rounded-input textarea,
+.anvil-role-rounded-input select {
+  background-color: var(--card-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-2) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+input.anvil-component::placeholder,
+textarea.anvil-component::placeholder { color: var(--muted) !important; }
+input.anvil-component:hover, input.anvil-component:focus,
+textarea.anvil-component:hover, textarea.anvil-component:focus,
+.anvil-component select:hover, .anvil-component select:focus,
+.anvil-datepicker input:hover, .anvil-datepicker input:focus {
+  border: 1px solid var(--blue) !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18) !important;
+  outline: none !important;
+}
+
+/* rounded-input: same height for text box, dropdown and date picker */
 .anvil-role-rounded-input select,
 .anvil-role-rounded-input input,
-select.anvil-role-rounded-input,
-input.anvil-role-rounded-input,
-.anvil-role-rounded-input .form-control,
-.anvil-role-rounded-input .anvil-dropdown,
 .anvil-role-rounded-input .anvil-datepicker input {
   box-sizing: border-box !important;
   height: 44px !important;
@@ -2282,16 +1761,18 @@ input.anvil-role-rounded-input,
   padding: 10px 16px !important;
   display: block;
   width: 100%;
+  font-size: 14px;
 }
-
-/* dropdown arrow: keep text clear of it */
-.anvil-role-rounded-input select {
-  padding-right: 40px !important;
-  background-image: none !important;   /* Anvil already draws its own arrow */
-  background-color: #fafafc !important;
+.anvil-role-rounded-input select { padding-right: 40px !important; background-image: none !important; }
+/* the dropdown arrow Anvil draws itself: blue, centred */
+.anvil-dropdown.anvil-role-rounded-input form:before,
+.anvil-role-rounded-input .anvil-dropdown form:before {
+  color: var(--blue) !important;
+  right: 16px !important;
+  padding: 0 !important;
+  line-height: 44px !important;
+  font-size: 70% !important;
 }
-
-/* date picker: input + calendar icon addon sit level and rounded */
 .anvil-role-rounded-input .input-group,
 .anvil-role-rounded-input .anvil-datepicker {
   display: flex !important;
@@ -2302,23 +1783,401 @@ input.anvil-role-rounded-input,
   height: 44px !important;
   display: flex; align-items: center;
   padding: 0 14px !important;
-  background: var(--primary-soft) !important;
-  color: var(--primary-dark) !important;
-  border: 1.5px solid var(--border) !important;
+  background: var(--blue-soft) !important;
+  color: #9db8ff !important;
+  border: 1px solid var(--border-2) !important;
   border-left: none !important;
   border-radius: 0 14px 14px 0 !important;
 }
-.anvil-role-rounded-input .input-group .form-control:not(:last-child) {
-  border-radius: 14px 0 0 14px !important;
+.anvil-role-rounded-input .input-group .form-control:not(:last-child) { border-radius: 14px 0 0 14px !important; }
+
+/* date picker popup */
+.daterangepicker { background: var(--card) !important; border: 1px solid var(--border-2) !important; color: var(--text) !important; }
+.daterangepicker td, .daterangepicker th { color: var(--text) !important; }
+.daterangepicker td.available:hover, .daterangepicker th.available:hover { background: var(--blue-soft) !important; }
+.daterangepicker td.active, .daterangepicker td.active:hover { background: var(--blue-d) !important; color: #fff !important; }
+.daterangepicker td.off { color: #4a5470 !important; background: transparent !important; }
+.daterangepicker .calendar-table { background: transparent !important; border: none !important; }
+
+/* ---------- Dialogs / notifications ---------- */
+.modal-content, body > div[data-notify="container"] {
+  background: var(--card) !important;
+  border: 1px solid var(--border-2) !important;
+  color: var(--text) !important;
+}
+.modal-header, .modal-body,
+body > div[data-notify="container"] > span[data-notify="title"],
+body > div[data-notify="container"] > span[data-notify="message"] { color: var(--text) !important; }
+
+/* ---------- Data grid ---------- */
+.anvil-data-grid, .data-grid {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+  background: var(--card);
+}
+.anvil-data-grid .data-grid-header, .data-grid-header,
+.anvil-role-tonal-data-grid.anvil-data-grid > .data-grid-child-panel > div.auto-grid-header {
+  background: #111a30 !important;
+  color: var(--muted) !important;
+  font-weight: 600;
+}
+.anvil-role-tonal-data-grid.anvil-data-grid .data-grid-child-panel div.data-row-col {
+  border-color: var(--border) !important;
 }
 
+/* ---------- Charts (Plotly) ---------- */
+/* removes the extra outlined box Material draws around every plot */
+div.plot-container.plotly svg.main-svg { border: none !important; border-radius: 0 !important; }
+.js-plotly-plot .plotly .main-svg { background: transparent !important; }
+.js-plotly-plot, .plotly-graph-div { width: 100% !important; max-width: 100% !important; }
+.hoverlayer .hovertext { filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55)); }
+.js-plotly-plot .scatterlayer .js-line { stroke-linecap: round !important; }
+
+/* ---------- Month switcher:  <  October 2026  > ----------
+   month-card : a card that holds the three items (use INSTEAD of "card")
+   month-nav  : a plain FlowPanel / panel holding the three items            */
+.anvil-role-month-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 14px 28px !important;
+  margin: 10px auto !important;
+}
+.anvil-role-month-card,
+.anvil-role-month-card .anvil-panel-section,
+.anvil-role-month-card .anvil-panel-row,
+.anvil-role-month-card .row,
+.anvil-role-month-card .flow-panel,
+.anvil-role-month-nav,
+.anvil-role-month-nav .anvil-panel-section,
+.anvil-role-month-nav .flow-panel,
+.anvil-role-month-nav .anvil-panel-col {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+.anvil-role-month-nav { margin: 0 auto !important; padding: 0 !important; }
+.anvil-role-month-card .anvil-panel-col,
+.anvil-role-month-card [class*="col-"],
+.anvil-role-month-card .anvil-component,
+.anvil-role-month-nav .anvil-component {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  float: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.anvil-role-month-card .flow-panel-gutter, .anvil-role-month-nav .flow-panel-gutter { display: none !important; }
+.anvil-role-month-card .btn, .anvil-role-month-nav .btn {
+  width: 30px !important; height: 30px !important; min-height: 0 !important;
+  padding: 0 !important; font-size: 12px !important; line-height: 30px !important;
+  border-radius: 50% !important;
+}
+.anvil-role-month-card .anvil-label, .anvil-role-month-card .anvil-label .anvil-label-text,
+.anvil-role-month-nav .anvil-label,  .anvil-role-month-nav .anvil-label .anvil-label-text,
+.anvil-role-month-title, .anvil-role-month-title .anvil-label-text {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--text) !important;
+  text-align: center !important;
+  white-space: nowrap;
+}
+.anvil-role-month-card .anvil-label,
+.anvil-role-month-nav .anvil-label,
+.anvil-role-month-title { width: 150px !important; min-width: 150px !important; }
+
+/* ---------- Mobile ---------- */
 @media (max-width: 768px) {
-  .anvil-role-rounded-input select,
-  .anvil-role-rounded-input input,
-  .anvil-role-rounded-input .anvil-datepicker input {
-    height: 48px !important;
-    min-height: 48px !important;
-    font-size: 16px !important;
+  body { padding-bottom: 24px; overflow-x: hidden; }
+  body:has(.anvil-role-bottom-nav), body:has(.anvil-role-fab) { padding-bottom: 92px; }
+
+  .anvil-role-headline, .anvil-role-headline .anvil-label-text { font-size: 20px !important; }
+  .anvil-role-stat-amount, .anvil-role-stat-amount .anvil-label-text { font-size: 22px !important; }
+  .anvil-role-stat-title, .anvil-role-stat-title .anvil-label-text { font-size: 12px !important; }
+  .anvil-role-info-key, .anvil-role-info-key .anvil-label-text { font-size: 13px !important; }
+  .anvil-role-info-value, .anvil-role-info-value .anvil-label-text { font-size: 15px !important; text-align: right; }
+
+  .anvil-role-card, .anvil-role-stat-card, .anvil-role-chart-card {
+    width: 100% !important;
+    margin: 6px 0 !important;
+    padding: 10px 12px !important;
+    border-radius: 18px !important;
+  }
+  /* no horizontal padding stacking inside cards */
+  .anvil-role-card .anvil-panel-col, .anvil-role-chart-card .anvil-panel-col,
+  .anvil-role-card .anvil-panel-section, .anvil-role-chart-card .anvil-panel-section {
+    padding-left: 0 !important; padding-right: 0 !important;
+    margin-left: 0 !important;  margin-right: 0 !important;
+  }
+  .anvil-role-chart-card { overflow: visible !important; }
+  .anvil-role-month-card { padding: 12px 24px !important; }
+
+  /* columns stack */
+  .anvil-role-stack > .anvil-panel-col,
+  .anvil-role-stack .col-xs-1, .anvil-role-stack .col-xs-2, .anvil-role-stack .col-xs-3,
+  .anvil-role-stack .col-xs-4, .anvil-role-stack .col-xs-5, .anvil-role-stack .col-xs-6 {
+    width: 100% !important; float: none !important;
+  }
+  /* three stat cards -> swipe row (role stat-row on their parent panel) */
+  .anvil-role-stat-row {
+    display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 12px;
+    padding-bottom: 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .anvil-role-stat-row::-webkit-scrollbar { display: none; }
+  .anvil-role-stat-row > * { flex: 0 0 72%; scroll-snap-align: start; }
+
+  /* touch-friendly */
+  button.anvil-role-nav-pill, .anvil-role-nav-pill .btn,
+  button.anvil-role-primary-pill, .anvil-role-primary-pill .btn,
+  .anvil-role-select_on .btn, .anvil-role-select_off .btn,
+  .anvil-role-select-on .btn, .anvil-role-select-off .btn { min-height: 44px; font-size: 14px; }
+  .anvil-role-primary-pill .btn, button.anvil-role-primary-pill { width: 100%; }
+  .anvil-role-rounded-input input, .anvil-role-rounded-input textarea, .anvil-role-rounded-input select {
+    font-size: 16px !important; height: 48px !important; min-height: 48px !important;
   }
   .anvil-role-rounded-input .input-group-addon { height: 48px !important; }
+  .anvil-dropdown.anvil-role-rounded-input form:before,
+  .anvil-role-rounded-input .anvil-dropdown form:before { line-height: 48px !important; }
+
+  button.anvil-role-fab, .anvil-role-fab .btn, .anvil-role-fab button {
+    right: 18px; bottom: 84px; width: 54px; height: 54px;
+  }
+  .anvil-data-grid, .data-grid { overflow-x: auto; display: block; }
+  .app-bar .title, .app-bar .title * { font-size: 18px; }
+  .nav-holder > .left-nav { padding-top: 28px !important; min-width: 240px; }
+}
+
+/* bottom tab bar (optional): role bottom-nav on a panel with 3-4 nav-pill buttons */
+@media (max-width: 768px) {
+  .anvil-role-bottom-nav {
+    position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 998;
+    display: flex !important; justify-content: space-around;
+    background: rgba(12, 18, 34, 0.92) !important;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  .anvil-role-bottom-nav .anvil-role-nav-pill .btn,
+  .anvil-role-bottom-nav button.anvil-role-nav-pill {
+    width: auto; margin: 0 !important; padding: 8px 10px; font-size: 11px; text-align: center;
+  }
+}
+@media (max-width: 380px) {
+  .anvil-role-stat-row > * { flex-basis: 85%; }
+  .anvil-role-headline, .anvil-role-headline .anvil-label-text { font-size: 18px !important; }
+}
+
+
+/* ---------- Stats page on mobile: key and value side by side ----------
+   Anvil stacks every column on phones, so "label" and "value" ended up as two
+   separate full-width lines with big gaps. This keeps each pair on ONE row:
+   key on the left, value on the right, thin divider between rows.
+   Works automatically wherever labels use the roles info-key / info-value.   */
+@media (max-width: 768px) {
+  .anvil-panel-row:has(.anvil-role-info-key),
+  .row:has(.anvil-role-info-key) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 4px 0 !important;
+    border-bottom: 1px solid var(--border);
+  }
+  .anvil-panel-row:has(.anvil-role-info-key):last-child,
+  .row:has(.anvil-role-info-key):last-child { border-bottom: none; }
+
+  .anvil-panel-row:has(.anvil-role-info-key) > .anvil-panel-col,
+  .anvil-panel-row:has(.anvil-role-info-key) > [class*="col-"],
+  .row:has(.anvil-role-info-key) > .anvil-panel-col,
+  .row:has(.anvil-role-info-key) > [class*="col-"] {
+    width: auto !important;
+    float: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  /* key (left) takes the free space and may wrap; value (right) hugs its text */
+  .anvil-panel-col:has(.anvil-role-info-key),
+  [class*="col-"]:has(.anvil-role-info-key) { flex: 1 1 55% !important; min-width: 0; }
+  .anvil-panel-col:has(.anvil-role-info-value),
+  [class*="col-"]:has(.anvil-role-info-value) { flex: 0 1 45% !important; min-width: 0; text-align: right; }
+
+  .anvil-role-info-key, .anvil-role-info-value { padding: 6px 0 !important; margin: 0 !important; }
+  .anvil-role-info-key .anvil-label-text,
+  .anvil-role-info-value .anvil-label-text { padding: 0 !important; line-height: 1.35 !important; }
+  .anvil-role-info-key .anvil-label-text { font-size: 13px !important; }
+  .anvil-role-info-value, .anvil-role-info-value .anvil-label-text {
+    font-size: 15px !important;
+    text-align: right !important;
+    word-break: break-word;
+  }
+}
+
+
+/* ---------- Stats card (key | value rows) ----------
+   Role: info-card -> use INSTEAD of "card" on the panel that holds the stats rows.
+   Looks like a card, and on phones keeps key (left) and value (right) on ONE line.
+   Does not depend on :has(), so it works in older phone browsers.               */
+.anvil-role-info-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 14px 24px !important;
+  margin: 10px;
+}
+.anvil-role-info-card .anvil-panel-row:last-child,
+.anvil-role-info-card .row:last-child { border-bottom: none !important; }
+
+@media (max-width: 768px) {
+  .anvil-role-info-card { margin: 6px 0 !important; padding: 8px 16px !important; }
+
+  /* every row of the panel: one line, key left / value right */
+  .anvil-role-info-card .anvil-panel-row,
+  .anvil-role-info-card .row,
+  .anvil-role-info-card .anvil-panel-section-gutter > div {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--border);
+  }
+  /* the columns inside a row: no forced 100% width, no big padding/margins */
+  .anvil-role-info-card .anvil-panel-col,
+  .anvil-role-info-card [class*="col-"],
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div {
+    width: auto !important;
+    max-width: none !important;
+    float: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0;
+  }
+  .anvil-role-info-card .anvil-panel-col:first-child,
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div:first-child { flex: 1 1 55% !important; }
+  .anvil-role-info-card .anvil-panel-col:last-child,
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div:last-child {
+    flex: 0 1 45% !important;
+    text-align: right !important;
+  }
+  /* tighter label padding (Material adds 8px top and bottom) */
+  .anvil-role-info-card .anvil-label,
+  .anvil-role-info-card .anvil-label .anvil-label-text,
+  .anvil-role-info-card .anvil-role-info-key,
+  .anvil-role-info-card .anvil-role-info-value { padding-top: 2px !important; padding-bottom: 2px !important; margin: 0 !important; }
+  .anvil-role-info-card .anvil-role-info-key .anvil-label-text { font-size: 13px !important; line-height: 1.35 !important; }
+  .anvil-role-info-card .anvil-role-info-value,
+  .anvil-role-info-card .anvil-role-info-value .anvil-label-text {
+    font-size: 15px !important; text-align: right !important; word-break: break-word; line-height: 1.35 !important;
+  }
+}
+
+
+/* ---------- info-card v3: grid rows (keeps the value on-screen) ----------
+   Previous flex version pushed the value column off the right edge.
+   A 2-column grid  [ key = all free space | value = just its own width ]
+   can't overflow, whatever widths Anvil puts on the columns.                  */
+@media (max-width: 768px) {
+  .anvil-role-info-card { overflow: hidden !important; }
+
+  .anvil-role-info-card .anvil-panel-row,
+  .anvil-role-info-card .row,
+  .anvil-role-info-card .anvil-panel-section-gutter > div {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    column-gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .anvil-role-info-card .anvil-panel-col,
+  .anvil-role-info-card [class*="col-"],
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere;
+  }
+  .anvil-role-info-card .anvil-panel-col:first-child,
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div:first-child { text-align: left !important; }
+  .anvil-role-info-card .anvil-panel-col:last-child,
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div:last-child {
+    text-align: right !important;
+    justify-self: end;
+  }
+  /* labels themselves must never be wider than their column */
+  .anvil-role-info-card .anvil-label,
+  .anvil-role-info-card .anvil-component {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+
+/* ---------- info-card v4: consistent alignment, spacing, no uneven dividers ----------
+   Some labels carry their own alignment (centre / right) from the designer, and
+   Anvil adds different spacing per component, so rows looked uneven.            */
+@media (max-width: 768px) {
+  /* keys: always left. values: always right (beats the labels' inline alignment) */
+  .anvil-role-info-card .anvil-role-info-key,
+  .anvil-role-info-card .anvil-role-info-key .anvil-label-text,
+  .anvil-role-info-card .anvil-role-info-key * { text-align: left !important; }
+  .anvil-role-info-card .anvil-role-info-value,
+  .anvil-role-info-card .anvil-role-info-value .anvil-label-text,
+  .anvil-role-info-card .anvil-role-info-value * { text-align: right !important; }
+
+  /* the columns that hold them follow the same side */
+  .anvil-role-info-card .anvil-panel-col:first-child,
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div:first-child { justify-self: start !important; text-align: left !important; }
+  .anvil-role-info-card .anvil-panel-col:last-child,
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div:last-child { justify-self: end !important; text-align: right !important; }
+
+  /* same spacing for every row (ignore per-component spacing set in the designer) */
+  .anvil-role-info-card .anvil-component,
+  .anvil-role-info-card .anvil-label {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .anvil-role-info-card .anvil-panel-row,
+  .anvil-role-info-card .row,
+  .anvil-role-info-card .anvil-panel-section-gutter > div {
+    padding: 10px 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    border-bottom: none !important;           /* uneven dividers removed */
+  }
+  /* one light divider per row, drawn the same way everywhere */
+  .anvil-role-info-card .anvil-panel-row + .anvil-panel-row,
+  .anvil-role-info-card .row + .row,
+  .anvil-role-info-card .anvil-panel-section-gutter > div + div {
+    border-top: 1px solid var(--border) !important;
+  }
+  .anvil-role-info-card .anvil-panel-col,
+  .anvil-role-info-card [class*="col-"] { border: none !important; }
 }
