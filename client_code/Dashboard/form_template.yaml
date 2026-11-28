@@ -125,6 +125,6 @@ components:
   properties: {role: null}
   type: ColumnPanel
 container:
-  properties: {html: '@theme:standard-page.html'}
+  properties: {html: '@theme:standard-page.html', role: null, visible: true}
   type: HtmlTemplate
 is_package: true
