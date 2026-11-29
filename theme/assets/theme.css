@@ -2439,3 +2439,120 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   .anvil-role-info-card .anvil-role-info-value .label-text { text-align: right !important; padding: 0 !important; }
   .anvil-role-item-total { margin: 14px 0 6px !important; }
 }
+
+
+/* ---------- v5: phone layout - content centred, names left / prices right ----------
+   What was going wrong:
+   1. The info-card rule ":last-child -> justify-self:end; text-align:right" ALSO matches a
+      column that is the only child. Each of your two cards has a single column, so every
+      name was pushed to the right edge of the name card (and "PRODUCTS/SERVICES" too).
+   2. Columns / gutters inside the stack still carried Anvil's side padding and negative
+      margins, so the right side lost ~14px and the whole block looked off-centre.
+   3. info-card kept its own outer margin, making the two side-by-side cards uneven.
+   Keep this block LAST in the file.                                                   */
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; max-width: 100%; }
+
+  /* 2. the stack: full width, no leftover offsets, symmetric */
+  .anvil-role-stack {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .anvil-role-stack .anvil-panel-section-gutter,
+  .anvil-role-item-card .anvil-panel-section-gutter {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .anvil-role-stack .anvil-panel-section-container,
+  .anvil-role-item-card .anvil-panel-section-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .anvil-role-stack .anvil-panel-col,
+  .anvil-role-stack [class*="col-"],
+  .anvil-role-item-card .anvil-panel-col,
+  .anvil-role-item-card [class*="col-"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 3. the two cards: same margin (none), padding counted inside their width */
+  .anvil-role-info-card {
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+  .anvil-role-info-card * { box-sizing: border-box; }
+  /* the price card never gets squeezed below its header/amounts */
+  .anvil-role-info-card:has(.anvil-role-item-price),
+  .anvil-role-info-card:has(.anvil-role-item-head-right) { min-width: 96px; }
+
+  /* 1. a single column fills its card (no justify-self:end) - names left */
+  .anvil-role-info-card .anvil-panel-col:only-child,
+  .anvil-role-info-card .anvil-panel-section-gutter > div > div:only-child {
+    justify-self: stretch !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+  /* ...and the price card's single column is right-aligned */
+  .anvil-role-info-card:has(.anvil-role-item-price) .anvil-panel-col:only-child,
+  .anvil-role-info-card:has(.anvil-role-item-head-right) .anvil-panel-col:only-child,
+  .anvil-role-info-card:has(.anvil-role-item-price) .anvil-panel-section-gutter > div > div:only-child,
+  .anvil-role-info-card:has(.anvil-role-item-head-right) .anvil-panel-section-gutter > div > div:only-child {
+    text-align: right !important;
+  }
+  /* labels follow their column */
+  .anvil-role-info-card .anvil-role-item-head,
+  .anvil-role-info-card .anvil-role-item-name { text-align: center !important; }
+  .anvil-role-info-card .anvil-role-item-head-right,
+  .anvil-role-info-card .anvil-role-item-price { text-align: center !important; }
+}
+
+
+/* ---------- v6: inner padding for every card component on phones ----------
+   Text was touching the card walls because the v5 rules above
+   (".anvil-role-stack [class*="col-"]" / ".anvil-role-item-card [class*="col-"]")
+   also match the card panels themselves (Anvil gives them a "col-padding-*" class)
+   and zero their padding. These rules come later and are more specific, so the
+   padding wins. list-row is intentionally NOT touched.                           */
+@media (max-width: 768px) {
+  html body .anvil-role-stat-card  { padding: 16px 20px !important; box-sizing: border-box !important; }
+  html body .anvil-role-card       { padding: 14px 16px !important; box-sizing: border-box !important; }
+  html body .anvil-role-chart-card { padding: 14px 16px !important; box-sizing: border-box !important; }
+  html body .anvil-role-info-card  { padding: 8px 14px  !important; box-sizing: border-box !important; }
+  html body .anvil-role-item-card  { padding: 14px 16px !important; box-sizing: border-box !important; }
+  html body .anvil-role-month-card { padding: 12px 24px !important; box-sizing: border-box !important; }
+  html body .anvil-role-hero       { padding: 18px 20px !important; box-sizing: border-box !important; }
+}
+
+
+/* ---------- v7: padding for stat / info text and rounded inputs (phones only) ----------
+   Only these roles: stat-title, stat-amount, info-key, info-value, rounded-input.
+   Uses "html body" so it beats the earlier !important padding resets.            */
+@media (max-width: 768px) {
+  html body .anvil-role-stat-title  { padding: 4px 8px 2px !important; box-sizing: border-box; }
+  html body .anvil-role-stat-amount { padding: 2px 8px 6px !important; box-sizing: border-box; }
+
+  html body .anvil-role-info-card .anvil-role-info-key,
+  html body .anvil-role-info-key    { padding: 8px 8px 8px 6px !important; box-sizing: border-box; }
+  html body .anvil-role-info-card .anvil-role-info-value,
+  html body .anvil-role-info-value  { padding: 8px 6px 8px 8px !important; box-sizing: border-box; }
+
+  /* text box, dropdown, date picker: 48px tall, comfortable side padding */
+  html body .anvil-role-rounded-input input,
+  html body .anvil-role-rounded-input textarea,
+  html body input.anvil-role-rounded-input,
+  html body textarea.anvil-role-rounded-input,
+  html body .anvil-role-rounded-input .anvil-datepicker input {
+    padding: 12px 18px !important;
+  }
+  html body .anvil-role-rounded-input select,
+  html body select.anvil-role-rounded-input {
+    padding: 12px 44px 12px 18px !important;
+  }
+}
