@@ -49,20 +49,20 @@ class Statictis(StatictisTemplate):
     # Biggest first
     items = sorted(data, key=lambda x: -x["amount"])
 
-    # One distinct color per item
-    def hsv_to_hex(h, s, v):
-      i = int(h * 6)
-      f = h * 6 - i
-      p, q, t = v * (1 - s), v * (1 - f * s), v * (1 - (1 - f) * s)
-      r_, g_, b_ = [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)][
-        i % 6
-      ]
-      return "#%02x%02x%02x" % (int(r_ * 255), int(g_ * 255), int(b_ * 255))
-
-    colors = [
-      hsv_to_hex((i * 0.618033988749895) % 1, 0.58, 0.98 if i % 2 == 0 else 0.84)
-      for i in range(len(items))
+    # Bright neon accents stay distinct against the dark chart background.
+    palette = [
+      "#00e5ff",  # electric cyan
+      "#a64dff",  # neon violet
+      "#ff3dac",  # hot pink
+      "#b8ff00",  # acid green
+      "#ff9d00",  # neon amber
+      "#00ffa3",  # mint green
+      "#ff4d5e",  # neon coral
+      "#536dff",  # electric indigo
+      "#f500ff",  # neon magenta
+      "#ffe600",  # bright yellow
     ]
+    colors = [palette[i % len(palette)] for i in range(len(items))]
 
     # Drawing size: at least 3% of the ring so tiny items stay visible
     weights = [max(it["amount"], 0.03 * total) for it in items]
@@ -149,6 +149,9 @@ class Statictis(StatictisTemplate):
         "bgcolor": "#111a30",
         "bordercolor": "#28345a",
         "align": "left",
-        "font": {"color": "#e8ecf5", "size": 13},
+        "font": {
+          "color": "#e8ecf5",
+          "size": 13,
+        },
       },
     }

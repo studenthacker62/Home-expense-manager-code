@@ -2556,3 +2556,115 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
     padding: 12px 44px 12px 18px !important;
   }
 }
+/* ---------- Responsive page spacing and chart sizing ----------
+   Keep the existing dark theme and card treatment while preventing fixed
+   component widths and desktop gutters from crowding phone screens. */
+@media (max-width: 768px) {
+  .content > .anvil-measure-this {
+    padding: 8px 12px 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  .anvil-role-stack,
+  .anvil-role-stack > .anvil-panel-section,
+  .anvil-role-stack .anvil-panel-section-container,
+  .anvil-role-stack .anvil-panel-section-gutter {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .anvil-role-stack .anvil-role-stat-card,
+  .anvil-role-stack .anvil-role-card,
+  .anvil-role-stack .anvil-role-chart-card,
+  .anvil-role-stack .anvil-role-info-card,
+  .anvil-role-stack .anvil-role-month-card {
+    margin: 8px 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* The Dashboard Plot was assigned a desktop pixel width in the designer. */
+  .anvil-role-chart-card .anvil-component,
+  .anvil-role-chart-card .js-plotly-plot,
+  .anvil-role-chart-card .plotly-graph-div {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Let long names and large totals wrap instead of widening their cards. */
+  .anvil-role-stack .anvil-label,
+  .anvil-role-stack .anvil-label .label-text {
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+  }
+
+  .anvil-role-month-card {
+    padding: 10px 12px !important;
+  }
+  .anvil-role-month-card .anvil-label,
+  .anvil-role-month-card .anvil-label .label-text {
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    white-space: normal !important;
+  }
+
+  .app-bar {
+    padding-right: 8px;
+    padding-left: 58px;
+  }
+  .app-bar .title,
+  .app-bar .title * {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* ---------- Stronger page and section headings ---------- */
+.app-bar .title,
+.app-bar .title * {
+  color: var(--text) !important;
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+}
+
+/* Statistics form: the page heading and Expenses Distribution heading. */
+.anvil-role-month-card .anvil-role-headline,
+.anvil-role-month-card .anvil-role-headline .label-text {
+  color: #ffffff !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+}
+
+.anvil-role-month-card .anvil-role-info-value,
+.anvil-role-month-card .anvil-role-info-value .label-text {
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.25 !important;
+}
+
+@media (max-width: 768px) {
+  .app-bar .title,
+  .app-bar .title * {
+    font-size: 18px !important;
+  }
+
+  .anvil-role-month-card .anvil-role-headline,
+  .anvil-role-month-card .anvil-role-headline .label-text {
+    font-size: 23px !important;
+  }
+
+  .anvil-role-month-card .anvil-role-info-value,
+  .anvil-role-month-card .anvil-role-info-value .label-text {
+    font-size: 19px !important;
+  }
+}
