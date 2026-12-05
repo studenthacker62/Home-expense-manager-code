@@ -1,0 +1,41 @@
+<anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html" prop:role="null" prop:visible="true">
+    <anvil-component type="ColumnPanel" name="content_panel" prop:col_widths='"{}"' prop:role="stack" container:slot="default">
+        <anvil-component type="Spacer" name="spacer_6" prop:height="32" container:grid_position="GZHARD,LLSPXY"></anvil-component>
+        <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="stat-card" container:grid_position="LHFCBC,XECGRU">
+            <anvil-component type="Label" name="label_2" prop:role="stat-title" prop:text="Today's total" container:grid_position="AYIGGW,TGBUJU"></anvil-component>
+            <anvil-component type="Label" name="daily_balance_label" prop:role="stat-amount" prop:text="Balance" container:grid_position="BIUKJR,ZYGADE"></anvil-component>
+        </anvil-component>
+        <anvil-component type="ColumnPanel" name="outlined_card_2" prop:role="stat-card" container:grid_position="LHFCBC,PABGET">
+            <anvil-component type="Label" name="label_4" prop:role="stat-title" prop:text="Month's total" container:grid_position="FWFTDI,CZWWID"></anvil-component>
+            <anvil-component type="Label" name="monthly_balance_label" prop:role="stat-amount" prop:text="Balance" container:grid_position="XWHPOL,QOGQZQ"></anvil-component>
+        </anvil-component>
+        <anvil-component type="ColumnPanel" name="outlined_card_4" prop:role="stat-card" container:grid_position="LHFCBC,QJJZML">
+            <anvil-component type="Label" name="label_7" prop:font_size="22" prop:role="stat-title" prop:text="Yearly total" container:grid_position="GDQOMF,HCNTLX"></anvil-component>
+            <anvil-component type="Label" name="yearly_balance_label" prop:role="stat-amount" prop:text="Balance" container:grid_position="JXABLS,CMOWDV"></anvil-component>
+        </anvil-component>
+        <anvil-component type="Spacer" name="spacer_2" prop:height="32" container:grid_position="IVMKFG,GTWKXP"></anvil-component>
+        <anvil-component type="ColumnPanel" name="outlined_card_5" prop:role="month-card" container:grid_position="WIGABX,OTMURI">
+            <anvil-component type="Button" name="prev_button" prop:align="right" prop:icon="fa:chevron-left" prop:role="icon-pill" prop:text="" container:grid_position="VTLYPP,ZJWEHI"></anvil-component>
+            <anvil-component type="Label" name="month_label" prop:align="center" prop:role="title" container:grid_position="VTLYPP,EPWSKB"></anvil-component>
+            <anvil-component type="Button" name="next_button" prop:align="left" prop:icon="fa:chevron-right" prop:role="icon-pill" prop:text="" container:grid_position="VTLYPP,UEZOXC"></anvil-component>
+        </anvil-component>
+        <anvil-component type="ColumnPanel" name="outlined_card_3" prop:role="card" container:grid_position="KALJMV,GMHOLA">
+            <anvil-component type="FlowPanel" name="flow_panel_1" prop:role="chart-card" container:grid_position="WBNXZG,FHMIIO">
+            <anvil-component type="ColumnPanel" name="chart_scroll" prop:role="chart-scroll" container:width="fill">
+                <anvil-component type="Plot" name="plot_1" container:width="fill"></anvil-component>
+            </anvil-component>
+            </anvil-component>
+        </anvil-component>
+    </anvil-component>
+    <anvil-component type="FlowPanel" name="navbar_links" container:slot="nav-right"></anvil-component>
+    <anvil-component type="Label" name="label_1" prop:font_size="32" prop:role="headline" prop:text="Household Dashboard" container:slot="title"></anvil-component>
+    <anvil-component type="ColumnPanel" name="column_panel_1" prop:role="null" container:slot="left-nav">
+        <anvil-component type="Button" name="outlined_button_1" prop:icon="fa:plus-circle" prop:role="nav-pill" prop:text="Add expenses" container:grid_position="MTINQH,KQGYUF"></anvil-component>
+        <anvil-component type="Spacer" name="spacer_3" prop:height="32" container:grid_position="VMFBNC,BHWIGJ"></anvil-component>
+        <anvil-component type="Button" name="outlined_button_2" prop:icon="fa:calendar-check-o" prop:role="nav-pill" prop:text="Check Daily expenses" container:grid_position="BCQFMC,LCHVQD"></anvil-component>
+        <anvil-component type="Spacer" name="spacer_4" prop:height="32" container:grid_position="WZFZMC,KKOZRA"></anvil-component>
+        <anvil-component type="Button" name="outlined_button_3" prop:icon="fa:calendar" prop:role="nav-pill" prop:text="Check monthly expenses" container:grid_position="HEDMFQ,CITLXE"></anvil-component>
+        <anvil-component type="Spacer" name="spacer_5" prop:height="32" container:grid_position="ZKZGWU,JKTJXI"></anvil-component>
+        <anvil-component type="Button" name="outlined_button_4" prop:icon="fa:bar-chart" prop:role="nav-pill" prop:text="Stats" container:grid_position="LOHHXL,UPEFUI"></anvil-component>
+    </anvil-component>
+</anvil-form>
