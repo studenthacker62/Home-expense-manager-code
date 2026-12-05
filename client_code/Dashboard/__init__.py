@@ -59,12 +59,12 @@ class Dashboard(DashboardTemplate):
     self.prev_button.visible = (prev_m.year, prev_m.month) in months
     self.next_button.visible = (next_m.year, next_m.month) in months
 
-      @handle("prev_button", "click")
-      def prev_button_click(self, **event_args):
-        prev_m = self._shift_month(self.current_month, -1)
-        if (prev_m.year, prev_m.month) in self._months_with_data():
-          self.current_month = prev_m
-          self.draw_chart()
+  @handle("prev_button", "click")
+  def prev_button_click(self, **event_args):
+    prev_m = self._shift_month(self.current_month, -1)
+    if (prev_m.year, prev_m.month) in self._months_with_data():
+      self.current_month = prev_m
+      self.draw_chart()
 
   @handle("next_button", "click")
   def next_button_click(self, **event_args):
