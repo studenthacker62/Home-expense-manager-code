@@ -2792,3 +2792,77 @@ body {
     box-sizing: border-box !important;
   }
 }
+
+/* Consistent phone layout across every page. These rules stay below the older
+   page refinements so mobile cards and controls share the same compact sizing. */
+@media (max-width: 768px) {
+  .anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row,
+  .anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .row {
+    row-gap: 12px !important;
+  }
+
+  html body .anvil-role-stack .anvil-role-stat-card,
+  html body .anvil-role-stack .anvil-role-card,
+  html body .anvil-role-stack .anvil-role-chart-card,
+  html body .anvil-role-stack .anvil-role-info-card,
+  html body .anvil-role-stack .anvil-role-month-card,
+  html body .anvil-role-stack .anvil-role-list-row,
+  html body .anvil-role-list-row.anvil-role-table-scroll,
+  html body .anvil-role-item-card {
+    padding: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Filter and summary cards with side-by-side fields read top to bottom. */
+  .anvil-role-stack .anvil-role-info-card .anvil-panel-row,
+  .anvil-role-stack .anvil-role-info-card .row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 8px !important;
+  }
+
+  .anvil-role-stack .anvil-role-info-card .anvil-panel-col,
+  .anvil-role-stack .anvil-role-info-card [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-self: stretch !important;
+  }
+
+  /* Keep the dashboard chart readable and scroll it inside its own viewport. */
+  .anvil-role-chart-scroll {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .anvil-role-chart-scroll .anvil-component,
+  .anvil-role-chart-scroll .js-plotly-plot,
+  .anvil-role-chart-scroll .plotly-graph-div {
+    width: 672px !important;
+    min-width: 672px !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .anvil-role-chart-scroll .anvil-component {
+    height: 300px !important;
+  }
+
+  .anvil-role-table-scroll .anvil-label,
+  .anvil-role-table-scroll .label-text {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* All page content actions, including month navigation, meet touch sizing. */
+  .anvil-role-stack .anvil-component .btn,
+  .anvil-role-stack button {
+    display: block !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+  }
+}

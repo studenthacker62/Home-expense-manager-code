@@ -88,10 +88,7 @@ class Dashboard(DashboardTemplate):
 
     # Set the component height FIRST, so the very first draw already has the
     # right size (this was why the x-axis dates were cut off until you changed month)
-    try:
-      self.plot_1.height = 300 if mob else 420
-    except Exception:
-      pass
+    self.plot_1.height = 300 if mob else 420
 
     month_rows = [
       r for r in (self.rows or []) if r["time"].year == yr and r["time"].month == mo
@@ -184,7 +181,6 @@ class Dashboard(DashboardTemplate):
       "autosize": True,  # fills the panel, no desktop-width overflow
       "height": 300 if mob else 420,  # fixes the tall/narrow chart on phones
       "font": {"family": "Inter, Roboto, sans-serif", "color": "#e8ecf5"},
-      "barcornerradius": 8,
       "bargap": 0.3 if mob else 0.35,
       "hovermode": "x",  # hover anywhere in the day's column
       "showlegend": False,
@@ -220,10 +216,7 @@ class Dashboard(DashboardTemplate):
     }
 
     self.plot_1.config = {"responsive": True, "displayModeBar": False}
-    try:
-      self.plot_1.redraw()  # re-measure once the layout has settled
-    except Exception:
-      pass
+    self.plot_1.redraw()  # re-measure once the layout has settled
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):
