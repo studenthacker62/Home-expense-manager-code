@@ -16,6 +16,8 @@ class Dashboard(DashboardTemplate):
     super().__init__(**properties)
 
     daily_total_balance = anvil.server.call("add_daily_total")
+
+    
     self.daily_balance_label.text = f"Rs.{daily_total_balance:,.0f}"
 
     monthly_total_balance = anvil.server.call("add_monthly_total")
