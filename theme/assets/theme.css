@@ -1416,7 +1416,7 @@ div.plot-container.plotly svg.main-svg {
 
 
 /* =====================================================================
-   HOUSEHOLD DASHBOARD  -  dark finance theme (minimal, flat, responsive)
+   HOUSEHOLD DASHBOARD  -  dark finance theme (responsive)
 
    ROLES
    Buttons : nav-pill (+selected) · primary-pill · icon-pill · fab
@@ -1444,9 +1444,9 @@ div.plot-container.plotly svg.main-svg {
   --blue-soft: rgba(59, 130, 246, 0.14);
   --green:     #22c55e;
   --red:       #f87171;
-  --radius:    16px;
-  --shadow:    none;
-  --glow:      0 6px 20px rgba(37, 99, 235, 0.35);
+  --radius:    20px;
+  --shadow:    0 10px 30px rgba(0, 0, 0, 0.35);
+  --glow:      0 0 24px rgba(59, 130, 246, 0.45);
   color-scheme: dark;
 }
 
@@ -1495,69 +1495,34 @@ a:hover, a:active { color: #a9c4ff; }
   overflow-x: hidden;
 }
 
-/* Clean, airy page margins across breakpoints */
+/* Symmetric content padding across breakpoints */
 .content > * > .anvil-container {
-  padding: 20px 28px 40px;
+  padding: 20px 24px 36px;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1320px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Remove extra horizontal gutter nesting inside the root stack */
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container,
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-}
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row > .anvil-panel-col {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-/* Disable Bootstrap 3 clearfix pseudo-elements on every flex/grid row */
-.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card)::before,
-.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card)::after,
-.anvil-role-month-card .anvil-panel-row::before,
-.anvil-role-month-card .anvil-panel-row::after,
-.anvil-role-info-card .anvil-panel-row::before,
-.anvil-role-info-card .anvil-panel-row::after,
-.anvil-role-stack .anvil-panel-row:has(> .anvil-panel-col:nth-child(2))::before,
-.anvil-role-stack .anvil-panel-row:has(> .anvil-panel-col:nth-child(2))::after,
-.anvil-role-list-row .anvil-panel-row::before,
-.anvil-role-stat-card .anvil-panel-row::before,
-.anvil-role-stat-card .anvil-panel-row::after,
-.anvil-role-list-row .anvil-panel-row::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* ---------- Top bar (flat, minimal hairline) ---------- */
+/* ---------- Top bar (.structure > .app-bar) ---------- */
 .structure > .app-bar {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
   gap: 8px;
   min-height: 58px;
-  padding: 6px 20px !important;
-  background: var(--bg) !important;
+  padding: 6px 16px !important;
+  background: linear-gradient(180deg, #0e1530 0%, #0a0f20 100%) !important;
   border-bottom: 1px solid var(--border) !important;
-  box-shadow: none !important;
-  transition: background-color .2s ease, border-color .2s ease;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45) !important;
+  transition: box-shadow .2s ease;
   z-index: 950 !important;
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
 }
 .structure > .app-bar.scrolled {
-  background: rgba(8, 12, 24, 0.94) !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: none !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6) !important;
 }
 .structure > .app-bar > div[style*="clear: both"] {
   display: none !important;
@@ -1577,8 +1542,12 @@ a:hover, a:active { color: #a9c4ff; }
   padding: 0 !important;
   border-radius: 50%;
 }
-.structure > .app-bar > .sidebar-toggle.anvil-designer-only { display: none; }
-html.designer .structure > .app-bar > .sidebar-toggle.anvil-designer-only { display: flex; }
+.structure > .app-bar > .sidebar-toggle.anvil-designer-only {
+  display: none;
+}
+html.designer .structure > .app-bar > .sidebar-toggle.anvil-designer-only {
+  display: flex;
+}
 .structure > .app-bar > .title {
   float: none !important;
   flex: 1 1 auto;
@@ -1594,9 +1563,9 @@ html.designer .structure > .app-bar > .sidebar-toggle.anvil-designer-only { disp
 .app-bar .title,
 .app-bar .title * {
   color: var(--text) !important;
-  font-size: 20px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.02em !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
   line-height: 1.2 !important;
 }
 .structure > .app-bar > .title .label-text {
@@ -1626,7 +1595,9 @@ html.designer .structure > .app-bar > .sidebar-toggle.anvil-designer-only { disp
   margin: 0 !important;
   gap: 6px;
 }
-.app-bar-nav .flow-panel-item { margin: 0 !important; }
+.app-bar-nav .flow-panel-item {
+  margin: 0 !important;
+}
 .app-bar a,
 .app-bar-nav .btn,
 .app-bar-nav button {
@@ -1635,42 +1606,35 @@ html.designer .structure > .app-bar > .sidebar-toggle.anvil-designer-only { disp
 }
 .app-bar-nav .anvil-role-select_on .btn,
 .app-bar-nav button.anvil-role-select_on {
-  min-height: 36px !important;
-  padding: 6px 14px !important;
+  min-height: 38px !important;
+  padding: 6px 16px !important;
   font-size: 13px !important;
-  background: transparent !important;
-  color: var(--text) !important;
-  border: 1px solid var(--border-2) !important;
-  box-shadow: none !important;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
 }
-@media (hover: hover) {
-  .app-bar-nav .anvil-role-select_on .btn:hover,
-  .app-bar-nav button.anvil-role-select_on:hover {
-    background: rgba(255, 255, 255, 0.06) !important;
-    border-color: var(--blue) !important;
-  }
-}
 .app-bar .sidebar-toggle,
-.app-bar .sidebar-toggle i { color: var(--text) !important; }
+.app-bar .sidebar-toggle i {
+  color: var(--text) !important;
+}
 .app-bar a:hover,
-.app-bar a:active { background: rgba(255, 255, 255, 0.06) !important; }
+.app-bar a:active {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
 
-/* ---------- Sidebar (flat hairline divider, no desktop drop shadow) ---------- */
+/* ---------- Sidebar (.nav-holder > .left-nav) ---------- */
 .nav-holder > .left-nav {
-  background: var(--bg) !important;
+  background: var(--surface) !important;
   border-right: 1px solid var(--border) !important;
-  box-shadow: none !important;
-  padding: 18px 12px !important;
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.35) !important;
+  padding: 18px 14px !important;
   color: var(--muted);
   box-sizing: border-box;
-  width: 232px;
-  min-width: 232px;
-  max-width: 260px;
+  width: 240px;
+  min-width: 240px;
+  max-width: 280px;
   z-index: 900;
 }
 html:not(.designer) .nav-holder > .left-nav.is-empty,
@@ -1681,8 +1645,12 @@ html:not(.designer) .nav-holder > .left-nav:empty {
   padding: 0 !important;
   border: none !important;
 }
-.nav-holder > .left-nav-placeholder { background: var(--bg) !important; }
-.nav-holder > .left-nav .anvil-spacer { height: 6px !important; }
+.nav-holder > .left-nav-placeholder {
+  background: var(--surface) !important;
+}
+.nav-holder > .left-nav .anvil-spacer {
+  height: 12px !important;
+}
 .nav-shield.shown {
   background: rgba(2, 5, 14, 0.65) !important;
   backdrop-filter: blur(3px);
@@ -1690,45 +1658,45 @@ html:not(.designer) .nav-holder > .left-nav:empty {
   z-index: 1001 !important;
 }
 
-/* Sidebar nav links: flat, clean */
+/* nav-pill: sidebar menu item */
 button.anvil-role-nav-pill,
 .anvil-role-nav-pill .btn,
 .anvil-role-nav-pill button {
   display: flex;
   align-items: center;
   width: 100%;
-  margin: 2px 0;
-  padding: 10px 14px;
-  min-height: 42px;
+  margin: 4px 0;
+  padding: 11px 14px;
+  min-height: 44px;
   text-align: left;
   background: transparent !important;
   color: var(--muted) !important;
-  border: none !important;
-  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
   font-weight: 500;
   font-size: 14px;
   line-height: 1.3;
   text-transform: none !important;
   box-shadow: none !important;
-  transition: background-color .15s ease, color .15s ease;
+  transition: all .18s ease;
   white-space: normal;
 }
 @media (hover: hover) {
   button.anvil-role-nav-pill:hover,
   .anvil-role-nav-pill .btn:hover {
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
     color: var(--text) !important;
   }
 }
 .anvil-role-nav-pill.anvil-role-selected .btn,
 button.anvil-role-nav-pill.anvil-role-selected {
-  background: var(--blue-soft) !important;
+  background: linear-gradient(135deg, #131c36, #0f1730) !important;
   color: #fff !important;
-  border: none !important;
-  box-shadow: none !important;
+  border: 1px solid var(--border-2) !important;
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.15), 0 4px 14px rgba(0, 0, 0, 0.3) !important;
 }
 
-/* ---------- Buttons (clean & flat) ---------- */
+/* ---------- Buttons ---------- */
 button.anvil-role-primary-pill,
 .anvil-role-primary-pill .btn,
 .anvil-role-primary-pill button {
@@ -1740,17 +1708,17 @@ button.anvil-role-primary-pill,
   min-height: 44px;
   font-weight: 600;
   text-transform: none !important;
-  box-shadow: none !important;
-  transition: opacity .15s ease;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.10) !important;
+  transition: transform .15s ease, box-shadow .15s ease;
 }
 @media (hover: hover) {
   button.anvil-role-primary-pill:hover,
   .anvil-role-primary-pill .btn:hover {
-    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255, 255, 255, 0.18) !important;
   }
 }
 
-/* Month switcher arrows: minimal ghost circles */
 button.anvil-role-icon-pill,
 .anvil-role-icon-pill .btn {
   width: 36px;
@@ -1759,28 +1727,26 @@ button.anvil-role-icon-pill,
   min-height: 36px;
   padding: 0 !important;
   border-radius: 50% !important;
-  background: transparent !important;
-  color: var(--muted) !important;
+  background: #151e38 !important;
+  color: #9db8ff !important;
   border: 1px solid var(--border) !important;
-  font-weight: 600;
+  font-weight: 700;
   box-shadow: none !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
 .anvil-role-icon-pill .btn:focus,
 .anvil-role-icon-pill .btn:active {
-  background: transparent !important;
-  color: var(--text) !important;
+  background: #151e38 !important;
+  color: #9db8ff !important;
   outline: none !important;
   box-shadow: none !important;
 }
 @media (hover: hover) {
   .anvil-role-icon-pill .btn:hover {
-    background: rgba(255, 255, 255, 0.06) !important;
-    color: var(--text) !important;
-    border-color: var(--border-2) !important;
+    background: var(--blue-d) !important;
+    color: #fff !important;
   }
 }
 
@@ -1790,15 +1756,15 @@ button.anvil-role-fab,
   position: fixed;
   right: 28px;
   bottom: 28px;
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   border-radius: 50% !important;
-  background: var(--blue-d) !important;
+  background: linear-gradient(135deg, #4f8dff, #2563eb) !important;
   color: #fff !important;
-  font-size: 26px;
+  font-size: 28px;
   line-height: 1;
-  border: none !important;
-  box-shadow: var(--glow) !important;
+  border: 3px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: var(--glow), 0 10px 26px rgba(0, 0, 0, 0.5) !important;
   z-index: 999;
 }
 
@@ -1810,110 +1776,106 @@ button.anvil-role-select_off, .anvil-role-select_off .btn, .anvil-role-select-of
   font-weight: 600;
   font-size: 14px;
   text-transform: none !important;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  transition: all .18s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: none !important;
 }
 button.anvil-role-select_on,  .anvil-role-select_on .btn,  .anvil-role-select-on .btn {
-  background: var(--blue-d) !important;
+  background: linear-gradient(135deg, #4f8dff, #2563eb) !important;
   color: #fff !important;
-  border: 1px solid var(--blue-d) !important;
-}
-@media (hover: hover) {
-  .anvil-role-select_on .btn:hover,
-  button.anvil-role-select_on:hover {
-    background: var(--blue) !important;
-    border-color: var(--blue) !important;
-  }
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45) !important;
 }
 button.anvil-role-select_off, .anvil-role-select_off .btn, .anvil-role-select-off .btn {
   background: transparent !important;
   color: var(--muted) !important;
   border: 1px solid var(--border-2) !important;
+  box-shadow: none !important;
 }
 @media (hover: hover) {
   .anvil-role-select_off .btn:hover,
   .anvil-role-select-off .btn:hover {
     background: var(--blue-soft) !important;
-    color: var(--text) !important;
+    color: #bcd2ff !important;
     border-color: var(--blue) !important;
   }
 }
 
-/* ---------- Flat panels & minimal hierarchy ---------- */
-/* Generic .anvil-role-card: flat, no heavy box shadow or redundant chrome */
+/* ---------- Cards & panels ---------- */
 .anvil-role-card {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  max-width: 100%;
-}
-
-/* Dashboard KPI strip: clean, compact, flat metrics separated by hairlines */
-.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  gap: 0 !important;
-  margin: 0 !important;
-  padding: 8px 0 22px !important;
-  border-bottom: 1px solid var(--border);
-}
-.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) > .anvil-panel-col {
-  flex: 1 1 0 !important;
-  width: auto !important;
-  min-width: 0 !important;
-  padding: 0 24px !important;
-  margin: 0 !important;
-  float: none !important;
-}
-.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) > .anvil-panel-col:first-child {
-  padding-left: 0 !important;
-}
-.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) > .anvil-panel-col + .anvil-panel-col {
-  border-left: 1px solid var(--border);
-}
-.anvil-role-stat-card {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 4px 0 !important;
-  margin: 0 !important;
-  height: auto;
-  min-width: 0;
-}
-.anvil-role-stat-card .anvil-panel-col {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-/* Dashboard chart: ONE clean subtle flat surface, no double card wrapper */
-.anvil-role-chart-card {
-  background: var(--surface) !important;
+  background: var(--card) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 20px 24px !important;
+  margin: 10px 0;
+  max-width: 100%;
+}
+.anvil-role-stat-card {
+  background: var(--card-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
   box-shadow: none !important;
-  padding: 20px 18px 14px !important;
+  padding: 18px 20px !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  height: 100%;
+  min-width: 0;
+}
+@media (hover: hover) {
+  .anvil-role-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-2) !important;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18) !important;
+  }
+}
+.anvil-role-chart-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 16px !important;
   max-width: 100%;
   overflow: hidden;
 }
-/* Statistics donut chart sits directly on the open dark canvas (zero box) */
-.anvil-role-chart-card:has(.plot-container) {
-  margin-top: 8px;
+.anvil-role-list-row {
+  background: var(--card-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 12px 16px !important;
+  margin: 8px 0 !important;
+  transition: border-color .15s ease, transform .15s ease;
 }
-.anvil-role-stack:has(.anvil-role-info-key) .anvil-role-chart-card {
+@media (hover: hover) {
+  .anvil-role-list-row:hover {
+    border-color: var(--blue) !important;
+    transform: translateY(-2px);
+  }
+}
+.anvil-role-hero {
+  background: linear-gradient(95deg, #2b3fe0 0%, #6a3fd8 55%, #c46d3b 100%) !important;
+  color: #fff !important;
+  border-radius: var(--radius) !important;
+  padding: 22px 24px !important;
+  box-shadow: 0 14px 40px rgba(60, 63, 220, 0.35) !important;
+}
+.anvil-role-hero, .anvil-role-hero * { color: #fff !important; }
+
+/* Flatten nested cards so only one box shows */
+.anvil-role-card .anvil-role-card,
+.anvil-role-card .anvil-role-chart-card,
+.anvil-role-chart-card .anvil-role-card,
+.anvil-role-chart-card .anvil-role-chart-card,
+.anvil-role-stat-card .anvil-role-card {
   background: transparent !important;
+  box-shadow: none !important;
   border: none !important;
-  padding: 8px 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
 }
 
-/* Stretch Plotly chart cleanly inside FlowPanel */
+/* Ensure FlowPanel chart wrapper stretches Plot cleanly to 100% width */
 .anvil-role-chart-card .flow-panel-gutter,
 .anvil-role-chart-card .flow-panel-item,
 .anvil-role-chart-card .anvil-component,
@@ -1928,32 +1890,31 @@ button.anvil-role-select_off, .anvil-role-select_off .btn, .anvil-role-select-of
   flex: 1 1 100% !important;
   box-sizing: border-box !important;
 }
-.anvil-role-chart-card .flow-panel-gutter { display: block !important; }
+.anvil-role-chart-card .flow-panel-gutter {
+  display: block !important;
+}
 
-/* Remove old list-row card box */
-.anvil-role-list-row {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
+/* Keep Dashboard 3 stat cards evenly aligned on laptop/desktop & tablet */
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 14px;
+  margin: 0 !important;
+}
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) > .anvil-panel-col {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
-  box-shadow: none !important;
+  float: none !important;
 }
-
-/* Keep hero banner flat & clean if used */
-.anvil-role-hero {
-  background: linear-gradient(95deg, #2b3fe0 0%, #6a3fd8 55%, #c46d3b 100%) !important;
-  color: #fff !important;
-  border-radius: var(--radius) !important;
-  padding: 20px 24px !important;
-  box-shadow: none !important;
-}
-.anvil-role-hero, .anvil-role-hero * { color: #fff !important; }
 
 /* ---------- Text roles ---------- */
 .anvil-role-headline,
 .anvil-role-headline .label-text {
-  font-size: 24px !important;
+  font-size: 26px !important;
   font-weight: 700 !important;
   line-height: 1.25 !important;
   color: var(--text) !important;
@@ -1968,7 +1929,7 @@ button.anvil-role-select_off, .anvil-role-select_off .btn, .anvil-role-select-of
 .anvil-role-stat-title,
 .anvil-role-stat-title .label-text {
   color: var(--muted) !important;
-  font-size: 12.5px !important;
+  font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: .02em;
   line-height: 1.3 !important;
@@ -1978,11 +1939,11 @@ button.anvil-role-select_off, .anvil-role-select_off .btn, .anvil-role-select-of
 .anvil-role-stat-amount,
 .anvil-role-stat-amount .label-text {
   color: #fff !important;
-  font-size: 28px !important;
+  font-size: 26px !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em;
-  line-height: 1.15 !important;
-  padding-top: 0 !important;
+  line-height: 1.2 !important;
+  padding-top: 2px !important;
   padding-bottom: 0 !important;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -1996,24 +1957,24 @@ button.anvil-role-select_off, .anvil-role-select_off .btn, .anvil-role-select-of
 .anvil-role-info-key .label-text {
   color: var(--muted) !important;
   font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
 .anvil-role-info-value,
 .anvil-role-info-value .label-text {
   color: var(--text) !important;
-  font-size: 15px !important;
-  font-weight: 600 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
   letter-spacing: -0.01em;
-  line-height: 1.4 !important;
+  line-height: 1.35 !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Inputs (clean flat dark inputs) ---------- */
+/* ---------- Inputs (dark) ---------- */
 input.anvil-component,
 textarea.anvil-component,
 .anvil-component select,
@@ -2021,10 +1982,10 @@ textarea.anvil-component,
 .anvil-role-rounded-input input,
 .anvil-role-rounded-input textarea,
 .anvil-role-rounded-input select {
-  background-color: var(--surface) !important;
+  background-color: var(--card-2) !important;
   color: var(--text) !important;
   border: 1px solid var(--border-2) !important;
-  border-radius: 12px !important;
+  border-radius: 14px !important;
   box-shadow: none !important;
   transition: border-color .15s ease, box-shadow .15s ease;
   max-width: 100%;
@@ -2037,7 +1998,7 @@ textarea.anvil-component:hover, textarea.anvil-component:focus,
 .anvil-component select:hover, .anvil-component select:focus,
 .anvil-datepicker input:hover, .anvil-datepicker input:focus {
   border: 1px solid var(--blue) !important;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16) !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18) !important;
   outline: none !important;
 }
 
@@ -2048,25 +2009,25 @@ input.anvil-role-rounded-input,
 textarea.anvil-role-rounded-input,
 select.anvil-role-rounded-input {
   box-sizing: border-box !important;
-  height: 46px !important;
-  min-height: 46px !important;
+  height: 44px !important;
+  min-height: 44px !important;
   line-height: 24px !important;
-  padding: 10px 14px !important;
+  padding: 10px 16px !important;
   display: block;
   width: 100%;
   font-size: 14px;
 }
 .anvil-role-rounded-input select,
 select.anvil-role-rounded-input {
-  padding-right: 38px !important;
+  padding-right: 40px !important;
   background-image: none !important;
 }
 .anvil-dropdown.anvil-role-rounded-input form:before,
 .anvil-role-rounded-input .anvil-dropdown form:before {
-  color: var(--muted) !important;
-  right: 14px !important;
+  color: var(--blue) !important;
+  right: 16px !important;
   padding: 0 !important;
-  line-height: 46px !important;
+  line-height: 44px !important;
   font-size: 70% !important;
 }
 .anvil-role-rounded-input .input-group,
@@ -2078,20 +2039,20 @@ select.anvil-role-rounded-input {
   max-width: 100%;
 }
 .anvil-role-rounded-input .input-group-addon {
-  height: 46px !important;
+  height: 44px !important;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 14px !important;
-  background: var(--surface) !important;
-  color: var(--muted) !important;
+  background: var(--blue-soft) !important;
+  color: #9db8ff !important;
   border: 1px solid var(--border-2) !important;
   border-left: none !important;
-  border-radius: 0 12px 12px 0 !important;
+  border-radius: 0 14px 14px 0 !important;
   flex: 0 0 auto;
 }
 .anvil-role-rounded-input .input-group .form-control:not(:last-child) {
-  border-radius: 12px 0 0 12px !important;
+  border-radius: 14px 0 0 14px !important;
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -2101,8 +2062,8 @@ select.anvil-role-rounded-input {
   background: var(--card) !important;
   border: 1px solid var(--border-2) !important;
   color: var(--text) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
   z-index: 1060 !important;
 }
 .daterangepicker td, .daterangepicker th { color: var(--text) !important; }
@@ -2111,45 +2072,43 @@ select.anvil-role-rounded-input {
 .daterangepicker td.off { color: #4a5470 !important; background: transparent !important; }
 .daterangepicker .calendar-table { background: transparent !important; border: none !important; }
 
-/* ---------- Add Expenses form: clean open canvas (no card box) ---------- */
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_off),
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_on) {
+/* ---------- Add Expenses form: clean responsive layout ---------- */
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_off),
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_on) {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px !important;
-  max-width: 480px;
-  margin: 12px auto 0 !important;
+  max-width: 600px;
+  margin: 0 auto !important;
 }
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_off) > .anvil-panel-col,
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_on) > .anvil-panel-col {
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_off) > .anvil-panel-col,
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_on) > .anvil-panel-col {
   width: auto !important;
   min-width: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
   float: none !important;
 }
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_off) .anvil-button,
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_off) .btn,
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_on) .anvil-button,
-.anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_on) .btn {
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_off) .anvil-button,
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_off) .btn,
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_on) .anvil-button,
+.anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_on) .btn {
   width: 100% !important;
 }
 
+/* Add Expenses card (contains dropdown + amount + submit) */
 .anvil-role-card:has(.anvil-dropdown):has(input[type="number"]) {
-  max-width: 480px;
+  max-width: 600px;
   margin: 0 auto !important;
-  padding: 8px 0 0 !important;
-}
-.anvil-role-card:has(.anvil-dropdown):has(input[type="number"]) .anvil-panel-section-container,
-.anvil-role-card:has(.anvil-dropdown):has(input[type="number"]) .anvil-panel-section-gutter {
-  margin: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
 }
 .anvil-role-card:has(.anvil-dropdown):has(input[type="number"]) .anvil-panel-col {
   width: 100% !important;
-  padding: 0 !important;
-  margin-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.anvil-role-card:has(.anvil-dropdown):has(input[type="number"]) .anvil-panel-section-gutter {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 .anvil-role-card:has(.anvil-dropdown):has(input[type="number"]) .anvil-spacer {
   height: 16px !important;
@@ -2160,8 +2119,9 @@ select.anvil-role-rounded-input {
   width: 100%;
 }
 .anvil-role-card:has(.anvil-dropdown):has(input[type="number"]) .anvil-button .btn {
-  width: 100% !important;
-  min-height: 46px;
+  min-width: 200px;
+  padding-left: 32px;
+  padding-right: 32px;
 }
 
 /* ---------- Dialogs / notifications ---------- */
@@ -2177,19 +2137,16 @@ body > div[data-notify="container"] > span[data-notify="message"] { color: var(-
 
 /* ---------- Data grid ---------- */
 .anvil-data-grid, .data-grid {
-  border-top: 1px solid var(--border) !important;
-  border-bottom: 1px solid var(--border) !important;
-  border-left: none !important;
-  border-right: none !important;
-  border-radius: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  background: transparent;
+  background: var(--card);
   max-width: 100%;
 }
 .anvil-data-grid .data-grid-header, .data-grid-header,
 .anvil-role-tonal-data-grid.anvil-data-grid > .data-grid-child-panel > div.auto-grid-header {
-  background: transparent !important;
+  background: #111a30 !important;
   color: var(--muted) !important;
   font-weight: 600;
 }
@@ -2204,14 +2161,14 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 .hoverlayer .hovertext { filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55)); }
 .js-plotly-plot .scatterlayer .js-line { stroke-linecap: round !important; }
 
-/* ---------- Month switcher & section headers (flat — NO boxes!) ---------- */
+/* ---------- Month switcher & section headers (.anvil-role-month-card) ---------- */
 .anvil-role-month-card {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 6px 0 12px !important;
-  margin: 0 !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 14px 24px !important;
+  margin: 10px 0 !important;
   max-width: 100%;
 }
 .anvil-role-month-card,
@@ -2228,7 +2185,7 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 12px !important;
+  gap: 10px !important;
 }
 .anvil-role-month-nav { margin: 0 auto !important; padding: 0 !important; }
 .anvil-role-month-card .anvil-panel-section-container,
@@ -2251,10 +2208,10 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 .anvil-role-month-nav .flow-panel-gutter { display: none !important; }
 .anvil-role-month-card .btn,
 .anvil-role-month-nav .btn {
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  min-height: 34px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
   padding: 0 !important;
   font-size: 13px !important;
   line-height: 1 !important;
@@ -2266,7 +2223,7 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 .anvil-role-month-nav .anvil-label .label-text,
 .anvil-role-month-title,
 .anvil-role-month-title .label-text {
-  font-size: 16px !important;
+  font-size: 17px !important;
   font-weight: 600 !important;
   line-height: 1.3 !important;
   padding: 0 !important;
@@ -2277,34 +2234,36 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 }
 .anvil-role-month-card .anvil-label,
 .anvil-role-month-nav .anvil-label,
-.anvil-role-month-title { min-width: 136px; }
+.anvil-role-month-title {
+  min-width: 140px;
+}
 
-/* Statistics page clean section headings directly on background */
+/* Statistics page bold section headings */
 .anvil-role-month-card .anvil-role-headline,
 .anvil-role-month-card .anvil-role-headline .label-text {
   color: #ffffff !important;
-  font-size: 22px !important;
-  font-weight: 700 !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
   letter-spacing: -0.02em !important;
   line-height: 1.2 !important;
 }
 .anvil-role-month-card .anvil-role-info-value,
 .anvil-role-month-card .anvil-role-info-value .label-text {
   color: #ffffff !important;
-  font-size: 18px !important;
-  font-weight: 700 !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
   letter-spacing: -0.015em !important;
   line-height: 1.25 !important;
 }
 
-/* ---------- Info card (flat borderless list with hairline dividers) ---------- */
+/* ---------- Info card (Statistics key/value rows + filter/month cards) ---------- */
 .anvil-role-info-card {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 12px 24px !important;
+  margin: 10px 0 !important;
   max-width: 100%;
   overflow: hidden;
 }
@@ -2321,28 +2280,25 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   padding-right: 0 !important;
 }
 
-/* Center the Statistics key/value table comfortably on wide screens */
-.anvil-role-info-card:has(> .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row > .anvil-panel-col > .anvil-role-info-key) {
-  max-width: 760px;
-  margin: 0 auto !important;
-  border-top: 1px solid var(--border) !important;
-}
-
-/* Key/value rows inside info-card (Statistics): 2-column grid on ALL widths */
-.anvil-role-info-card .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-key):has(> .anvil-panel-col > .anvil-role-info-value),
-.anvil-role-info-card .row:has(> .anvil-panel-col > .anvil-role-info-key):has(> .anvil-panel-col > .anvil-role-info-value) {
+/* Key/value rows inside info-card (Statistics): 2-column grid on ALL screen sizes */
+.anvil-role-info-card .anvil-panel-row:has(.anvil-role-info-key):has(.anvil-role-info-value),
+.anvil-role-info-card .row:has(.anvil-role-info-key):has(.anvil-role-info-value) {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
   align-items: center !important;
   column-gap: 16px !important;
   width: 100% !important;
   max-width: 100% !important;
-  padding: 13px 4px !important;
+  padding: 12px 0 !important;
   margin: 0 !important;
   border-bottom: 1px solid var(--border);
 }
-.anvil-role-info-card .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-key):has(> .anvil-panel-col > .anvil-role-info-value) > .anvil-panel-col,
-.anvil-role-info-card .row:has(> .anvil-panel-col > .anvil-role-info-key):has(> .anvil-panel-col > .anvil-role-info-value) > [class*="col-"] {
+.anvil-role-info-card .anvil-panel-row:has(.anvil-role-info-key):has(.anvil-role-info-value):last-child,
+.anvil-role-info-card .row:has(.anvil-role-info-key):has(.anvil-role-info-value):last-child {
+  border-bottom: none;
+}
+.anvil-role-info-card .anvil-panel-row:has(.anvil-role-info-key):has(.anvil-role-info-value) > .anvil-panel-col,
+.anvil-role-info-card .row:has(.anvil-role-info-key):has(.anvil-role-info-value) > [class*="col-"] {
   width: auto !important;
   min-width: 0 !important;
   max-width: 100% !important;
@@ -2350,11 +2306,11 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   margin: 0 !important;
   padding: 0 !important;
 }
-.anvil-role-info-card .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-key):has(> .anvil-panel-col > .anvil-role-info-value) > .anvil-panel-col:first-child {
+.anvil-role-info-card .anvil-panel-row:has(.anvil-role-info-key):has(.anvil-role-info-value) > .anvil-panel-col:first-child {
   justify-self: start;
   text-align: left !important;
 }
-.anvil-role-info-card .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-key):has(> .anvil-panel-col > .anvil-role-info-value) > .anvil-panel-col:last-child {
+.anvil-role-info-card .anvil-panel-row:has(.anvil-role-info-key):has(.anvil-role-info-value) > .anvil-panel-col:last-child {
   justify-self: end;
   text-align: right !important;
 }
@@ -2373,28 +2329,16 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   white-space: nowrap;
 }
 
-/* ---------- Daily Expenses filter bar (flat inline toolbar on desktop) ---------- */
+/* Daily Expenses filter card (DatePicker + Search button inside info-card) */
 .anvil-role-info-card:has(.anvil-datepicker) {
-  max-width: 760px;
-  margin: 0 auto 20px !important;
-  padding: 4px 0 20px !important;
-  border-bottom: 1px solid var(--border) !important;
+  padding: 16px 20px !important;
 }
 .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-section-gutter {
   display: flex;
-  flex-direction: row;
-  align-items: center;
+  flex-direction: column;
   gap: 12px;
 }
-.anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-row:first-child {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin: 0 !important;
-}
-.anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-row:last-child {
-  flex: 0 0 auto;
-  margin: 0 !important;
-}
+.anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-row,
 .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-col {
   width: 100% !important;
   margin: 0 !important;
@@ -2402,14 +2346,13 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   float: none !important;
 }
 .anvil-role-info-card:has(.anvil-datepicker) .anvil-button .btn {
-  min-width: 130px;
-  min-height: 46px;
+  min-width: 160px;
 }
 
-/* ---------- Daily & Monthly expense lists (clean, flat, zero nested boxes) ---------- */
+/* ---------- Daily & Monthly expense entries ---------- */
 .anvil-role-item-total {
-  margin: 0 0 10px !important;
-  padding: 0 0 0 12px !important;
+  margin: 14px 0 10px !important;
+  padding: 2px 0 2px 12px !important;
   border-left: 3px solid var(--blue);
   text-align: left !important;
 }
@@ -2425,28 +2368,10 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   overflow-wrap: break-word;
 }
 
-/* Center Daily & Monthly lists nicely on desktop */
-.anvil-role-card:has(.anvil-repeating-panel) {
-  max-width: 760px;
-  margin: 0 auto !important;
-}
-.anvil-role-card:has(.anvil-repeating-panel) > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter {
-  margin: 0 !important;
-  width: 100% !important;
-}
-.anvil-role-card:has(.anvil-repeating-panel) > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row > .anvil-panel-col {
-  padding: 0 !important;
-  margin-bottom: 0 !important;
-}
-.anvil-role-card:has(.anvil-repeating-panel) > .anvil-panel-section .anvil-spacer:first-child {
-  display: none;
-}
-
-/* Monthly Expenses row: flat line separated by bottom hairline */
+/* Monthly Expenses item card */
 .anvil-role-info-card:has(.anvil-role-item-total) {
-  padding: 16px 4px !important;
-  margin: 0 !important;
-  border-bottom: 1px solid var(--border) !important;
+  padding: 14px 18px !important;
+  margin: 0 0 10px 0 !important;
 }
 .anvil-role-info-card:has(.anvil-role-item-total) .anvil-role-item-total {
   margin: 0 !important;
@@ -2455,23 +2380,18 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   width: 100% !important;
   float: none !important;
 }
-.anvil-role-repeating-panel > div:last-child .anvil-role-info-card:has(.anvil-role-item-total) {
-  border-bottom: none !important;
-}
 
-/* Daily Expenses ItemTemplate1: clean flat day block separated by whitespace & hairline */
+/* Daily Expenses ItemTemplate1: strip nested list-row chrome, keep cohesive 2-col table */
 .anvil-role-list-row:has(.anvil-role-item-name),
 .anvil-role-list-row:has(.anvil-role-item-price) {
-  padding: 18px 0 6px !important;
-  margin: 0 !important;
-  border-bottom: 1px solid var(--border) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 12px 0 !important;
+  transform: none !important;
   max-width: 100%;
-}
-.anvil-role-list-row:has(.anvil-role-item-name):first-child {
-  padding-top: 4px !important;
-}
-.anvil-role-list-row:has(.anvil-role-item-name):last-child {
-  border-bottom: none !important;
 }
 .anvil-role-list-row:has(.anvil-role-item-name) .anvil-panel-section-container,
 .anvil-role-list-row:has(.anvil-role-item-name) .anvil-panel-section-gutter {
@@ -2481,28 +2401,28 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   max-width: 100% !important;
 }
 .anvil-role-list-row:has(.anvil-role-item-name) .anvil-spacer {
-  height: 12px !important;
+  height: 14px !important;
 }
 
-/* Daily Expenses 2-column table (Products/Services | Price) — flat & aligned at ALL widths */
-.anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-name):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-price),
-.anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-head):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-head-right) {
+/* Force Products/Services card & Price card side by side at ALL widths (320px - 1440px) */
+.anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price),
+.anvil-panel-row:has(.anvil-role-item-head):has(.anvil-role-item-head-right) {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
-  align-items: start !important;
-  column-gap: 16px !important;
+  align-items: stretch !important;
+  column-gap: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 !important;
-  padding: 6px 4px 10px !important;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
+  padding: 0 !important;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
-.anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-name):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-price) > .anvil-panel-col,
-.anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-head):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-head-right) > .anvil-panel-col {
+.anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) > .anvil-panel-col,
+.anvil-panel-row:has(.anvil-role-item-head):has(.anvil-role-item-head-right) > .anvil-panel-col {
   width: auto !important;
   min-width: 0 !important;
   max-width: none !important;
@@ -2510,24 +2430,27 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   margin: 0 !important;
   padding: 0 !important;
 }
-.anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-name):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-price) .anvil-role-info-card {
+/* Flatten the inner two info-cards into one seamless table card */
+.anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) .anvil-role-info-card {
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   margin: 0 !important;
-  padding: 0 !important;
+  padding: 14px 16px !important;
+  height: 100%;
   overflow: visible !important;
 }
-.anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-name):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-price) > .anvil-panel-col:last-child .anvil-role-info-card {
-  min-width: 82px;
+.anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) > .anvil-panel-col:last-child .anvil-role-info-card {
+  border-left: 1px solid var(--border) !important;
+  min-width: 92px;
 }
-.anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-name):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-price) .anvil-role-info-card .anvil-panel-col {
+.anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) .anvil-role-info-card .anvil-panel-col {
   width: 100% !important;
   float: none !important;
 }
 
-/* Expense label typography & strict row-height match */
+/* Expense label typography & alignment (strictly matched line-heights so rows stay aligned) */
 .anvil-role-item-head,
 .anvil-role-item-head .label-text {
   color: var(--muted) !important;
@@ -2555,14 +2478,14 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 .anvil-role-item-head,
 .anvil-role-item-head-right {
   margin: 0 0 10px 0 !important;
-  padding-bottom: 6px !important;
-  border-bottom: 1px solid rgba(27, 37, 64, 0.7);
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid var(--border);
 }
 .anvil-role-item-name,
 .anvil-role-item-name .label-text {
   color: var(--text) !important;
   font-size: 14px !important;
-  font-weight: 400 !important;
+  font-weight: 500 !important;
   line-height: 1.4 !important;
   text-align: left !important;
   padding: 0 !important;
@@ -2573,7 +2496,7 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 .anvil-role-item-price .label-text {
   color: #fff !important;
   font-size: 14px !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   line-height: 1.4 !important;
   text-align: right !important;
   padding: 0 !important;
@@ -2596,9 +2519,6 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 .anvil-role-stat-row::-webkit-scrollbar { display: none; }
 .anvil-role-stat-row > * { flex: 0 0 72%; scroll-snap-align: start; }
 
-/* Spacers kept compact and purposeful */
-.content .anvil-spacer { height: 20px !important; }
-
 /* ---------- Tablet overlay sidebar breakpoint (matches standard-page.html: 998px) ---------- */
 @media (max-width: 998px) {
   html:not(.designer) .nav-holder > .left-nav {
@@ -2607,45 +2527,44 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
     bottom: 0 !important;
     height: 100vh !important;
     height: 100dvh !important;
-    width: min(270px, calc(100vw - 48px)) !important;
-    min-width: 232px !important;
-    max-width: 300px !important;
+    width: min(280px, calc(100vw - 48px)) !important;
+    min-width: 240px !important;
+    max-width: 320px !important;
     z-index: 1002 !important;
-    padding: 24px 14px calc(20px + env(safe-area-inset-bottom)) !important;
-    border-radius: 0 18px 18px 0;
-    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.45) !important;
+    padding: 24px 16px calc(20px + env(safe-area-inset-bottom)) !important;
+    border-radius: 0 20px 20px 0;
     transition: left 0.25s ease;
   }
   .content > * > .anvil-container {
     padding: 16px 20px 32px;
   }
-  .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) > .anvil-panel-col {
-    padding: 0 16px !important;
+  .anvil-role-stat-card {
+    padding: 16px 16px !important;
   }
   .anvil-role-stat-amount,
   .anvil-role-stat-amount .label-text {
-    font-size: 22px !important;
+    font-size: 21px !important;
   }
 }
 
 /* ---------- Small Laptop (1024px) ---------- */
 @media (min-width: 999px) and (max-width: 1199px) {
   .content > * > .anvil-container {
-    padding: 18px 22px 34px;
+    padding: 18px 20px 32px;
   }
   .anvil-role-stat-amount,
   .anvil-role-stat-amount .label-text {
-    font-size: 24px !important;
+    font-size: 23px !important;
   }
 }
 
 /* ---------- Large Desktop (1440px+) ---------- */
 @media (min-width: 1400px) {
   .content > * > .anvil-container {
-    padding: 26px 36px 44px;
+    padding: 24px 32px 40px;
   }
-  .anvil-role-chart-card {
-    padding: 24px 24px 16px !important;
+  .anvil-role-card {
+    padding: 22px 26px !important;
   }
 }
 
@@ -2656,18 +2575,18 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   body:has(.anvil-role-fab) { padding-bottom: 92px; }
 
   .content > * > .anvil-container {
-    padding: 12px 14px 28px !important;
+    padding: 10px 12px 24px !important;
     max-width: 100%;
   }
 
   .structure > .app-bar {
     min-height: 54px;
-    padding: 5px 12px !important;
+    padding: 5px 10px !important;
     gap: 6px;
   }
   .app-bar .title,
   .app-bar .title * {
-    font-size: 17.5px !important;
+    font-size: 18px !important;
     line-height: 1.2 !important;
   }
   .app-bar-nav .anvil-role-select_on .btn,
@@ -2677,71 +2596,76 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
     font-size: 12.5px !important;
   }
 
-  .content .anvil-spacer { height: 12px !important; }
+  /* Compact vertical spacers on phones so pages don't feel stretched */
+  .content .anvil-spacer {
+    height: 12px !important;
+  }
 
-  /* Dashboard KPI strip on mobile: compact vertical list with hairline dividers */
+  /* Stack Dashboard 3 stat cards vertically on mobile */
   .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) {
     flex-direction: column !important;
-    padding: 0 !important;
-    border-bottom: none !important;
+    gap: 10px !important;
   }
   .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-stat-card) > .anvil-panel-col {
     width: 100% !important;
     flex: 1 1 auto !important;
-    padding: 11px 0 !important;
-    border-left: none !important;
-    border-bottom: 1px solid var(--border) !important;
   }
   .anvil-role-stat-card {
-    display: flex !important;
-    align-items: baseline !important;
-    justify-content: space-between !important;
-    gap: 12px;
-    padding: 0 !important;
-  }
-  .anvil-role-stat-card .anvil-panel-section-gutter,
-  .anvil-role-stat-card .anvil-panel-section-container {
-    display: flex !important;
-    align-items: baseline !important;
-    justify-content: space-between !important;
-    width: 100%;
+    padding: 14px 16px !important;
+    border-radius: 16px !important;
     margin: 0 !important;
-    gap: 12px;
-  }
-  .anvil-role-stat-card .anvil-panel-row {
-    display: flex !important;
-    align-items: baseline !important;
-    margin: 0 !important;
-  }
-  .anvil-role-stat-card .anvil-panel-col {
-    width: auto !important;
-    padding: 0 !important;
-    margin-bottom: 0 !important;
   }
   .anvil-role-stat-title,
   .anvil-role-stat-title .label-text {
-    font-size: 13px !important;
-    padding: 0 !important;
+    font-size: 12px !important;
   }
   .anvil-role-stat-amount,
   .anvil-role-stat-amount .label-text {
-    font-size: 20px !important;
-    text-align: right;
+    font-size: 22px !important;
   }
 
-  /* Chart area on mobile */
+  /* General cards on mobile: remove negative gutter offsets */
+  .anvil-role-card,
+  .anvil-role-chart-card,
+  .anvil-role-info-card,
+  .anvil-role-month-card {
+    width: 100% !important;
+    margin: 8px 0 !important;
+    border-radius: 16px !important;
+  }
+  .anvil-role-card {
+    padding: 14px 14px !important;
+  }
   .anvil-role-chart-card {
-    padding: 12px 6px 8px !important;
-    border-radius: 14px !important;
+    padding: 10px 8px !important;
+  }
+  .anvil-role-card .anvil-panel-section-container,
+  .anvil-role-card .anvil-panel-section-gutter,
+  .anvil-role-stack .anvil-panel-section-container,
+  .anvil-role-stack .anvil-panel-section-gutter {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .anvil-role-stack .anvil-panel-col,
+  .anvil-role-card .anvil-panel-col {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Outer card wrapping RepeatingPanel on Daily/Monthly: slim padding so inner cards breathe */
+  .anvil-role-card:has(.anvil-repeating-panel) {
+    padding: 10px 10px !important;
   }
 
   /* Headings & month switcher */
   .anvil-role-headline,
   .anvil-role-headline .label-text {
-    font-size: 19px !important;
+    font-size: 20px !important;
   }
   .anvil-role-month-card {
-    padding: 6px 0 10px !important;
+    padding: 10px 12px !important;
   }
   .anvil-role-month-card .anvil-label,
   .anvil-role-month-nav .anvil-label,
@@ -2751,7 +2675,7 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   }
   .anvil-role-month-card .anvil-label .label-text,
   .anvil-role-month-nav .anvil-label .label-text {
-    font-size: 15.5px !important;
+    font-size: 16px !important;
     white-space: normal !important;
   }
   .anvil-role-month-card .btn,
@@ -2764,46 +2688,45 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   }
   .anvil-role-month-card .anvil-role-headline,
   .anvil-role-month-card .anvil-role-headline .label-text {
-    font-size: 20px !important;
+    font-size: 22px !important;
   }
   .anvil-role-month-card .anvil-role-info-value,
   .anvil-role-month-card .anvil-role-info-value .label-text {
-    font-size: 17px !important;
+    font-size: 18px !important;
   }
 
   /* Info card (Statistics) on mobile */
-  .anvil-role-info-card .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-key):has(> .anvil-panel-col > .anvil-role-info-value) {
-    padding: 11px 0 !important;
+  .anvil-role-info-card {
+    padding: 6px 14px !important;
+  }
+  .anvil-role-info-card .anvil-panel-row:has(.anvil-role-info-key):has(.anvil-role-info-value) {
+    padding: 10px 0 !important;
     column-gap: 10px !important;
   }
   .anvil-role-info-key,
-  .anvil-role-info-key .label-text { font-size: 13px !important; }
-  .anvil-role-info-value,
-  .anvil-role-info-value .label-text { font-size: 14.5px !important; }
-
-  /* Daily Expenses filter bar stacks cleanly on phones */
-  .anvil-role-info-card:has(.anvil-datepicker) {
-    padding: 4px 0 16px !important;
-    margin-bottom: 12px !important;
+  .anvil-role-info-key .label-text {
+    font-size: 13px !important;
   }
-  .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-section-gutter {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+  .anvil-role-info-value,
+  .anvil-role-info-value .label-text {
+    font-size: 14.5px !important;
+  }
+
+  /* Daily Expenses filter card on mobile */
+  .anvil-role-info-card:has(.anvil-datepicker) {
+    padding: 12px 12px !important;
   }
   .anvil-role-info-card:has(.anvil-datepicker) .anvil-button .btn {
     width: 100% !important;
     min-width: 0 !important;
   }
 
-  /* Daily Expenses item table on mobile */
-  .anvil-role-list-row:has(.anvil-role-item-name),
-  .anvil-role-list-row:has(.anvil-role-item-price) {
-    padding: 14px 0 4px !important;
+  /* Keep Daily Expenses item table sleek on phones */
+  .anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) .anvil-role-info-card {
+    padding: 11px 12px !important;
   }
-  .anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-name):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-price) {
-    column-gap: 12px !important;
-    padding: 4px 0 8px !important;
+  .anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) > .anvil-panel-col:last-child .anvil-role-info-card {
+    min-width: 82px;
   }
   .anvil-role-item-name,
   .anvil-role-item-name .label-text,
@@ -2816,9 +2739,10 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
     font-size: 14px !important;
   }
 
-  /* Monthly Expenses row on mobile */
+  /* Monthly Expenses card spacing on mobile */
   .anvil-role-info-card:has(.anvil-role-item-total) {
-    padding: 14px 0 !important;
+    padding: 12px 14px !important;
+    margin: 0 0 8px 0 !important;
   }
 
   /* Touch-friendly inputs (16px font prevents iOS Safari zoom) */
@@ -2836,29 +2760,36 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   }
   .anvil-role-rounded-input select,
   select.anvil-role-rounded-input {
-    padding-right: 38px !important;
+    padding-right: 40px !important;
   }
-  .anvil-role-rounded-input .input-group-addon { height: 48px !important; }
+  .anvil-role-rounded-input .input-group-addon {
+    height: 48px !important;
+  }
   .anvil-dropdown.anvil-role-rounded-input form:before,
-  .anvil-role-rounded-input .anvil-dropdown form:before { line-height: 48px !important; }
+  .anvil-role-rounded-input .anvil-dropdown form:before {
+    line-height: 48px !important;
+  }
 
-  /* Full-width buttons on mobile */
+  /* Full-width submit/primary buttons on phones */
   .anvil-role-primary-pill .btn,
-  button.anvil-role-primary-pill {
+  button.anvil-role-primary-pill,
+  .anvil-role-card:has(.anvil-dropdown):has(input[type="number"]) .anvil-button .btn {
     width: 100% !important;
     min-width: 0 !important;
   }
 
-  /* Keep DateRangePicker popup on-screen */
+  /* Keep DateRangePicker popup fully on-screen */
   .daterangepicker {
     max-width: calc(100vw - 16px) !important;
     left: 8px !important;
     right: 8px !important;
     width: auto !important;
   }
-  .daterangepicker .drp-calendar,
-  .daterangepicker .calendar-table table {
+  .daterangepicker .drp-calendar {
     max-width: 100% !important;
+    width: 100% !important;
+  }
+  .daterangepicker .calendar-table table {
     width: 100% !important;
   }
 
@@ -2871,16 +2802,19 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
     height: 54px;
   }
 
+  /* Optional bottom tab bar support */
   .anvil-role-bottom-nav {
     position: fixed !important;
     left: 0; right: 0; bottom: 0;
     z-index: 998;
     display: flex !important;
     justify-content: space-around;
-    background: rgba(8, 12, 24, 0.94) !important;
+    background: rgba(12, 18, 34, 0.92) !important;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--border);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) !important;
   }
   .anvil-role-bottom-nav .anvil-role-nav-pill .btn,
@@ -2896,22 +2830,20 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 /* ---------- Very small phones (<= 400px: 320px, 375px) ---------- */
 @media (max-width: 400px) {
   .content > * > .anvil-container {
-    padding: 10px 10px 24px !important;
+    padding: 8px 8px 20px !important;
   }
   .app-bar .title,
   .app-bar .title * {
     font-size: 16px !important;
   }
-  .anvil-role-stat-title,
-  .anvil-role-stat-title .label-text {
-    font-size: 12.5px !important;
+  .anvil-role-card:has(.anvil-repeating-panel) {
+    padding: 8px 8px !important;
   }
-  .anvil-role-stat-amount,
-  .anvil-role-stat-amount .label-text {
-    font-size: 18px !important;
+  .anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) .anvil-role-info-card {
+    padding: 10px 10px !important;
   }
-  .anvil-role-list-row .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-name):has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-price) > .anvil-panel-col:last-child .anvil-role-info-card {
-    min-width: 72px;
+  .anvil-panel-row:has(.anvil-role-item-name):has(.anvil-role-item-price) > .anvil-panel-col:last-child .anvil-role-info-card {
+    min-width: 74px;
   }
   .anvil-role-item-head,
   .anvil-role-item-head .label-text,
@@ -2923,21 +2855,37 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   .anvil-role-item-name .label-text,
   .anvil-role-item-price,
   .anvil-role-item-price .label-text {
-    font-size: 12.5px !important;
+    font-size: 12px !important;
   }
   .anvil-role-info-key,
-  .anvil-role-info-key .label-text { font-size: 12.5px !important; }
+  .anvil-role-info-key .label-text {
+    font-size: 12.5px !important;
+  }
   .anvil-role-info-value,
-  .anvil-role-info-value .label-text { font-size: 13.5px !important; }
-  .anvil-role-stat-row > * { flex-basis: 85%; }
+  .anvil-role-info-value .label-text {
+    font-size: 13.5px !important;
+  }
+  .anvil-role-stat-amount,
+  .anvil-role-stat-amount .label-text {
+    font-size: 20px !important;
+  }
+  .anvil-role-stat-row > * {
+    flex-basis: 85%;
+  }
   .anvil-role-headline,
-  .anvil-role-headline .label-text { font-size: 18px !important; }
+  .anvil-role-headline .label-text {
+    font-size: 18px !important;
+  }
   .anvil-role-month-card .anvil-role-headline,
-  .anvil-role-month-card .anvil-role-headline .label-text { font-size: 19px !important; }
+  .anvil-role-month-card .anvil-role-headline .label-text {
+    font-size: 20px !important;
+  }
   .anvil-role-month-card .anvil-role-info-value,
-  .anvil-role-month-card .anvil-role-info-value .label-text { font-size: 16px !important; }
-  .anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_off),
-  .anvil-role-stack > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row:has(> .anvil-panel-col:nth-child(2)):has(> .anvil-panel-col > .anvil-role-select_on) {
+  .anvil-role-month-card .anvil-role-info-value .label-text {
+    font-size: 16.5px !important;
+  }
+  .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_off),
+  .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-select_on) {
     gap: 8px !important;
   }
   button.anvil-role-select_on,  .anvil-role-select_on .btn,
