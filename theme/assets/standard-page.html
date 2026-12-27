@@ -100,6 +100,9 @@
   var lnp = $(".structure > .nav-holder > .left-nav-placeholder");
   var appBar = $(".app-bar")[0];
 
+  // Track whether desktop user manually collapsed sidebar
+  var desktopSidebarHidden = false;
+
   // Check whether the sidebar contains actual components
   function sidebarHasContent() {
     return ln.children().length > 0;
@@ -111,11 +114,25 @@
     $(".content").stop(true, false);
   }
 
+  // Update app-bar class so CSS knows whether a sidebar toggle is present
+  function syncAppBarSidebarState() {
+    if (!appBar) {
+      return;
+    }
+    if (sidebarHasContent()) {
+      appBar.classList.add("has-sidebar");
+      ln.removeClass("is-empty");
+    } else {
+      appBar.classList.remove("has-sidebar");
+      ln.addClass("is-empty");
+    }
+  }
+
   // Close sidebar
   function hideSidebar() {
     stopSidebarAnimation();
 
-    var sidebarWidth = ln.outerWidth();
+    var sidebarWidth = ln.outerWidth() || 240;
 
     ln.addClass("in-transition");
 
@@ -136,6 +153,7 @@
 
     // Desktop: move content back when sidebar closes
     if (window.innerWidth > 998) {
+      desktopSidebarHidden = true;
       $(".content").animate(
         {
           "margin-left": 0
@@ -153,7 +171,7 @@
 
     stopSidebarAnimation();
 
-    var sidebarWidth = ln.outerWidth();
+    var sidebarWidth = ln.outerWidth() || 240;
 
     ln.removeClass("hidden");
     ln.addClass("shown in-transition");
@@ -181,6 +199,7 @@
 
     // Desktop: move content to make room for sidebar
     if (window.innerWidth > 998) {
+      desktopSidebarHidden = false;
       $(".content").animate(
         {
           "margin-left": sidebarWidth + "px"
@@ -235,48 +254,59 @@
   });
 
   // Set margins and sidebar position
+  var lastIsMobile = null;
   function addMarginToContent() {
     if (!appBar) {
       return;
     }
 
-    var topMargin;
+    syncAppBarSidebarState();
 
-    if ($("#anvil-header").css("display") === "block") {
-      topMargin = appBar.clientHeight + 50;
-    } else {
-      topMargin = appBar.clientHeight;
-    }
+    var hasSidebar = sidebarHasContent();
+    var isMobile = window.innerWidth < 999;
+    var bannerVisible = $("#anvil-header").css("display") === "block";
+    var topMargin = bannerVisible ? appBar.clientHeight + 50 : appBar.clientHeight;
 
     // Sidebar placeholder position in Designer
     lnp.css({
       top: appBar.clientHeight + "px"
     });
 
-    // Mobile layout
-    if (window.innerWidth < 999) {
+    // Clear stale overlay/hidden state when crossing the mobile <-> desktop breakpoint
+    if (lastIsMobile !== null && lastIsMobile !== isMobile) {
+      stopSidebarAnimation();
+      $(".nav-shield").removeClass("shown");
+      if (!isMobile) {
+        if (hasSidebar && !desktopSidebarHidden) {
+          ln.removeClass("hidden").addClass("shown").css({ left: "0px" });
+        }
+      } else {
+        ln.removeClass("shown").css({ left: "" });
+      }
+    }
+    lastIsMobile = isMobile;
+
+    // Mobile / tablet layout (sidebar is an overlay)
+    if (isMobile) {
       if (window.anvilInDesigner) {
         $(".content").css({
-          "margin-left": Math.max(
-            ln.outerWidth(),
-            lnp.outerWidth()
-          ) + "px",
-
+          "margin-left": (hasSidebar ? Math.max(ln.outerWidth(), lnp.outerWidth()) : lnp.outerWidth()) + "px",
           "margin-top": appBar.clientHeight + "px"
         });
 
         ln.css({
-          top: topMargin + "px"
+          top: topMargin + "px",
+          height: "calc(100% - " + topMargin + "px)"
         });
       } else {
-        // Mobile sidebar is an overlay
         $(".content").css({
           "margin-left": "0px",
           "margin-top": topMargin + "px"
         });
 
         ln.css({
-          top: "0px"
+          top: "0px",
+          height: "100%"
         });
       }
 
@@ -289,33 +319,42 @@
     });
 
     ln.css({
-      top: topMargin + "px"
+      top: topMargin + "px",
+      height: "calc(100% - " + topMargin + "px)"
     });
 
     if (window.anvilInDesigner) {
       $(".content").css({
-        "margin-left": Math.max(
-          ln.outerWidth(),
-          lnp.outerWidth()
-        ) + "px"
+        "margin-left": (hasSidebar ? Math.max(ln.outerWidth(), lnp.outerWidth()) : lnp.outerWidth()) + "px"
+      });
+    } else if (!hasSidebar) {
+      // Pages without sidebar content (Add/Daily/Monthly/Stats) use full width
+      $(".content").css({
+        "margin-left": "0px"
       });
     } else {
       // Keep desktop content aligned with sidebar state
-      if (ln.hasClass("hidden")) {
+      if (desktopSidebarHidden || ln.hasClass("hidden")) {
         $(".content").css({
           "margin-left": "0px"
         });
       } else {
+        ln.removeClass("hidden").addClass("shown").css({ left: "0px" });
         $(".content").css({
-          "margin-left": ln.outerWidth() + "px"
+          "margin-left": (ln.outerWidth() || 240) + "px"
         });
       }
     }
   }
 
-  // Initial layout
+  // Initial layout (and once more after Anvil injects slots)
   addMarginToContent();
+  setTimeout(addMarginToContent, 0);
 
-  // Recalculate layout on resize
+  // Recalculate layout on resize and when sidebar/app-bar size changes
   window.addEventListener("resize", addMarginToContent);
+  if (typeof MutationObserver !== "undefined" && ln[0]) {
+    var sidebarObserver = new MutationObserver(addMarginToContent);
+    sidebarObserver.observe(ln[0], { childList: true });
+  }
 </script>

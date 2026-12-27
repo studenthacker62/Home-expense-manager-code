@@ -26,6 +26,9 @@ class Dashboard(DashboardTemplate):
     today = date.today()
     self.current_month = date(today.year, today.month, 1)
     self.rows = None
+    self._last_breakpoint = None
+    self._resize_timer = None
+    self._resize_handler = None
 
   def _shift_month(self, d, delta):
     m = d.month - 1 + delta
@@ -47,6 +50,44 @@ class Dashboard(DashboardTemplate):
         self.current_month = date(latest.year, latest.month, 1)
 
     self.draw_chart()
+    self._attach_resize_listener()
+
+  def _attach_resize_listener(self):
+    if self._resize_handler is not None:
+      return
+    try:
+      prev = getattr(window, "_hem_dashboard_resize_handler", None)
+      if prev is not None:
+        window.removeEventListener("resize", prev)
+    except Exception:
+      pass
+    try:
+      def on_resize(*_args):
+        if self._resize_timer is not None:
+          window.clearTimeout(self._resize_timer)
+
+        def refresh():
+          self._resize_timer = None
+          if self.rows is None:
+            return
+          if not self.plot_1.visible:
+            return
+          bp = self._get_breakpoint()
+          if bp != self._last_breakpoint:
+            self.draw_chart()
+          else:
+            try:
+              self.plot_1.redraw()
+            except Exception:
+              pass
+
+        self._resize_timer = window.setTimeout(refresh, 180)
+
+      self._resize_handler = on_resize
+      window._hem_dashboard_resize_handler = on_resize
+      window.addEventListener("resize", self._resize_handler)
+    except Exception:
+      pass
 
   def _months_with_data(self):
     return {(r["time"].year, r["time"].month) for r in (self.rows or [])}
@@ -72,23 +113,36 @@ class Dashboard(DashboardTemplate):
       self.current_month = next_m
       self.draw_chart()
 
-  # ---- add this import at the TOP of the form's code file ----
-  # from anvil.js.window import window
+  def _get_breakpoint(self):
+    try:
+      w = window.innerWidth
+    except Exception:
+      return "desktop"
+    if w < 480:
+      return "small_mobile"
+    if w < 768:
+      return "mobile"
+    if w < 1024:
+      return "tablet"
+    return "desktop"
 
   def _is_mobile(self):
-    try:
-      return window.innerWidth < 700
-    except Exception:
-      return False
+    return self._get_breakpoint() in ("small_mobile", "mobile")
 
   def draw_chart(self):
     yr, mo = self.current_month.year, self.current_month.month
-    mob = self._is_mobile()
+    bp = self._get_breakpoint()
+    self._last_breakpoint = bp
+    mob = bp in ("small_mobile", "mobile")
+    small_mob = bp == "small_mobile"
+    tablet = bp == "tablet"
+
+    chart_height = 260 if small_mob else (300 if mob else (360 if tablet else 420))
 
     # Set the component height FIRST, so the very first draw already has the
     # right size (this was why the x-axis dates were cut off until you changed month)
     try:
-      self.plot_1.height = 300 if mob else 420
+      self.plot_1.height = chart_height
     except Exception:
       pass
 
@@ -159,11 +213,16 @@ class Dashboard(DashboardTemplate):
       )
     ]
 
-    # Phones: label only 1, 5, 10, 15 ... so nothing is squeezed
+    # Phones: label 1, 5, 10, 15...; tablets: every 2nd day; desktop: every day
     if mob:
       x_ticks = {
         "tickmode": "array",
         "tickvals": [str(d) for d in days if d == 1 or d % 5 == 0],
+      }
+    elif tablet:
+      x_ticks = {
+        "tickmode": "array",
+        "tickvals": [str(d) for d in days if d == 1 or d % 2 == 0],
       }
     else:
       x_ticks = {"tickmode": "linear"}
@@ -176,26 +235,31 @@ class Dashboard(DashboardTemplate):
         "text": "<b>Rs %s</b>" % format(top, ",.0f"),
         "showarrow": False,
         "yshift": 14,
-        "font": {"size": 12, "color": "#7aa7ff"},
+        "font": {"size": 11 if mob else 12, "color": "#7aa7ff"},
       })
 
     self.plot_1.layout = {
       "autosize": True,  # fills the panel, no desktop-width overflow
-      "height": 300 if mob else 420,  # fixes the tall/narrow chart on phones
+      "height": chart_height,  # adapts smoothly to phone/tablet/desktop
       "font": {"family": "Inter, Roboto, sans-serif", "color": "#e8ecf5"},
-      "barcornerradius": 8,
-      "bargap": 0.3 if mob else 0.35,
+      "barcornerradius": 6 if small_mob else 8,
+      "bargap": 0.28 if mob else 0.35,
       "hovermode": "x",  # hover anywhere in the day's column
       "showlegend": False,
       "plot_bgcolor": "rgba(0,0,0,0)",
       "paper_bgcolor": "rgba(0,0,0,0)",
-      "margin": {"l": 44 if mob else 56, "r": 8, "t": 24, "b": 32},
+      "margin": {
+        "l": 42 if small_mob else (46 if mob else 56),
+        "r": 12,
+        "t": 32,
+        "b": 32,
+      },
       "annotations": annotations,
       "xaxis": {
         "type": "category",
         "fixedrange": True,
         "tickangle": 0,
-        "tickfont": {"size": 10 if mob else 11, "color": "#8892a8"},
+        "tickfont": {"size": 9 if small_mob else (10 if mob else 11), "color": "#8892a8"},
         "showgrid": False,
         "automargin": True,  # always leave room for the date labels
         **x_ticks,
@@ -206,8 +270,9 @@ class Dashboard(DashboardTemplate):
         "fixedrange": True,
         "tickprefix": "Rs ",
         "tickformat": "~s",
-        "tickfont": {"size": 10 if mob else 11, "color": "#8892a8"},
-        "range": [0, (top * 1.2) if top else 1],
+        "tickfont": {"size": 9 if small_mob else (10 if mob else 11), "color": "#8892a8"},
+        "automargin": True,
+        "range": [0, (top * 1.24) if top else 1],
       },
       "hoverlabel": {
         "bgcolor": "#111a30",

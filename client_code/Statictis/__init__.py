@@ -4,6 +4,7 @@ import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as Q
 from anvil import *
+from anvil.js.window import window
 from anvil.tables import app_tables
 from plotly import graph_objects as go
 
@@ -32,17 +33,94 @@ class Statictis(StatictisTemplate):
     self.label_10.text = f"Rs.{monthly_average:,.0f}"
     self.label_17.text = f"Rs.{highest_month_amount:,.0f}"
     self.label_19.text = f"Rs.{highest_day_amount:,.0f}"
+    self._pie_data = None
+    self._last_breakpoint = None
+    self._resize_timer = None
+    self._resize_handler = None
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):
     """This method is called when the button is clicked"""
     open_form("Dashboard")
 
+  def _get_breakpoint(self):
+    try:
+      w = window.innerWidth
+    except Exception:
+      return "desktop"
+    if w < 420:
+      return "small_mobile"
+    if w < 768:
+      return "mobile"
+    if w < 1024:
+      return "tablet"
+    return "desktop"
+
   @handle("plot_1", "show")
   def plot_1_show(self, **event_args):
     data = anvil.server.call("get_expense_pie_data")
     if not data:
       return
+    self._pie_data = data
+    self.draw_pie_chart()
+    self._attach_resize_listener()
+
+  def _attach_resize_listener(self):
+    if self._resize_handler is not None:
+      return
+    try:
+      prev = getattr(window, "_hem_stats_resize_handler", None)
+      if prev is not None:
+        window.removeEventListener("resize", prev)
+    except Exception:
+      pass
+    try:
+      def on_resize(*_args):
+        if self._resize_timer is not None:
+          window.clearTimeout(self._resize_timer)
+
+        def refresh():
+          self._resize_timer = None
+          if not self._pie_data or not self.plot_1.visible:
+            return
+          bp = self._get_breakpoint()
+          if bp != self._last_breakpoint:
+            self.draw_pie_chart()
+          else:
+            try:
+              self.plot_1.redraw()
+            except Exception:
+              pass
+
+        self._resize_timer = window.setTimeout(refresh, 180)
+
+      self._resize_handler = on_resize
+      window._hem_stats_resize_handler = on_resize
+      window.addEventListener("resize", self._resize_handler)
+    except Exception:
+      pass
+
+  def draw_pie_chart(self):
+    data = self._pie_data
+    if not data:
+      return
+
+    bp = self._get_breakpoint()
+    self._last_breakpoint = bp
+    small_mob = bp == "small_mobile"
+    mob = bp in ("small_mobile", "mobile")
+    tablet = bp == "tablet"
+
+    chart_height = 280 if small_mob else (320 if mob else (380 if tablet else 420))
+    line_width = 10 if small_mob else (12 if mob else 14)
+    title_font = 12 if small_mob else (13 if mob else 15)
+    amount_font = 18 if small_mob else (21 if mob else 26)
+    pad_margin = 10 if small_mob else (14 if mob else 20)
+
+    try:
+      self.plot_1.height = chart_height
+    except Exception:
+      pass
 
     total = sum(item["amount"] for item in data)
 
@@ -106,7 +184,7 @@ class Statictis(StatictisTemplate):
           x=[math.cos(a) for a in angles],
           y=[math.sin(a) for a in angles],
           mode="lines",
-          line=dict(color=colors[i], width=14, shape="spline"),
+          line=dict(color=colors[i], width=line_width, shape="spline"),
           text=[tip] * n,
           hovertemplate="%{text}<extra></extra>",
         )
@@ -114,10 +192,12 @@ class Statictis(StatictisTemplate):
 
     self.plot_1.data = traces
     self.plot_1.layout = {
+      "autosize": True,
+      "height": chart_height,
       "showlegend": False,
       "paper_bgcolor": "rgba(0,0,0,0)",
       "plot_bgcolor": "rgba(0,0,0,0)",
-      "margin": {"t": 20, "b": 20, "l": 20, "r": 20},
+      "margin": {"t": pad_margin, "b": pad_margin, "l": pad_margin, "r": pad_margin},
       "xaxis": {"visible": False, "range": [-1.15, 1.15], "fixedrange": True},
       "yaxis": {
         "visible": False,
@@ -133,7 +213,7 @@ class Statictis(StatictisTemplate):
           "y": 0.57,
           "xref": "paper",
           "yref": "paper",
-          "font": {"size": 15, "color": "#8892a8"},
+          "font": {"size": title_font, "color": "#8892a8"},
         },
         {
           "text": "<b>Rs %s</b>" % format(total, ",.0f"),
@@ -142,7 +222,7 @@ class Statictis(StatictisTemplate):
           "y": 0.46,
           "xref": "paper",
           "yref": "paper",
-          "font": {"size": 26, "color": "#e8ecf5"},
+          "font": {"size": amount_font, "color": "#e8ecf5"},
         },
       ],
       "hoverlabel": {
@@ -151,7 +231,12 @@ class Statictis(StatictisTemplate):
         "align": "left",
         "font": {
           "color": "#e8ecf5",
-          "size": 13,
+          "size": 11 if mob else 13,
         },
       },
     }
+    self.plot_1.config = {"responsive": True, "displayModeBar": False}
+    try:
+      self.plot_1.redraw()
+    except Exception:
+      pass
