@@ -1,9 +1,5 @@
 components:
 - components:
-  - layout_properties: {grid_position: 'GZHARD,LLSPXY'}
-    name: spacer_6
-    properties: {height: 32}
-    type: Spacer
   - components:
     - layout_properties: {grid_position: 'AYIGGW,TGBUJU'}
       name: label_2
@@ -15,7 +11,11 @@ components:
       type: Label
     layout_properties: {grid_position: 'LHFCBC,XECGRU'}
     name: outlined_card_1
-    properties: {role: stat-card}
+    properties:
+      role: stat-card
+      spacing:
+        margin: [null, null, null, null]
+        padding: ['20', null, null, null]
     type: ColumnPanel
   - components:
     - layout_properties: {grid_position: 'FWFTDI,CZWWID'}
@@ -62,7 +62,10 @@ components:
       type: Button
     layout_properties: {grid_position: 'WIGABX,OTMURI'}
     name: outlined_card_5
-    properties: {role: month-card}
+    properties:
+      role: month-card
+      spacing:
+        padding: ['20', null, null, null]
     type: ColumnPanel
   - components:
     - components:
