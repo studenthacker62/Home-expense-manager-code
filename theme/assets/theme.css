@@ -2945,12 +2945,22 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
 .anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-section-gutter {
   display: flex !important;
   flex-direction: column !important;
-  gap: 10px !important;
+  align-items: center !important;
+  gap: 12px !important;
   margin: 0 !important;
+}
+.anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-section + .anvil-panel-section {
+  margin-top: 12px !important;
 }
 .anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-row,
 .anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  grid-template-columns: none !important;
   width: 100% !important;
+  max-width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   float: none !important;
@@ -2961,7 +2971,11 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   position: relative !important;
   display: flex !important;
   align-items: center !important;
+  justify-content: center !important;
   width: 100% !important;
+  max-width: 300px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 .anvil-role-stack:has(.anvil-datepicker) .anvil-datepicker input {
   width: 100% !important;
@@ -3014,17 +3028,24 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   color: var(--muted) !important;
 }
 
-/* Search button: clean pill, no clipped rectangular glow */
-.anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-button {
-  margin: 0 !important;
-  width: 100% !important;
+/* Search button: preserve existing styling, centered directly below date picker */
+.anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-button,
+.anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-role-select_on {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 auto !important;
+  width: auto !important;
 }
-.anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-button .btn {
-  width: 100% !important;
-  min-width: 0 !important;
+.anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-button .btn,
+.anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-role-select_on .btn,
+.anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) button.anvil-role-select_on {
+  width: auto !important;
+  min-width: 132px !important;
   height: 46px !important;
   min-height: 46px !important;
-  margin: 0 !important;
+  padding: 0 22px !important;
+  margin: 0 auto !important;
   border-radius: 10px !important;
   background: var(--blue-d) !important;
   border: 1px solid var(--blue) !important;
@@ -3032,28 +3053,6 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   font-size: 14px !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em;
-}
-
-/* Inline search bar on wider phones/tablets/desktops */
-@media (min-width: 540px) {
-  .anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-section-gutter {
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 12px !important;
-  }
-  .anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-row:first-child {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-  }
-  .anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-panel-row:last-child {
-    flex: 0 0 auto !important;
-    width: auto !important;
-  }
-  .anvil-role-stack:has(.anvil-datepicker) .anvil-role-info-card:has(.anvil-datepicker) .anvil-button .btn {
-    width: auto !important;
-    min-width: 132px !important;
-    padding: 0 22px !important;
-  }
 }
 
 /* ---------- 2. Remove outer redundant wrapper box around RepeatingPanel ---------- */
