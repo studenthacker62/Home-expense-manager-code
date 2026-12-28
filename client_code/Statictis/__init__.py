@@ -38,6 +38,8 @@ class Statictis(StatictisTemplate):
     self._pie_items = []
     self._tooltip_el = None
     self._tooltip_bound_el = None
+    self._bind_timer = None
+    self._bind_attempts = 0
     self._scroll_hide_handler = None
     self._outside_click_handler = None
     self._last_breakpoint = None
@@ -47,8 +49,17 @@ class Statictis(StatictisTemplate):
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):
     """This method is called when the button is clicked"""
+    self._cancel_bind_retry()
     self._hide_tooltip()
     open_form("Dashboard")
+
+  def _cancel_bind_retry(self):
+    try:
+      if self._bind_timer is not None:
+        window.clearTimeout(self._bind_timer)
+        self._bind_timer = None
+    except Exception:
+      pass
 
   def _escape_html(self, text):
     return (
@@ -197,16 +208,29 @@ class Statictis(StatictisTemplate):
     except Exception:
       pass
 
-  def _bind_tooltip_events(self):
+  def _bind_tooltip_events(self, is_retry=False):
     try:
+      if not is_retry:
+        self._bind_attempts = 0
+        self._cancel_bind_retry()
+
+      self._ensure_tooltip()
       root_node = anvil.js.get_dom_node(self.plot_1)
-      plot_el = root_node.querySelector(".js-plotly-plot") or root_node
-      if not hasattr(plot_el, "on"):
+      plot_el = root_node.querySelector(".js-plotly-plot")
+
+      # On initial load Anvil mounts Plotly asynchronously, so retry briefly
+      if plot_el is None or not hasattr(plot_el, "on"):
+        if self._bind_attempts < 30:
+          self._bind_attempts += 1
+          self._bind_timer = window.setTimeout(
+            lambda: self._bind_tooltip_events(is_retry=True), 100
+          )
         return
+
+      self._bind_timer = None
       if self._tooltip_bound_el is plot_el:
         return
       self._tooltip_bound_el = plot_el
-      self._ensure_tooltip()
 
       def on_hover(event_data):
         try:
@@ -233,6 +257,7 @@ class Statictis(StatictisTemplate):
 
       plot_el.on("plotly_hover", on_hover)
       plot_el.on("plotly_unhover", on_unhover)
+      plot_el.on("plotly_click", on_hover)
 
       if self._scroll_hide_handler is None:
         self._scroll_hide_handler = lambda *_a: self._hide_tooltip()
@@ -258,7 +283,14 @@ class Statictis(StatictisTemplate):
         window._hem_pie_doc_click = self._outside_click_handler
         document.addEventListener("click", self._outside_click_handler)
     except Exception:
-      pass
+      if self._bind_attempts < 30:
+        self._bind_attempts += 1
+        try:
+          self._bind_timer = window.setTimeout(
+            lambda: self._bind_tooltip_events(is_retry=True), 100
+          )
+        except Exception:
+          pass
 
   def _get_breakpoint(self):
     try:
