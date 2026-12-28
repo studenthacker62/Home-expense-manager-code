@@ -3636,3 +3636,143 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
     margin-bottom: 14px !important;
   }
 }
+
+/* =====================================================================
+   STATISTICS PIE CHART  -  Custom Compact Hover Tooltip
+   Scoped strictly to #hem-pie-tooltip and Statistics' chart hoverlayer.
+   ===================================================================== */
+
+.anvil-role-stack:has(.anvil-role-info-key) .anvil-role-chart-card .hoverlayer {
+  display: none !important;
+}
+
+.hem-pie-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1px solid var(--border-2);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  color: var(--text);
+  font-family: 'Inter', Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.hem-pie-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hem-tt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hem-tt-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.hem-tt-pct {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #7aa7ff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hem-tt-total {
+  margin-top: 6px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.hem-tt-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0 10px;
+}
+.hem-tt-sub-heading {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.hem-tt-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hem-tt-sub-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+}
+.hem-tt-sub-name {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+.hem-tt-sub-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  white-space: nowrap;
+}
+.hem-tt-sub-amt {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.hem-tt-sub-pct {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .hem-pie-tooltip {
+    width: min(300px, calc(100vw - 24px));
+    padding: 12px 14px;
+  }
+  .hem-tt-name {
+    font-size: 14px;
+  }
+  .hem-tt-total {
+    font-size: 17.5px;
+  }
+}
