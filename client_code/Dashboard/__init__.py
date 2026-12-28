@@ -1,6 +1,7 @@
 import calendar
 from datetime import date, timedelta
-from anvil.js.window import window
+import anvil.js
+from anvil.js.window import document, window
 import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
@@ -26,6 +27,12 @@ class Dashboard(DashboardTemplate):
     today = date.today()
     self.current_month = date(today.year, today.month, 1)
     self.rows = None
+    self._day_data = []
+    self._tooltip_el = None
+    self._tooltip_bound_el = None
+    self._active_day_idx = None
+    self._scroll_hide_handler = None
+    self._outside_click_handler = None
     self._last_breakpoint = None
     self._resize_timer = None
     self._resize_handler = None
@@ -129,8 +136,242 @@ class Dashboard(DashboardTemplate):
   def _is_mobile(self):
     return self._get_breakpoint() in ("small_mobile", "mobile")
 
+  def _escape_html(self, text):
+    return (
+      str(text)
+      .replace("&", "&amp;")
+      .replace("<", "&lt;")
+      .replace(">", "&gt;")
+      .replace('"', "&quot;")
+      .replace("'", "&#39;")
+    )
+
+  def _ensure_tooltip(self):
+    try:
+      existing = document.getElementById("hem-bar-tooltip")
+      if existing is not None:
+        existing.setAttribute("role", "tooltip")
+        if "hem-bar-tooltip" not in (existing.getAttribute("class") or ""):
+          existing.classList.add("hem-bar-tooltip")
+        self._tooltip_el = existing
+        return existing
+      el = document.createElement("div")
+      el.id = "hem-bar-tooltip"
+      el.setAttribute("class", "hem-bar-tooltip")
+      el.setAttribute("role", "tooltip")
+      document.body.appendChild(el)
+      self._tooltip_el = el
+      return el
+    except Exception:
+      return None
+
+  def _hide_tooltip(self, *_args):
+    try:
+      self._active_day_idx = None
+      if self._tooltip_el is not None:
+        self._tooltip_el.classList.remove("is-visible")
+        self._tooltip_el.style.visibility = "hidden"
+    except Exception:
+      pass
+
+  def _build_tooltip_html(self, entry):
+    date_html = self._escape_html(entry["date_label"])
+    if not entry["has_data"]:
+      return (
+        '<div class="hem-bt-date">%s</div>'
+        '<div class="hem-bt-empty">No expenses</div>' % date_html
+      )
+
+    total_str = format(entry["total"], ",.0f")
+    max_lines = 3 if window.innerWidth < 480 else 5
+    ranked = entry["ranked"]
+
+    rows = []
+    for (name, kind), amt in ranked[:max_lines]:
+      safe_name = self._escape_html(name)
+      is_travel = kind == "Travel"
+      badge_cls = "hem-bt-badge is-travel" if is_travel else "hem-bt-badge is-regular"
+      badge_label = "Travel" if is_travel else "Regular"
+      amt_str = format(amt, ",.0f")
+      rows.append(
+        '<div class="hem-bt-row">'
+        '<span class="hem-bt-name">%s</span>'
+        '<span class="%s">%s</span>'
+        '<span class="hem-bt-amt">Rs. %s</span>'
+        '</div>' % (safe_name, badge_cls, badge_label, amt_str)
+      )
+
+    html = (
+      '<div class="hem-bt-date">%s</div>'
+      '<div class="hem-bt-total">Rs. %s</div>'
+      '<div class="hem-bt-list">%s</div>'
+    ) % (date_html, total_str, "".join(rows))
+
+    remaining = len(ranked) - max_lines
+    if remaining > 0:
+      word = "item" if remaining == 1 else "items"
+      html += (
+        '<div class="hem-bt-divider"></div>'
+        '<div class="hem-bt-more">+%d more %s</div>' % (remaining, word)
+      )
+    return html
+
+  def _position_tooltip_at(self, el, plot_rect, px, py):
+    try:
+      tip_rect = el.getBoundingClientRect()
+      tip_w = tip_rect.width or 320
+      tip_h = tip_rect.height or 120
+      vw = window.innerWidth
+      vh = window.innerHeight
+      pad = 12
+      gap = 16
+
+      if vw < 640:
+        left = (vw - tip_w) / 2
+        if plot_rect.bottom + 10 + tip_h <= vh - pad:
+          top = plot_rect.bottom + 10
+        elif plot_rect.top - tip_h - 10 >= pad:
+          top = plot_rect.top - tip_h - 10
+        else:
+          top = vh - tip_h - pad
+      else:
+        mid_x = plot_rect.left + plot_rect.width / 2
+        if px <= mid_x:
+          left = px + gap
+          if left + tip_w > vw - pad:
+            left = px - tip_w - gap
+        else:
+          left = px - tip_w - gap
+          if left < pad:
+            left = px + gap
+        top = py - tip_h / 2
+
+      if left < pad:
+        left = pad
+      if left + tip_w > vw - pad:
+        left = max(pad, vw - tip_w - pad)
+      if top < pad:
+        top = pad
+      if top + tip_h > vh - pad:
+        top = max(pad, vh - tip_h - pad)
+
+      el.style.left = f"{left:.0f}px"
+      el.style.top = f"{top:.0f}px"
+    except Exception:
+      pass
+
+  def _hit_test_day(self, root_node, px, py):
+    n = len(self._day_data)
+    if n == 0:
+      return None, None
+    try:
+      area = root_node.querySelector(".nsewdrag") or root_node.querySelector(".js-plotly-plot") or root_node
+      rect = area.getBoundingClientRect()
+      if rect.width <= 0 or rect.height <= 0:
+        return None, None
+      if px < rect.left or px > rect.right or py < rect.top or py > rect.bottom:
+        return None, rect
+      ratio = (px - rect.left) / rect.width
+      idx = int(ratio * n)
+      if idx < 0:
+        idx = 0
+      elif idx >= n:
+        idx = n - 1
+      return idx, rect
+    except Exception:
+      return None, None
+
+  def _show_tooltip_for_day(self, idx, rect, px, py):
+    if idx is None or idx < 0 or idx >= len(self._day_data):
+      return
+    el = self._ensure_tooltip()
+    if el is None:
+      return
+    if self._active_day_idx != idx:
+      el.innerHTML = self._build_tooltip_html(self._day_data[idx])
+      self._active_day_idx = idx
+    el.style.visibility = "hidden"
+    el.classList.add("is-visible")
+    self._position_tooltip_at(el, rect, px, py)
+    el.style.visibility = "visible"
+
+  def _bind_tooltip_events(self):
+    try:
+      self._ensure_tooltip()
+      root_node = anvil.js.get_dom_node(self.plot_1)
+      if root_node is None or self._tooltip_bound_el is root_node:
+        return
+      self._tooltip_bound_el = root_node
+
+      def get_xy(ev):
+        px = getattr(ev, "clientX", None)
+        py = getattr(ev, "clientY", None)
+        if px is None or py is None:
+          touches = getattr(ev, "changedTouches", None) or getattr(ev, "touches", None)
+          if touches and len(touches) > 0:
+            px = touches[0].clientX
+            py = touches[0].clientY
+        return px, py
+
+      def on_move(ev):
+        px, py = get_xy(ev)
+        if px is None or py is None:
+          return
+        idx, rect = self._hit_test_day(root_node, px, py)
+        if idx is None:
+          self._hide_tooltip()
+          return
+        self._show_tooltip_for_day(idx, rect, px, py)
+
+      def on_click(ev):
+        px, py = get_xy(ev)
+        if px is None or py is None:
+          return
+        idx, rect = self._hit_test_day(root_node, px, py)
+        if idx is None:
+          self._hide_tooltip()
+          return
+        if self._active_day_idx == idx and self._tooltip_el is not None and self._tooltip_el.classList.contains("is-visible"):
+          self._hide_tooltip()
+          return
+        self._show_tooltip_for_day(idx, rect, px, py)
+
+      def on_leave(_ev=None):
+        self._hide_tooltip()
+
+      root_node.addEventListener("mousemove", on_move)
+      root_node.addEventListener("click", on_click)
+      root_node.addEventListener("mouseleave", on_leave)
+
+      if self._scroll_hide_handler is None:
+        self._scroll_hide_handler = lambda *_a: self._hide_tooltip()
+        prev_scroll = getattr(window, "_hem_bar_scroll_hide", None)
+        if prev_scroll is not None:
+          window.removeEventListener("scroll", prev_scroll, True)
+        window._hem_bar_scroll_hide = self._scroll_hide_handler
+        window.addEventListener("scroll", self._scroll_hide_handler, True)
+
+      if self._outside_click_handler is None:
+        def on_doc_click(ev):
+          try:
+            target = getattr(ev, "target", None)
+            if target is not None and not root_node.contains(target):
+              self._hide_tooltip()
+          except Exception:
+            self._hide_tooltip()
+
+        self._outside_click_handler = on_doc_click
+        prev_click = getattr(window, "_hem_bar_doc_click", None)
+        if prev_click is not None:
+          document.removeEventListener("click", prev_click)
+        window._hem_bar_doc_click = self._outside_click_handler
+        document.addEventListener("click", self._outside_click_handler)
+    except Exception:
+      pass
+
   def draw_chart(self):
     yr, mo = self.current_month.year, self.current_month.month
+    self._hide_tooltip()
     bp = self._get_breakpoint()
     self._last_breakpoint = bp
     mob = bp in ("small_mobile", "mobile")
@@ -166,39 +407,32 @@ class Dashboard(DashboardTemplate):
     top = max(ys) if any(ys) else None
     colors = ["#3b82f6" if v == top else "#26385f" for v in ys]
 
-    # Tooltips (fewer lines on phones so the box fits the screen)
-    max_lines = 3 if mob else 5
-    tips = []
+    # Store structured per-day entries for custom HTML tooltip
+    day_data = []
     for d in days:
-      if d not in totals:
-        tips.append(
-          "<span style='color:#8892a8'>%s</span><br>No expenses"
-          % date(yr, mo, d).strftime("%d/%m/%Y")
-        )
-        continue
-      ranked = sorted(items[d].items(), key=lambda x: -x[1])
-      lines = []
-      for (name, kind), amt in ranked[:max_lines]:
-        # phones: shorter names and tags so the tooltip stays inside the chart
-        shown = name if (not mob or len(name) <= 12) else name[:11] + "…"
-        if kind == "Travel":
-          tag = "<span style='color:#e67e22'>[%s]</span>" % ("T" if mob else "Travel")
-        else:
-          tag = "<span style='color:#7aa7ff'>[%s]</span>" % ("R" if mob else "Regular")
-        lines.append("• %s: Rs.%s %s" % (shown, format(amt, ",.0f"), tag))
-      if len(ranked) > max_lines:
-        lines.append("+%d more" % (len(ranked) - max_lines))
-      tips.append(
-        "<b>Rs.%s</b><br>"
-        "<span style='color:#8892a8'>%s</span><br>"
-        "%s<br>%s"
-        % (
-          format(totals[d], ",.0f"),
-          date(yr, mo, d).strftime("%d/%m/%Y"),
-          "────────" if mob else "──────────────",
-          "<br>".join(lines),
-        )
+      d_obj = date(yr, mo, d)
+      date_label = "%s, %d %s %d" % (
+        calendar.day_abbr[d_obj.weekday()],
+        d,
+        calendar.month_abbr[mo],
+        yr,
       )
+      if d not in totals:
+        day_data.append({
+          "date_label": date_label,
+          "has_data": False,
+          "total": 0,
+          "ranked": [],
+        })
+      else:
+        ranked = sorted(items[d].items(), key=lambda x: -x[1])
+        day_data.append({
+          "date_label": date_label,
+          "has_data": True,
+          "total": totals[d],
+          "ranked": ranked,
+        })
+    self._day_data = day_data
 
     self.month_label.text = self.current_month.strftime("%B %Y")
     self._update_nav_buttons()
@@ -208,8 +442,7 @@ class Dashboard(DashboardTemplate):
         x=xs,
         y=ys,
         marker=dict(color=colors),
-        hovertext=tips,
-        hovertemplate="%{hovertext}<extra></extra>",
+        hoverinfo="none",
       )
     ]
 
@@ -288,19 +521,24 @@ class Dashboard(DashboardTemplate):
       self.plot_1.redraw()  # re-measure once the layout has settled
     except Exception:
       pass
+    self._bind_tooltip_events()
 
   @handle("outlined_button_1", "click")
   def outlined_button_1_click(self, **event_args):
+    self._hide_tooltip()
     open_form("Add_expenses")
 
   @handle("outlined_button_2", "click")
   def outlined_button_2_click(self, **event_args):
+    self._hide_tooltip()
     open_form("Daily_expenses")
 
   @handle("outlined_button_3", "click")
   def outlined_button_3_click(self, **event_args):
+    self._hide_tooltip()
     open_form("Monthly_expenses")
 
   @handle("outlined_button_4", "click")
   def outlined_button_4_click(self, **event_args):
+    self._hide_tooltip()
     open_form("Statictis")
