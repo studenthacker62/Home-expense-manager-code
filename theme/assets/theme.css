@@ -3411,3 +3411,228 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   margin: 0 !important;
   padding: 0 !important;
 }
+
+/* =====================================================================
+   MONTHLY EXPENSES  -  Minimal Bordered Rows
+   Strictly scoped so Dashboard, Add_expenses, Daily_expenses and
+   Statictis remain completely unchanged.
+   ===================================================================== */
+
+/* Match Daily Expenses centered container width and spacing */
+.anvil-role-stack:has(.anvil-role-monthly-row) {
+  max-width: 760px;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.anvil-role-stack:has(.anvil-role-monthly-row) > .anvil-panel-section > .anvil-panel-section-container,
+.anvil-role-stack:has(.anvil-role-monthly-row) > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.anvil-role-stack:has(.anvil-role-monthly-row) > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row > .anvil-panel-col {
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+  float: none !important;
+}
+
+/* Remove outer redundant card wrapper around RepeatingPanel */
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-role-card:has(.anvil-repeating-panel) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-role-card:has(.anvil-repeating-panel) > .anvil-panel-section > .anvil-panel-section-container,
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-role-card:has(.anvil-repeating-panel) > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-role-card:has(.anvil-repeating-panel) > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row > .anvil-panel-col {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  float: none !important;
+}
+
+/* Collapse ItemTemplate2 outer panel spacing & hidden legacy row */
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-repeating-panel .column-panel:has(.anvil-role-monthly-row) > .anvil-panel-section > .anvil-panel-section-container,
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-repeating-panel .column-panel:has(.anvil-role-monthly-row) > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-repeating-panel .column-panel:has(.anvil-role-monthly-row) > .anvil-panel-section > .anvil-panel-section-container > .anvil-panel-section-gutter > .anvil-panel-row > .anvil-panel-col {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  float: none !important;
+}
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-panel-row:has(> .anvil-panel-col > .anvil-role-info-card .anvil-role-item-total) {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-panel-row::before,
+.anvil-role-stack:has(.anvil-role-monthly-row) .anvil-panel-row::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Individual Monthly Bordered Row (consistent with Daily Expenses cards) */
+.anvil-role-monthly-row {
+  display: block !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  padding: 16px 20px !important;
+  margin: 0 0 12px 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.15s ease;
+}
+@media (hover: hover) {
+  .anvil-role-monthly-row:hover {
+    border-color: var(--border-2) !important;
+  }
+}
+.anvil-role-monthly-row > .flow-panel-gutter {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 16px !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+.anvil-role-monthly-row .flow-panel-item {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+}
+
+/* Left column: Month/Year + secondary label */
+.anvil-role-monthly-left {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+.anvil-role-monthly-left .anvil-panel-section-container,
+.anvil-role-monthly-left .anvil-panel-section-gutter {
+  margin: 0 !important;
+  width: 100% !important;
+}
+.anvil-role-monthly-left .anvil-panel-col {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  float: none !important;
+}
+.anvil-role-monthly-name,
+.anvil-role-monthly-name .label-text {
+  color: var(--text) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em;
+  text-align: left !important;
+  padding: 0 !important;
+  margin: 0 0 2px 0 !important;
+  overflow-wrap: break-word;
+}
+.anvil-role-monthly-sub,
+.anvil-role-monthly-sub .label-text {
+  color: var(--muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Right column: prominent right-aligned spending total */
+.anvil-role-monthly-amount,
+.anvil-role-monthly-amount .label-text {
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em;
+  text-align: right !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .anvil-role-stack:has(.anvil-role-monthly-row) {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .anvil-role-monthly-row {
+    padding: 14px 16px !important;
+    margin-bottom: 10px !important;
+  }
+  .anvil-role-monthly-row > .flow-panel-gutter {
+    column-gap: 12px !important;
+  }
+  .anvil-role-monthly-name,
+  .anvil-role-monthly-name .label-text {
+    font-size: 15px !important;
+  }
+  .anvil-role-monthly-sub,
+  .anvil-role-monthly-sub .label-text {
+    font-size: 12px !important;
+  }
+  .anvil-role-monthly-amount,
+  .anvil-role-monthly-amount .label-text {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .anvil-role-stack:has(.anvil-role-monthly-row) {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .anvil-role-monthly-row {
+    padding: 13px 14px !important;
+  }
+  .anvil-role-monthly-row > .flow-panel-gutter {
+    column-gap: 10px !important;
+  }
+  .anvil-role-monthly-name,
+  .anvil-role-monthly-name .label-text {
+    font-size: 14px !important;
+  }
+  .anvil-role-monthly-sub,
+  .anvil-role-monthly-sub .label-text {
+    font-size: 11.5px !important;
+  }
+  .anvil-role-monthly-amount,
+  .anvil-role-monthly-amount .label-text {
+    font-size: 16.5px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .anvil-role-stack:has(.anvil-role-monthly-row) {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .anvil-role-monthly-row {
+    padding: 18px 22px !important;
+    margin-bottom: 14px !important;
+  }
+}
