@@ -31,6 +31,10 @@ class Dashboard(DashboardTemplate):
     self._tooltip_el = None
     self._tooltip_bound_el = None
     self._active_day_idx = None
+    self._tooltip_pinned = False
+    self._last_touch_ts = 0
+    self._touch_start_xy = None
+    self._touch_moved = False
     self._scroll_hide_handler = None
     self._outside_click_handler = None
     self._last_breakpoint = None
@@ -168,19 +172,29 @@ class Dashboard(DashboardTemplate):
   def _hide_tooltip(self, *_args):
     try:
       self._active_day_idx = None
+      self._tooltip_pinned = False
       if self._tooltip_el is not None:
         self._tooltip_el.classList.remove("is-visible")
+        self._tooltip_el.classList.remove("is-pinned")
         self._tooltip_el.style.visibility = "hidden"
     except Exception:
       pass
 
-  def _build_tooltip_html(self, entry):
+  def _build_tooltip_html(self, entry, pinned=False):
     date_html = self._escape_html(entry["date_label"])
+    close_btn = (
+      '<button type="button" class="hem-bt-close" aria-label="Close tooltip">&times;</button>'
+      if pinned
+      else ""
+    )
+    header_html = (
+      '<div class="hem-bt-header">'
+      '<div class="hem-bt-date">%s</div>'
+      '%s'
+      '</div>' % (date_html, close_btn)
+    )
     if not entry["has_data"]:
-      return (
-        '<div class="hem-bt-date">%s</div>'
-        '<div class="hem-bt-empty">No expenses</div>' % date_html
-      )
+      return header_html + '<div class="hem-bt-empty">No expenses</div>'
 
     total_str = format(entry["total"], ",.0f")
     max_lines = 3 if window.innerWidth < 480 else 5
@@ -202,10 +216,10 @@ class Dashboard(DashboardTemplate):
       )
 
     html = (
-      '<div class="hem-bt-date">%s</div>'
+      '%s'
       '<div class="hem-bt-total">Rs. %s</div>'
       '<div class="hem-bt-list">%s</div>'
-    ) % (date_html, total_str, "".join(rows))
+    ) % (header_html, total_str, "".join(rows))
 
     remaining = len(ranked) - max_lines
     if remaining > 0:
@@ -281,27 +295,52 @@ class Dashboard(DashboardTemplate):
     except Exception:
       return None, None
 
-  def _show_tooltip_for_day(self, idx, rect, px, py):
+  def _show_tooltip_for_day(self, idx, rect, px, py, pinned=False):
     if idx is None or idx < 0 or idx >= len(self._day_data):
       return
     el = self._ensure_tooltip()
     if el is None:
       return
-    if self._active_day_idx != idx:
-      el.innerHTML = self._build_tooltip_html(self._day_data[idx])
+    if self._active_day_idx != idx or self._tooltip_pinned != pinned:
+      el.innerHTML = self._build_tooltip_html(self._day_data[idx], pinned=pinned)
       self._active_day_idx = idx
+      self._tooltip_pinned = pinned
+    if pinned:
+      el.classList.add("is-pinned")
+    else:
+      el.classList.remove("is-pinned")
     el.style.visibility = "hidden"
     el.classList.add("is-visible")
     self._position_tooltip_at(el, rect, px, py)
     el.style.visibility = "visible"
 
+  def _now_ms(self):
+    try:
+      return window.Date.now()
+    except Exception:
+      return 0
+
   def _bind_tooltip_events(self):
     try:
-      self._ensure_tooltip()
+      el = self._ensure_tooltip()
       root_node = anvil.js.get_dom_node(self.plot_1)
       if root_node is None or self._tooltip_bound_el is root_node:
         return
       self._tooltip_bound_el = root_node
+
+      # Delegate close button clicks/taps on the tooltip element itself
+      if el is not None and not getattr(el, "_hem_close_bound", False):
+        def on_tip_click(ev):
+          try:
+            target = getattr(ev, "target", None)
+            if target is not None and hasattr(target, "closest") and target.closest(".hem-bt-close"):
+              ev.stopPropagation()
+              self._hide_tooltip()
+          except Exception:
+            self._hide_tooltip()
+
+        el._hem_close_bound = True
+        el.addEventListener("click", on_tip_click)
 
       def get_xy(ev):
         px = getattr(ev, "clientX", None)
@@ -313,7 +352,7 @@ class Dashboard(DashboardTemplate):
             py = touches[0].clientY
         return px, py
 
-      def on_move(ev):
+      def handle_tap(ev, is_touch=False):
         px, py = get_xy(ev)
         if px is None or py is None:
           return
@@ -321,30 +360,95 @@ class Dashboard(DashboardTemplate):
         if idx is None:
           self._hide_tooltip()
           return
-        self._show_tooltip_for_day(idx, rect, px, py)
+        if is_touch:
+          try:
+            ev.preventDefault()
+          except Exception:
+            pass
+        if (
+          self._tooltip_pinned
+          and self._active_day_idx == idx
+          and self._tooltip_el is not None
+          and self._tooltip_el.classList.contains("is-visible")
+        ):
+          self._hide_tooltip()
+          return
+        self._show_tooltip_for_day(idx, rect, px, py, pinned=True)
+
+      def on_move(ev):
+        # Ignore synthetic mousemove fired after touch gestures
+        if self._now_ms() - self._last_touch_ts < 700:
+          return
+        # Keep tapped tooltip pinned until dismissed
+        if self._tooltip_pinned:
+          return
+        px, py = get_xy(ev)
+        if px is None or py is None:
+          return
+        idx, rect = self._hit_test_day(root_node, px, py)
+        if idx is None:
+          self._hide_tooltip()
+          return
+        self._show_tooltip_for_day(idx, rect, px, py, pinned=False)
+
+      def on_touch_start(ev):
+        self._last_touch_ts = self._now_ms()
+        self._touch_moved = False
+        px, py = get_xy(ev)
+        self._touch_start_xy = (px, py) if (px is not None and py is not None) else None
+
+      def on_touch_move(ev):
+        self._last_touch_ts = self._now_ms()
+        if self._touch_start_xy is None:
+          return
+        px, py = get_xy(ev)
+        if px is None or py is None:
+          return
+        sx, sy = self._touch_start_xy
+        if abs(px - sx) > 10 or abs(py - sy) > 10:
+          self._touch_moved = True
+
+      def on_touch_end(ev):
+        self._last_touch_ts = self._now_ms()
+        moved = self._touch_moved
+        self._touch_start_xy = None
+        self._touch_moved = False
+        if moved:
+          return
+        handle_tap(ev, is_touch=True)
 
       def on_click(ev):
-        px, py = get_xy(ev)
-        if px is None or py is None:
+        # Skip synthetic click following a real touchend
+        if self._now_ms() - self._last_touch_ts < 700:
           return
-        idx, rect = self._hit_test_day(root_node, px, py)
-        if idx is None:
-          self._hide_tooltip()
-          return
-        if self._active_day_idx == idx and self._tooltip_el is not None and self._tooltip_el.classList.contains("is-visible"):
-          self._hide_tooltip()
-          return
-        self._show_tooltip_for_day(idx, rect, px, py)
+        is_narrow = False
+        try:
+          is_narrow = window.innerWidth < 768
+        except Exception:
+          pass
+        handle_tap(ev, is_touch=is_narrow)
 
       def on_leave(_ev=None):
+        if self._now_ms() - self._last_touch_ts < 700:
+          return
+        if self._tooltip_pinned:
+          return
         self._hide_tooltip()
 
       root_node.addEventListener("mousemove", on_move)
+      root_node.addEventListener("touchstart", on_touch_start)
+      root_node.addEventListener("touchmove", on_touch_move)
+      root_node.addEventListener("touchend", on_touch_end)
       root_node.addEventListener("click", on_click)
       root_node.addEventListener("mouseleave", on_leave)
 
       if self._scroll_hide_handler is None:
-        self._scroll_hide_handler = lambda *_a: self._hide_tooltip()
+        def on_scroll(*_a):
+          # Keep pinned touch tooltip visible while user reads/scrolls
+          if not self._tooltip_pinned:
+            self._hide_tooltip()
+
+        self._scroll_hide_handler = on_scroll
         prev_scroll = getattr(window, "_hem_bar_scroll_hide", None)
         if prev_scroll is not None:
           window.removeEventListener("scroll", prev_scroll, True)
@@ -355,8 +459,13 @@ class Dashboard(DashboardTemplate):
         def on_doc_click(ev):
           try:
             target = getattr(ev, "target", None)
-            if target is not None and not root_node.contains(target):
-              self._hide_tooltip()
+            if target is None:
+              return
+            if root_node.contains(target):
+              return
+            if self._tooltip_el is not None and self._tooltip_el.contains(target):
+              return
+            self._hide_tooltip()
           except Exception:
             self._hide_tooltip()
 
@@ -478,6 +587,7 @@ class Dashboard(DashboardTemplate):
       "barcornerradius": 6 if small_mob else 8,
       "bargap": 0.28 if mob else 0.35,
       "hovermode": "x",  # hover anywhere in the day's column
+      "dragmode": False,
       "showlegend": False,
       "plot_bgcolor": "rgba(0,0,0,0)",
       "paper_bgcolor": "rgba(0,0,0,0)",
@@ -516,7 +626,12 @@ class Dashboard(DashboardTemplate):
       },
     }
 
-    self.plot_1.config = {"responsive": True, "displayModeBar": False}
+    self.plot_1.config = {
+      "responsive": True,
+      "displayModeBar": False,
+      "scrollZoom": False,
+      "doubleClick": False,
+    }
     try:
       self.plot_1.redraw()  # re-measure once the layout has settled
     except Exception:
