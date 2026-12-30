@@ -216,14 +216,14 @@ class Statictis(StatictisTemplate):
 
       cx = rect.left + rect.width / 2
       cy = rect.top + rect.height / 2
-      # Axis range is [-1.15, 1.15] with scaleanchor='x', ring sits at unit radius 1.0
-      ring_r = min(rect.width, rect.height) / 2.3
+      # Axis range is [-1.22, 1.22] with scaleanchor='x', ring sits at unit radius 1.0
+      ring_r = min(rect.width, rect.height) / 2.44
       dx = px - cx
       dy = py - cy
       dist = math.sqrt(dx * dx + dy * dy)
 
       # Slightly wider radial hit band for fingers on touchscreens
-      band = 36 if touch else 26
+      band = 38 if touch else 30
       if abs(dist - ring_r) > band:
         return None, rect
 
@@ -495,10 +495,17 @@ class Statictis(StatictisTemplate):
     tablet = bp == "tablet"
 
     chart_height = 280 if small_mob else (320 if mob else (380 if tablet else 420))
-    line_width = 10 if small_mob else (12 if mob else 14)
-    title_font = 12 if small_mob else (13 if mob else 15)
-    amount_font = 18 if small_mob else (21 if mob else 26)
-    pad_margin = 10 if small_mob else (14 if mob else 20)
+    n_items = len(data)
+    if n_items <= 8:
+      line_width = 18 if small_mob else (22 if mob else (25 if tablet else 28))
+    elif n_items <= 12:
+      line_width = 16 if small_mob else (19 if mob else (22 if tablet else 24))
+    else:
+      line_width = 14 if small_mob else (17 if mob else (19 if tablet else 21))
+    title_font = 10 if small_mob else (11 if mob else (12 if tablet else 13))
+    amount_font = 19 if small_mob else (22 if mob else (26 if tablet else 30))
+    pad_margin = 10 if small_mob else (14 if mob else (16 if tablet else 20))
+    axis_limit = 1.22
 
     try:
       self.plot_1.height = chart_height
@@ -511,18 +518,20 @@ class Statictis(StatictisTemplate):
     items = sorted(data, key=lambda x: -x["amount"])
     self._pie_items = items
 
-    # Bright neon accents stay distinct against the dark chart background.
+    # Vibrant, evenly saturated palette matching the reference doughnut
     palette = [
-      "#00e5ff",  # electric cyan
-      "#a64dff",  # neon violet
-      "#ff3dac",  # hot pink
-      "#b8ff00",  # acid green
-      "#ff9d00",  # neon amber
-      "#00ffa3",  # mint green
-      "#ff4d5e",  # neon coral
-      "#536dff",  # electric indigo
-      "#f500ff",  # neon magenta
-      "#ffe600",  # bright yellow
+      "#06C8DB",  # cyan / turquoise
+      "#9B6BFF",  # bright purple
+      "#14C882",  # emerald green / teal
+      "#FF4D6D",  # vivid coral pink
+      "#FFB014",  # amber orange / gold
+      "#22A7F5",  # bright sky blue
+      "#14B8A6",  # bright teal
+      "#F045A8",  # vibrant rose magenta
+      "#5B7BFF",  # electric royal blue
+      "#3FD05E",  # vivid lime green
+      "#FF7A2F",  # warm bright tangerine
+      "#C75CFF",  # vivid orchid purple
     ]
     colors = [palette[i % len(palette)] for i in range(len(items))]
 
@@ -530,17 +539,37 @@ class Statictis(StatictisTemplate):
     weights = [max(it["amount"], 0.03 * total) for it in items]
     wsum = sum(weights)
 
-    # One rounded arc per item (store exact clockwise angular spans for instant hit-testing)
-    traces, arcs, start = [], [], 90
+    # Compute rounded-cap angular half-extent so gaps stay small and consistent
+    est_inner = max(160, chart_height - 2 * pad_margin)
+    est_ring_r = est_inner / (2 * axis_limit)
+    cap_deg = math.degrees((line_width / 2.0) / est_ring_r)
+    gap_deg = math.degrees(3.5 / est_ring_r)
+    desired_pad = cap_deg + gap_deg / 2.0
+
+    # Subtle dark outer/inner track framing the thick rounded segments
+    track_angles = [math.radians(k * 2) for k in range(181)]
+    traces = [
+      go.Scatter(
+        x=[math.cos(a) for a in track_angles],
+        y=[math.sin(a) for a in track_angles],
+        mode="lines",
+        line=dict(color="#151f33", width=line_width + 4),
+        hoverinfo="none",
+      )
+    ]
+
+    # One thick rounded arc per item (store exact clockwise angular spans for hit-testing)
+    arcs, start = [], 90
     for i, (item, w) in enumerate(zip(items, weights)):
       span = 360 * w / wsum
       cw_start = 90.0 - start
       cw_end = cw_start + span
       arcs.append((cw_start, cw_end))
-      pad = min(4, span / 3)
-      n = int(span * 2) + 2
+      pad = min(desired_pad, max(0.6, span * 0.44))
+      draw_span = max(0.4, span - 2 * pad)
+      n = max(4, int(draw_span * 2) + 2)
       angles = [
-        math.radians(start - pad - (span - 2 * pad) * k / (n - 1)) for k in range(n)
+        math.radians(start - pad - draw_span * k / (n - 1)) for k in range(n)
       ]
       start -= span
       traces.append(
@@ -563,31 +592,31 @@ class Statictis(StatictisTemplate):
       "paper_bgcolor": "rgba(0,0,0,0)",
       "plot_bgcolor": "rgba(0,0,0,0)",
       "margin": {"t": pad_margin, "b": pad_margin, "l": pad_margin, "r": pad_margin},
-      "xaxis": {"visible": False, "range": [-1.15, 1.15], "fixedrange": True},
+      "xaxis": {"visible": False, "range": [-axis_limit, axis_limit], "fixedrange": True},
       "yaxis": {
         "visible": False,
-        "range": [-1.15, 1.15],
+        "range": [-axis_limit, axis_limit],
         "scaleanchor": "x",
         "fixedrange": True,
       },
       "annotations": [
         {
-          "text": "Total Expenses",
+          "text": "<b>TOTAL EXPENSES</b>",
           "showarrow": False,
           "x": 0.5,
-          "y": 0.57,
+          "y": 0.565,
           "xref": "paper",
           "yref": "paper",
-          "font": {"size": title_font, "color": "#8892a8"},
+          "font": {"size": title_font, "color": "#8e9bb3"},
         },
         {
           "text": "<b>Rs %s</b>" % format(total, ",.0f"),
           "showarrow": False,
           "x": 0.5,
-          "y": 0.46,
+          "y": 0.455,
           "xref": "paper",
           "yref": "paper",
-          "font": {"size": amount_font, "color": "#e8ecf5"},
+          "font": {"size": amount_font, "color": "#ffffff"},
         },
       ],
       "hoverlabel": {
