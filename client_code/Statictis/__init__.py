@@ -40,6 +40,10 @@ class Statictis(StatictisTemplate):
     self._tooltip_el = None
     self._tooltip_bound_el = None
     self._active_arc_idx = None
+    self._tooltip_pinned = False
+    self._last_touch_ts = 0
+    self._touch_start_xy = None
+    self._touch_moved = False
     self._scroll_hide_handler = None
     self._outside_click_handler = None
     self._last_breakpoint = None
@@ -84,24 +88,35 @@ class Statictis(StatictisTemplate):
   def _hide_tooltip(self, *_args):
     try:
       self._active_arc_idx = None
+      self._tooltip_pinned = False
       if self._tooltip_el is not None:
         self._tooltip_el.classList.remove("is-visible")
+        self._tooltip_el.classList.remove("is-pinned")
         self._tooltip_el.style.visibility = "hidden"
     except Exception:
       pass
 
-  def _build_tooltip_html(self, item):
+  def _build_tooltip_html(self, item, pinned=False):
     name = self._escape_html(item["thing"])
     amount = format(item["amount"], ",.0f")
     percent = "%.2f%%" % item["percent"]
 
+    close_btn = (
+      '<button type="button" class="hem-tt-close" aria-label="Close tooltip">&times;</button>'
+      if pinned
+      else ""
+    )
+
     html = (
       '<div class="hem-tt-header">'
       '<span class="hem-tt-name">%s</span>'
+      '<div class="hem-tt-header-right">'
       '<span class="hem-tt-pct">%s</span>'
+      '%s'
+      '</div>'
       '</div>'
       '<div class="hem-tt-total">Rs. %s</div>'
-    ) % (name, percent, amount)
+    ) % (name, percent, close_btn, amount)
 
     details = item.get("details")
     if details:
@@ -189,7 +204,7 @@ class Statictis(StatictisTemplate):
     except Exception:
       pass
 
-  def _hit_test_arc(self, root_node, px, py):
+  def _hit_test_arc(self, root_node, px, py, touch=False):
     """Map viewport (px, py) to a donut arc index using exact ring geometry."""
     if not self._pie_arcs:
       return None, None
@@ -207,8 +222,9 @@ class Statictis(StatictisTemplate):
       dy = py - cy
       dist = math.sqrt(dx * dx + dy * dy)
 
-      # Generous radial hit band around the stroke so hovering/tapping thin arcs feels effortless
-      if abs(dist - ring_r) > 26:
+      # Slightly wider radial hit band for fingers on touchscreens
+      band = 36 if touch else 26
+      if abs(dist - ring_r) > band:
         return None, rect
 
       # Arcs start at 12 o'clock (90 deg math) and progress clockwise
@@ -222,27 +238,52 @@ class Statictis(StatictisTemplate):
     except Exception:
       return None, None
 
-  def _show_tooltip_for_idx(self, idx, rect, px, py):
+  def _show_tooltip_for_idx(self, idx, rect, px, py, pinned=False):
     if idx is None or idx < 0 or idx >= len(self._pie_items):
       return
     el = self._ensure_tooltip()
     if el is None:
       return
-    if self._active_arc_idx != idx:
-      el.innerHTML = self._build_tooltip_html(self._pie_items[idx])
+    if self._active_arc_idx != idx or self._tooltip_pinned != pinned:
+      el.innerHTML = self._build_tooltip_html(self._pie_items[idx], pinned=pinned)
       self._active_arc_idx = idx
+      self._tooltip_pinned = pinned
+    if pinned:
+      el.classList.add("is-pinned")
+    else:
+      el.classList.remove("is-pinned")
     el.style.visibility = "hidden"
     el.classList.add("is-visible")
     self._position_tooltip_at(el, rect, px, py)
     el.style.visibility = "visible"
 
+  def _now_ms(self):
+    try:
+      return window.Date.now()
+    except Exception:
+      return 0
+
   def _bind_tooltip_events(self):
     try:
-      self._ensure_tooltip()
+      el = self._ensure_tooltip()
       root_node = anvil.js.get_dom_node(self.plot_1)
       if root_node is None or self._tooltip_bound_el is root_node:
         return
       self._tooltip_bound_el = root_node
+
+      # Delegate close button clicks/taps on the tooltip element itself
+      if el is not None and not getattr(el, "_hem_close_bound", False):
+        def on_tip_click(ev):
+          try:
+            target = getattr(ev, "target", None)
+            if target is not None and hasattr(target, "closest") and target.closest(".hem-tt-close"):
+              ev.stopPropagation()
+              self._hide_tooltip()
+          except Exception:
+            self._hide_tooltip()
+
+        el._hem_close_bound = True
+        el.addEventListener("click", on_tip_click)
 
       def get_xy(ev):
         px = getattr(ev, "clientX", None)
@@ -254,38 +295,108 @@ class Statictis(StatictisTemplate):
             py = touches[0].clientY
         return px, py
 
-      def on_move(ev):
+      def handle_tap(ev, is_touch=False):
         px, py = get_xy(ev)
         if px is None or py is None:
           return
-        idx, rect = self._hit_test_arc(root_node, px, py)
+        idx, rect = self._hit_test_arc(root_node, px, py, touch=is_touch)
         if idx is None:
           self._hide_tooltip()
           return
-        self._show_tooltip_for_idx(idx, rect, px, py)
+        if is_touch:
+          try:
+            ev.preventDefault()
+          except Exception:
+            pass
+        # Toggle off if tapping the exact same already-pinned slice
+        if (
+          self._tooltip_pinned
+          and self._active_arc_idx == idx
+          and self._tooltip_el is not None
+          and self._tooltip_el.classList.contains("is-visible")
+        ):
+          self._hide_tooltip()
+          return
+        self._show_tooltip_for_idx(idx, rect, px, py, pinned=True)
+
+      def on_move(ev):
+        # Ignore synthetic mousemove fired after touch gestures
+        if self._now_ms() - self._last_touch_ts < 700:
+          return
+        # Keep mobile-tapped tooltip pinned until explicitly dismissed
+        if self._tooltip_pinned:
+          return
+        px, py = get_xy(ev)
+        if px is None or py is None:
+          return
+        idx, rect = self._hit_test_arc(root_node, px, py, touch=False)
+        if idx is None:
+          self._hide_tooltip()
+          return
+        self._show_tooltip_for_idx(idx, rect, px, py, pinned=False)
+
+      def on_touch_start(ev):
+        self._last_touch_ts = self._now_ms()
+        self._touch_moved = False
+        px, py = get_xy(ev)
+        self._touch_start_xy = (px, py) if (px is not None and py is not None) else None
+
+      def on_touch_move(ev):
+        self._last_touch_ts = self._now_ms()
+        if self._touch_start_xy is None:
+          return
+        px, py = get_xy(ev)
+        if px is None or py is None:
+          return
+        sx, sy = self._touch_start_xy
+        if abs(px - sx) > 10 or abs(py - sy) > 10:
+          self._touch_moved = True
+
+      def on_touch_end(ev):
+        self._last_touch_ts = self._now_ms()
+        moved = self._touch_moved
+        self._touch_start_xy = None
+        self._touch_moved = False
+        if moved:
+          return
+        handle_tap(ev, is_touch=True)
 
       def on_click(ev):
-        px, py = get_xy(ev)
-        if px is None or py is None:
+        # Skip synthetic click following a real touchend
+        if self._now_ms() - self._last_touch_ts < 700:
           return
-        idx, rect = self._hit_test_arc(root_node, px, py)
-        if idx is None:
-          self._hide_tooltip()
-          return
-        if self._active_arc_idx == idx and self._tooltip_el is not None and self._tooltip_el.classList.contains("is-visible"):
-          self._hide_tooltip()
-          return
-        self._show_tooltip_for_idx(idx, rect, px, py)
+        # Only pin via click on touch-sized / coarse-pointer viewports; preserve desktop hover
+        is_narrow = False
+        try:
+          is_narrow = window.innerWidth < 768
+        except Exception:
+          pass
+        if is_narrow:
+          handle_tap(ev, is_touch=True)
+        else:
+          handle_tap(ev, is_touch=False)
 
       def on_leave(_ev=None):
+        if self._now_ms() - self._last_touch_ts < 700:
+          return
+        if self._tooltip_pinned:
+          return
         self._hide_tooltip()
 
       root_node.addEventListener("mousemove", on_move)
+      root_node.addEventListener("touchstart", on_touch_start)
+      root_node.addEventListener("touchmove", on_touch_move)
+      root_node.addEventListener("touchend", on_touch_end)
       root_node.addEventListener("click", on_click)
       root_node.addEventListener("mouseleave", on_leave)
 
       if self._scroll_hide_handler is None:
-        self._scroll_hide_handler = lambda *_a: self._hide_tooltip()
+        def on_scroll(*_a):
+          # Keep pinned touch tooltips visible while user reads/scrolls
+          if not self._tooltip_pinned:
+            self._hide_tooltip()
+
+        self._scroll_hide_handler = on_scroll
         prev_scroll = getattr(window, "_hem_pie_scroll_hide", None)
         if prev_scroll is not None:
           window.removeEventListener("scroll", prev_scroll, True)
@@ -296,8 +407,13 @@ class Statictis(StatictisTemplate):
         def on_doc_click(ev):
           try:
             target = getattr(ev, "target", None)
-            if target is not None and not root_node.contains(target):
-              self._hide_tooltip()
+            if target is None:
+              return
+            if root_node.contains(target):
+              return
+            if self._tooltip_el is not None and self._tooltip_el.contains(target):
+              return
+            self._hide_tooltip()
           except Exception:
             self._hide_tooltip()
 
@@ -443,6 +559,7 @@ class Statictis(StatictisTemplate):
       "autosize": True,
       "height": chart_height,
       "showlegend": False,
+      "dragmode": False,
       "paper_bgcolor": "rgba(0,0,0,0)",
       "plot_bgcolor": "rgba(0,0,0,0)",
       "margin": {"t": pad_margin, "b": pad_margin, "l": pad_margin, "r": pad_margin},
@@ -483,7 +600,12 @@ class Statictis(StatictisTemplate):
         },
       },
     }
-    self.plot_1.config = {"responsive": True, "displayModeBar": False}
+    self.plot_1.config = {
+      "responsive": True,
+      "displayModeBar": False,
+      "scrollZoom": False,
+      "doubleClick": False,
+    }
     try:
       self.plot_1.redraw()
     except Exception:

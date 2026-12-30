@@ -3646,6 +3646,13 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   display: none !important;
 }
 
+/* Prevent double-tap zoom / unwanted gesture capture on the Statistics donut chart */
+.anvil-role-stack:has(.anvil-role-info-key) .anvil-role-chart-card .js-plotly-plot,
+.anvil-role-stack:has(.anvil-role-info-key) .anvil-role-chart-card .nsewdrag {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .hem-pie-tooltip {
   position: fixed;
   top: 0;
@@ -3653,6 +3660,10 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   z-index: 1100;
   width: 288px;
   max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
   background: var(--card);
   border: 1px solid var(--border-2);
@@ -3671,12 +3682,49 @@ div.plot-container.plotly svg.main-svg { border: none !important; border-radius:
   opacity: 1;
   transform: translateY(0);
 }
+.hem-pie-tooltip.is-pinned {
+  pointer-events: auto;
+}
 
 .hem-tt-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+.hem-tt-header-right {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hem-tt-close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hem-tt-close::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.hem-tt-close:active,
+.hem-tt-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
 }
 .hem-tt-name {
   font-size: 15px;
