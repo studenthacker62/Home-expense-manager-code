@@ -4093,80 +4093,7 @@ html:has(.anvil-role-ae-page) {
   min-height: 100vh;
 }
 
-/* Compact header aligned cleanly with the page content */
-.structure:has(.anvil-role-ae-page) > .app-bar {
-  background: #090D1B !important;
-  border-bottom: none !important;
-  box-shadow: none !important;
-  min-height: 60px !important;
-  height: 60px !important;
-  padding: 10px max(24px, calc((100% - 912px) / 2)) 6px !important;
-  gap: 12px !important;
-  align-items: center !important;
-}
-.structure:has(.anvil-role-ae-page) > .app-bar.scrolled {
-  background: #090D1B !important;
-  box-shadow: none !important;
-  border-bottom: 1px solid #172038 !important;
-}
-.structure:has(.anvil-role-ae-page) > .app-bar > .sidebar-toggle,
-.structure:has(.anvil-role-ae-page) > .app-bar > .top-left-btn {
-  display: none !important;
-}
-.structure:has(.anvil-role-ae-page) > .app-bar > .title {
-  margin: 0 !important;
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-}
-.structure:has(.anvil-role-ae-page) > .app-bar > .title .anvil-role-ae-header-title,
-.structure:has(.anvil-role-ae-page) > .app-bar > .title .anvil-role-ae-header-title .label-text {
-  color: #FFFFFF !important;
-  font-size: 22px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.02em !important;
-  line-height: 1.2 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-/* Simple blue Back button in header */
-.structure:has(.anvil-role-ae-page) .app-bar-nav .anvil-role-ae-back-btn .btn,
-.structure:has(.anvil-role-ae-page) .app-bar-nav button.anvil-role-ae-back-btn {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: #5C96FF !important;
-  font-size: 15px !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  min-height: 36px !important;
-  height: 36px !important;
-  padding: 6px 4px !important;
-  margin: 0 !important;
-  border-radius: 8px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  text-transform: none !important;
-  white-space: nowrap !important;
-}
-.structure:has(.anvil-role-ae-page) .app-bar-nav .anvil-role-ae-back-btn .btn .anvil-component-icon,
-.structure:has(.anvil-role-ae-page) .app-bar-nav button.anvil-role-ae-back-btn .anvil-component-icon {
-  margin-right: 0 !important;
-  color: #5C96FF !important;
-  font-size: 13px !important;
-  width: auto !important;
-}
-@media (hover: hover) {
-  .structure:has(.anvil-role-ae-page) .app-bar-nav .anvil-role-ae-back-btn .btn:hover,
-  .structure:has(.anvil-role-ae-page) .app-bar-nav button.anvil-role-ae-back-btn:hover {
-    background: rgba(40, 100, 240, 0.1) !important;
-    color: #82B0FF !important;
-  }
-}
-
-/* Main content wrapper */
+/* Main content wrapper (header inherits the exact shared .app-bar style) */
 .structure:has(.anvil-role-ae-page) .content {
   background: #090D1B !important;
 }
@@ -4175,7 +4102,7 @@ html:has(.anvil-role-ae-page) {
   width: 100% !important;
   max-width: 960px !important;
   margin: 0 auto !important;
-  padding: 6px 24px 36px !important;
+  padding: 20px 24px 36px !important;
   box-sizing: border-box !important;
   background: transparent !important;
 }
@@ -4574,18 +4501,9 @@ button.anvil-role-ae-submit-btn:focus,
 
 /* Mobile responsiveness (no horizontal scroll, balanced sizing) */
 @media (max-width: 767px) {
-  .structure:has(.anvil-role-ae-page) > .app-bar {
-    min-height: 54px !important;
-    height: 54px !important;
-    padding: 8px 16px 4px !important;
-  }
-  .structure:has(.anvil-role-ae-page) > .app-bar > .title .anvil-role-ae-header-title,
-  .structure:has(.anvil-role-ae-page) > .app-bar > .title .anvil-role-ae-header-title .label-text {
-    font-size: 20px !important;
-  }
   .structure:has(.anvil-role-ae-page) .content > * > .anvil-container,
   .anvil-role-ae-page {
-    padding: 6px 16px 28px !important;
+    padding: 14px 16px 28px !important;
   }
   .anvil-role-ae-page .anvil-panel-row:has(.anvil-role-ae-type-on),
   .anvil-role-ae-page .anvil-panel-row:has(.anvil-role-ae-type-off) {
@@ -4633,10 +4551,6 @@ button.anvil-role-ae-submit-btn:focus,
 }
 
 @media (max-width: 360px) {
-  .structure:has(.anvil-role-ae-page) > .app-bar {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-  }
   .structure:has(.anvil-role-ae-page) .content > * > .anvil-container,
   .anvil-role-ae-page {
     padding-left: 12px !important;

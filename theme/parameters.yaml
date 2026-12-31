@@ -369,8 +369,6 @@ roles:
 - {name: title}
 - {name: stat-row}
 - {name: ae-page}
-- {name: ae-header-title}
-- {name: ae-back-btn}
 - {name: ae-type-on}
 - {name: ae-type-off}
 - {name: ae-divider}
