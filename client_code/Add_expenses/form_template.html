@@ -1,18 +1,19 @@
 <anvil-form container="HtmlTemplate" prop:html="@theme:standard-page.html">
-  <anvil-component type="ColumnPanel" name="content_panel" prop:col_spacing="small" prop:col_widths='"{}"' prop:role="stack" container:slot="default">
-    <anvil-component type="Button" name="regular" prop:text="Regular" prop:role="select_off" prop:icon="" container:grid_position="XPFZZV,JGRTCY"></anvil-component>
-    <anvil-component type="Button" name="traveling" prop:text="Traveling" prop:role="select_off" container:grid_position="XPFZZV,ARQLEZ"></anvil-component>
-    <anvil-component type="Spacer" name="spacer_2" prop:height="32" container:grid_position="IXKHIZ,GTYAYQ"></anvil-component>
-    <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="card" prop:visible="false" container:grid_position="MWHORK,DBPXNH">
-      <anvil-component type="DropDown" name="things_drop_down" prop:items='["Fruit/Vegetables","Grocery items","Medical items","Cylinder/gas","Bike Petrol","Bike services/maintenance","Refreshment","Stationery items","Hardware items","Car petrol","Car services/maintenance","Electricity","Educational spending","Water","Clothing/garments","Milk","Events","Pocketmoney","Traveling","Other","","","",""]' prop:include_placeholder="true" prop:placeholder="Select category" prop:role="rounded-input" container:grid_position="ZYREVN,ZFFUWG"></anvil-component>
-      <anvil-component type="Spacer" name="spacer_1" prop:height="32" container:grid_position="VJXUBV,JFUEMT"></anvil-component>
-      <anvil-component type="TextBox" name="amount_text_box" prop:placeholder="Amount.." prop:type="number" prop:align="left" prop:role="rounded-input" container:grid_position="TZBUZL,ROPRFK"></anvil-component>
-      <anvil-component type="Spacer" name="spacer_3" prop:height="32" container:grid_position="WPZRGE,VUGVYH"></anvil-component>
-      <anvil-component type="Button" name="Enter_button" prop:text="Add expense" prop:role="select_on" prop:enabled="true" container:grid_position="DDTUHL,DSJDQL"></anvil-component>
+  <anvil-component type="ColumnPanel" name="content_panel" prop:col_spacing="small" prop:col_widths='"{}"' prop:role="ae-page" container:slot="default">
+    <anvil-component type="Button" name="regular" prop:text="Regular" prop:role="ae-type-on" prop:icon="" container:grid_position="XPFZZV,JGRTCY"></anvil-component>
+    <anvil-component type="Button" name="traveling" prop:text="Traveling" prop:role="ae-type-off" prop:icon="" container:grid_position="XPFZZV,ARQLEZ"></anvil-component>
+    <anvil-component type="Spacer" name="spacer_2" prop:height="1" prop:role="ae-divider" container:grid_position="IXKHIZ,GTYAYQ"></anvil-component>
+    <anvil-component type="ColumnPanel" name="outlined_card_1" prop:role="ae-form-panel" prop:visible="true" container:grid_position="MWHORK,DBPXNH">
+      <anvil-component type="Label" name="form_heading_label" prop:text="Regular Expense" prop:role="ae-form-heading" container:grid_position="AEHDRW,AEHDCL"></anvil-component>
+      <anvil-component type="Label" name="amount_label" prop:text="Amount" prop:role="ae-field-label" container:grid_position="AEAMTL,AEAMCL"></anvil-component>
+      <anvil-component type="TextBox" name="amount_text_box" prop:placeholder="Enter amount" prop:type="number" prop:align="left" prop:role="ae-input" container:grid_position="TZBUZL,ROPRFK"></anvil-component>
+      <anvil-component type="Label" name="category_label" prop:text="Category" prop:role="ae-field-label" container:grid_position="AECATL,AECACL"></anvil-component>
+      <anvil-component type="DropDown" name="things_drop_down" prop:items='["Fruit/Vegetables","Grocery items","Medical items","Cylinder/gas","Bike Petrol","Bike services/maintenance","Refreshment","Stationery items","Hardware items","Car petrol","Car services/maintenance","Electricity","Educational spending","Water","Clothing/garments","Milk","Events","Pocketmoney","Traveling","Other","","","",""]' prop:include_placeholder="true" prop:placeholder="Select category" prop:role="ae-select" container:grid_position="ZYREVN,ZFFUWG"></anvil-component>
+      <anvil-component type="Button" name="Enter_button" prop:text="Add Expense" prop:role="ae-submit-btn" prop:enabled="true" container:grid_position="DDTUHL,DSJDQL"></anvil-component>
     </anvil-component>
   </anvil-component>
   <anvil-component type="FlowPanel" name="navbar_links" container:slot="nav-right">
-    <anvil-component type="Button" name="back_button" prop:text="back" prop:role="select_on" prop:icon="fa:arrow-left"></anvil-component>
+    <anvil-component type="Button" name="back_button" prop:text="Back" prop:role="ae-back-btn" prop:icon="fa:arrow-left"></anvil-component>
   </anvil-component>
-  <anvil-component type="Label" name="label_1" prop:text="Add Expenses" prop:role="title" prop:font_size="32" container:slot="title"></anvil-component>
+  <anvil-component type="Label" name="label_1" prop:text="Add Expenses" prop:role="ae-header-title" prop:font_size="22" container:slot="title"></anvil-component>
 </anvil-form>

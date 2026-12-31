@@ -368,3 +368,15 @@ roles:
 - {name: selected}
 - {name: title}
 - {name: stat-row}
+- {name: ae-page}
+- {name: ae-header-title}
+- {name: ae-back-btn}
+- {name: ae-type-on}
+- {name: ae-type-off}
+- {name: ae-divider}
+- {name: ae-form-panel}
+- {name: ae-form-heading}
+- {name: ae-field-label}
+- {name: ae-input}
+- {name: ae-select}
+- {name: ae-submit-btn}
